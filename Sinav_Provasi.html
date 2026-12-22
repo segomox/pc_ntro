@@ -54,8 +54,7 @@ textarea.code.blank{min-height:48px}
 .exam-pane{display:none}
 .exam-pane.active{display:block}
 </style></head><body>
-<header><h1>PC Intro — Tam Sınav Provası (5 Set)</h1><a href="index.html" style="font-size:14px">← Ana Sayfa</a><span id="score"></span><span class="small" title="Cevaplar otomatik kaydedilir">💾 auto-saved</span><button onclick="resetAll()">Sıfırla / Reset</button></header>
-<p class="note"><b>5 farklı tam sınav provası</b> (her sette: 3 Taban Çevirme + 3 Excel + 2 MATLAB + 1 Algoritma + 1 C = 10 soru; toplam 50 soru). Excel tabloları için sağ alttaki <b>Excel Tables</b> düğmesini kullanınız. <b>50 sorunun tamamı</b> (Taban Çevirme, Excel, MATLAB Çıktı &amp; Boşluk Doldurma, Algoritma, C) tarayıcıda sunucusuz otomatik kontrol edilir.</p>
+<header><h1>PC Intro — Tam Sınav Provası (5 Set)</h1><a href="index.html" style="font-size:14px">Ana Sayfa</a><span id="score"></span><button onclick="resetAll()">Sıfırla / Reset</button></header>
 <div class="tabs"><button id="tab1" class="active" onclick="showExam(1)">Deneme 1</button><button id="tab2" class="" onclick="showExam(2)">Deneme 2</button><button id="tab3" class="" onclick="showExam(3)">Deneme 3</button><button id="tab4" class="" onclick="showExam(4)">Deneme 4</button><button id="tab5" class="" onclick="showExam(5)">Deneme 5</button><button id="tab0" onclick="showExam(0)">Tümü (50 Soru)</button></div><div class="exam-pane active" id="exam1"><h2 class="part">Deneme 1 — Sınav Taslağı Birebir Profili (10 soru)</h2><div class="q" id="q0"><p class="qt"><span class="num">1.</span><span class="badge">Taban Çevirme</span>Convert <b>(27.18)<sub>10</sub></b> to <b>base 16</b> (use parentheses for repeating part).</p><input class="ans" id="in0" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn0" onclick="check(0)">Check</button><button onclick="sol(0)">Show solution</button></div>
 <div id="res0"></div>
@@ -997,21 +996,21 @@ function check(i) {
   var res = document.getElementById("res" + i);
   if (q.kind === "xw") {
     var r = gradeExcel(q, v, XT, XV);
-    res.innerHTML = '<div class="out"><span class="msg">' + (r.ok ? "✔ " : "✘ ") + E(r.msg) + "</span>" +
+    res.innerHTML = '<div class="out"><span class="msg">' + (r.ok ? "Correct: " : "Wrong: ") + E(r.msg) + "</span>" +
       (r.val !== undefined && r.val !== null ? '<div class="small">Your formula on the visible table: <code>' + E(r.val) + "</code></div>" : "") + "</div>";
     return mark(i, r.ok);
   }
   if (q.kind === "code") return runCode(i, v);
   var good = q.ans.some(function (a) { return same(v, a, q.norm); });
-  res.innerHTML = '<span class="res">' + (good ? "✔ Correct" : "✘ Wrong") + "</span>";
+  res.innerHTML = '<span class="res">' + (good ? "Correct" : "Wrong") + "</span>";
   mark(i, good);
 }
 function runCode(i, code) {
   var res = document.getElementById("res" + i);
   document.getElementById("sol" + i).classList.add("open");
-  res.innerHTML = '<div class="out"><div class="small">GitHub Pages statik sürümünde C/MATLAB derleyici sunucusu yoktur. Model çözüm aşağıda açıldı; kodunu karşılaştırıp işaretleyebilirsin:</div>' +
-    '<div class="row"><button class="main" onclick="mark(' + i + ', true); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>✔ Self-checked: Correct</span>\'">✔ Doğru Yaptım</button>' +
-    '<button onclick="mark(' + i + ', false); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>✘ Tekrar Bakacağım</span>\'">✘ Tekrar Bakacağım</button></div></div>';
+  res.innerHTML = '<div class="out">' +
+    '<div class="row"><button class="main" onclick="mark(' + i + ', true); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Correct</span>\'">Doğru Yaptım</button>' +
+    '<button onclick="mark(' + i + ', false); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Tekrar Bakacağım</span>\'">Tekrar Bakacağım</button></div></div>';
 }
 function sol(i) { document.getElementById("sol" + i).classList.toggle("open"); }
 document.addEventListener("keydown", function (e) {
@@ -1063,7 +1062,7 @@ score();
     if (d.s) {
       box.classList.add(d.s);
       if (res) {
-        var txt = d.s === "ok" ? "✔ Correct (saved)" : "✘ Wrong (saved)";
+        var txt = d.s === "ok" ? "Correct (saved)" : "Wrong (saved)";
         if (res.tagName === "SPAN") res.textContent = txt;
         else res.innerHTML = '<span class="res">' + txt + "</span>";
       }

@@ -54,10 +54,8 @@ textarea.code.blank{min-height:48px}
 .exam-pane{display:none}
 .exam-pane.active{display:block}
 </style></head><body>
-<header><h1>PC Intro — Taban Çevirme &amp; Binary (56)</h1><a href="index.html" style="font-size:14px">← Ana Sayfa</a><span id="score"></span><span class="small" title="Cevaplar otomatik kaydedilir">💾 auto-saved</span><button onclick="resetAll()">Sıfırla / Reset</button></header>
-<p class="note">Öncelik <b>Part A &amp; B</b> (sınav taslağındaki kesirli 10 ↔ 16/8/2 dönüşümleri ve parantezli devir gösterimi). Virgül (<code>,</code>) ve nokta (<code>.</code>) ikisi de kabul edilir. Devirli sorularda tekrar eden bloğu parantez içine yazınız (ör. <code>15,4(A3D70)</code>).</p>
+<header><h1>PC Intro — Taban Çevirme &amp; Binary (56)</h1><a href="index.html" style="font-size:14px">Ana Sayfa</a><span id="score"></span><button onclick="resetAll()">Sıfırla / Reset</button></header>
 <h2 class="part">Part A — Sınav Taslağı: (..,..)<sub>10</sub> → 16 ve 8 Tabanı (Devirli &amp; Yaklaşık) (16)</h2>
-<p class="note">Sınav şablonundaki birebir yöntem: kesir kısmı doğrudan <b>16</b> veya <b>8</b> ile çarpılır. Aynı kesir tekrar gelince devreden kısım <b>parantez içinde</b> yazılır (ör. <code>15,4(A3D70)</code> veya <code>15.4(A3D70)</code> — virgül ve nokta ikisi de kabul edilir). Uzun periyotlu 8 tabanı sorularında istenen basamak sayısı kadar yaklaşık yazınız.</p>
 <div class="q" id="q0"><p class="qt"><span class="num">1.</span><span class="badge">Sınav Taslağı</span>Convert <b>(21.29)<sub>10</sub></b> to <b>hexadecimal (base 16)</b> using parentheses for the repeating block (e.g. <code>15.4(A3D70)</code>).</p><input class="ans" id="in0" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" onclick="check(0)">Check</button><button onclick="sol(0)">Show solution</button><span class="res" id="res0"></span></div>
 <div class="sol" id="sol0"><div>Answer:</div><b>15.4(A3D70)</b><div>Tam kısım: 21/16 = 1 kalan 5 → 15. Kesir 16 ile çarpılır: 0,29×16=4,64 (4); 0,64×16=10,24 (A); 0,24×16=3,84 (3); 0,84×16=13,44 (D); 0,44×16=7,04 (7); 0,04×16=0,64 (0) → 0,64 tekrar geldi! Sonuç: <b>15,4(A3D70)</b>.</div></div></div>
@@ -107,7 +105,6 @@ textarea.code.blank{min-height:48px}
 <div class="row"><button class="main" onclick="check(15)">Check</button><button onclick="sol(15)">Show solution</button><span class="res" id="res15"></span></div>
 <div class="sol" id="sol15"><div>Answer:</div><b>76.(6314)</b><div>Tam kısım 8 tabanına bölünerek çevrilir. Kesir adımları (8 ile çarpma): 0.8×8=6.4→<b>6</b>; 0.4×8=3.2→<b>3</b>; 0.2×8=1.6→<b>1</b>; 0.6×8=4.8→<b>4</b>. Sonuç: <b>76.(6314)</b>.</div></div></div>
 <h2 class="part">Part B — Sınav Taslağı: (..,..)<sub>16</sub> ve (..,..)<sub>8</sub> → Decimal &amp; Binary (16)</h2>
-<p class="note">Kesirli 16 ve 8 tabanlı sayılarda onluğa geçerken noktanın sağındaki basamaklar 16<sup>−1</sup>, 16<sup>−2</sup> veya 8<sup>−1</sup>, 8<sup>−2</sup> ağırlıklarına sahiptir. İkiliğe geçerken her hex rakamı 4 bit, her octal rakamı 3 bit olarak açılır.</p>
 <div class="q" id="q16"><p class="qt"><span class="num">17.</span><span class="badge">Sınav Taslağı</span>Convert <b>(2A.4)<sub>16</sub></b> to <b>decimal</b>.</p><input class="ans" id="in16" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" onclick="check(16)">Check</button><button onclick="sol(16)">Show solution</button><span class="res" id="res16"></span></div>
 <div class="sol" id="sol16"><div>Answer:</div><b>42.25</b><div>Tam kısım: 2·16<sup>1</sup> + 10·16<sup>0</sup> = 42. Kesir: 4/16 = 0.25. Toplam: <b>42.25</b>.</div></div></div>
@@ -157,7 +154,6 @@ textarea.code.blank{min-height:48px}
 <div class="row"><button class="main" onclick="check(31)">Check</button><button onclick="sol(31)">Show solution</button><span class="res" id="res31"></span></div>
 <div class="sol" id="sol31"><div>Answer:</div><b>111010.0011</b><div>Her rakam 3 bit açılır: 72 → 111010, .14 → .0011. Sonuç: <b>111010.0011</b>.</div></div></div>
 <h2 class="part">Part C — Ders Slaytları: Binary, ASCII ve IEEE-754 (32-bit) (24)</h2>
-<p class="note">PC INTRO.pdf Ünite 2 slaytlarındaki temel dönüşümler, ASCII ve 32-bit IEEE-754 kayan nokta soruları.</p>
 <div class="q" id="q32"><p class="qt"><span class="num">33.</span>Convert (10110110)<sub>2</sub> to decimal.</p><input class="ans" id="in32" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" onclick="check(32)">Check</button><button onclick="sol(32)">Show solution</button><span class="res" id="res32"></span></div>
 <div class="sol" id="sol32"><div>Answer:</div><b>182</b><div>128 + 32 + 16 + 4 + 2 = 182.</div></div></div>
@@ -315,7 +311,7 @@ function check(i) {
   if (!inp.value.trim()) return;
   var good = q.ans.some(function (a) { return same(inp.value, a, q.norm); });
   box.classList.remove("ok", "bad"); box.classList.add(good ? "ok" : "bad");
-  document.getElementById("res" + i).textContent = good ? "✔ Correct" : "✘ Wrong";
+  document.getElementById("res" + i).textContent = good ? "Correct" : "Wrong";
   score();
 }
 function sol(i) { document.getElementById("sol" + i).classList.toggle("open"); }
@@ -363,7 +359,7 @@ score();
     if (d.s) {
       box.classList.add(d.s);
       if (res) {
-        var txt = d.s === "ok" ? "✔ Correct (saved)" : "✘ Wrong (saved)";
+        var txt = d.s === "ok" ? "Correct (saved)" : "Wrong (saved)";
         if (res.tagName === "SPAN") res.textContent = txt;
         else res.innerHTML = '<span class="res">' + txt + "</span>";
       }

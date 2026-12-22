@@ -54,11 +54,9 @@ textarea.code.blank{min-height:48px}
 .exam-pane{display:none}
 .exam-pane.active{display:block}
 </style></head><body>
-<header><h1>PC Intro — Excel (30 write + 12 output)</h1><a href="index.html" style="font-size:14px">← Ana Sayfa</a><span id="score"></span><span class="small" title="Cevaplar otomatik kaydedilir">💾 auto-saved</span><button onclick="resetAll()">Sıfırla / Reset</button></header>
-<p class="note">Öncelik <b>Part A</b> (sınav taslağındaki <code>AND/OR</code> yasak + 2/3 <code>IF</code> kısıtları ve operatörsüz <code>AVERAGE(SUMIF, COUNTIF)</code>) ve <b>Part B</b> (Quiz 2–3–4 kalıpları). Sağ alttaki <b>Tables</b> düğmesi tabloları her an gösterir.</p>
+<header><h1>PC Intro — Excel (30 write + 12 output)</h1><a href="index.html" style="font-size:14px">Ana Sayfa</a><span id="score"></span><button onclick="resetAll()">Sıfırla / Reset</button></header>
 <h2>Tables</h2><div class="tcap">Table 1 — Items (Exam template: Color, Size, Price; rows 2–7)</div><table class="t"><tr><th></th><th>A: Item</th><th>B: Color</th><th>C: Size</th><th>D: Price</th></tr><tr><td class="rn">2</td><td>IT-1</td><td>green</td><td>medium</td><td>80</td></tr><tr><td class="rn">3</td><td>IT-2</td><td>red</td><td>small</td><td>90</td></tr><tr><td class="rn">4</td><td>IT-3</td><td>blue</td><td>large</td><td>120</td></tr><tr><td class="rn">5</td><td>IT-4</td><td>red</td><td>medium</td><td>150</td></tr><tr><td class="rn">6</td><td>IT-5</td><td>green</td><td>medium</td><td>200</td></tr><tr><td class="rn">7</td><td>IT-6</td><td>red</td><td>large</td><td>100</td></tr></table><div class="tcap">Table 2 — Transactions (Exam template: C2:C14 Product, D2:D14 Revenue)</div><table class="t"><tr><th></th><th>A: Tx</th><th>B: Region</th><th>C: Product</th><th>D: Revenue</th></tr><tr><td class="rn">2</td><td>T01</td><td>North</td><td>Phone</td><td>600</td></tr><tr><td class="rn">3</td><td>T02</td><td>South</td><td>Laptop</td><td>1200</td></tr><tr><td class="rn">4</td><td>T03</td><td>North</td><td>Tablet</td><td>400</td></tr><tr><td class="rn">5</td><td>T04</td><td>South</td><td>Phone</td><td>800</td></tr><tr><td class="rn">6</td><td>T05</td><td>East</td><td>Phone</td><td>500</td></tr><tr><td class="rn">7</td><td>T06</td><td>North</td><td>Laptop</td><td>1100</td></tr><tr><td class="rn">8</td><td>T07</td><td>North</td><td>Phone</td><td>700</td></tr><tr><td class="rn">9</td><td>T08</td><td>South</td><td>Tablet</td><td>350</td></tr><tr><td class="rn">10</td><td>T09</td><td>East</td><td>Laptop</td><td>950</td></tr><tr><td class="rn">11</td><td>T10</td><td>North</td><td>Phone</td><td>400</td></tr><tr><td class="rn">12</td><td>T11</td><td>South</td><td>Phone</td><td>650</td></tr><tr><td class="rn">13</td><td>T12</td><td>East</td><td>Tablet</td><td>450</td></tr><tr><td class="rn">14</td><td>T13</td><td>North</td><td>Laptop</td><td>1300</td></tr></table><div class="tcap">Table 3 — Invoices (Lecture slides s. 243–244)</div><table class="t"><tr><th></th><th>A: Invoice</th><th>B: Amount Invoice</th><th>C: Amount Received</th><th>D: Test?</th></tr><tr><td class="rn">2</td><td>INV-1</td><td>450</td><td>450</td><td>Yes</td></tr><tr><td class="rn">3</td><td>INV-2</td><td>380</td><td>100</td><td>No</td></tr><tr><td class="rn">4</td><td>INV-3</td><td>210</td><td>210</td><td>Yes</td></tr><tr><td class="rn">5</td><td>INV-4</td><td>620</td><td>300</td><td>No</td></tr><tr><td class="rn">6</td><td>INV-5</td><td>200</td><td>0</td><td>No</td></tr><tr><td class="rn">7</td><td>INV-6</td><td>400</td><td>395</td><td>Yes</td></tr></table><div class="tcap">Table 4 — Scores (Lecture slides s. 245–248)</div><table class="t"><tr><th></th><th>A: Student</th><th>B: Score 1</th><th>C: Score 2</th><th>D: Score 3</th></tr><tr><td class="rn">2</td><td>Ali</td><td>55</td><td>60</td><td>80</td></tr><tr><td class="rn">3</td><td>Bora</td><td>49</td><td>90</td><td>95</td></tr><tr><td class="rn">4</td><td>Cem</td><td>70</td><td>59</td><td>76</td></tr><tr><td class="rn">5</td><td>Dila</td><td>85</td><td>85</td><td>75</td></tr><tr><td class="rn">6</td><td>Ece</td><td>50</td><td>60</td><td>76</td></tr></table><div class="tcap">Table 5 — Stock &amp; Flowers (Quiz 2–3: qz2, qz3, qz6, 133305)</div><table class="t"><tr><th></th><th>A: Product</th><th>B: Region</th><th>C: In Stock</th><th>D: Sold</th><th>E: Price</th></tr><tr><td class="rn">2</td><td>Cheese</td><td>North</td><td>25</td><td>5</td><td>120</td></tr><tr><td class="rn">3</td><td>Lime</td><td>South</td><td>30</td><td>0</td><td>15</td></tr><tr><td class="rn">4</td><td>Rose</td><td>South</td><td>25</td><td>10</td><td>300</td></tr><tr><td class="rn">5</td><td>Lime</td><td>North</td><td>20</td><td>5</td><td>18</td></tr><tr><td class="rn">6</td><td>Carnations</td><td>South</td><td>30</td><td>15</td><td>250</td></tr><tr><td class="rn">7</td><td>Rose</td><td>West</td><td>40</td><td>20</td><td>300</td></tr><tr><td class="rn">8</td><td>Lime</td><td>South</td><td>12</td><td>5</td><td>21</td></tr><tr><td class="rn">9</td><td>Milk</td><td>North</td><td>19</td><td>5</td><td>30</td></tr></table>
 <h2 class="part">Part A — Sınav Taslağı: Kısıtlı Formül Yazma (15)</h2>
-<p class="note">Bu bölüm [sınav_taslagı.txt] içindeki 3 temel Excel kalıbını birebir ölçer: (1) <code>AND/OR</code> yasakken 2 <code>IF</code> ile VE/VEYA, (2) <code>AND/OR</code> yasakken <b>en fazla 3 <code>IF</code></b> ile karma <code>(A VE B) VEYA C</code> / <code>(A VEYA B) VE C</code>, (3) <b>operatörsüz ve en fazla 3 fonksiyonla</b> iki ayrı özet değerin ortalaması (<code>AVERAGE(SUMIF(...), COUNTIF(...))</code>). Formülünüz hem görünen tabloda hem 2 gizli sınır-değer tablosunda test edilir.</p>
 <div class="q" id="q0"><p class="qt"><span class="num">1.</span><span class="badge">Sınav Taslağı</span>Table 1. Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if Color (B2) is <code>"green"</code> <b>and</b> Size (C2) is <code>"medium"</code>, otherwise leaves the cell blank (<code>""</code>). <b>Constraint:</b> <code>AND</code> and <code>OR</code> are <b>forbidden</b>; use <b>at most 2 <code>IF</code></b> functions.</p><input class="ans" id="in0" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn0" onclick="check(0)">Check</button><button onclick="sol(0)">Show solution</button></div>
 <div id="res0"></div><div class="sol" id="sol0"><div>Model answer:</div><pre>=IF(B2=&quot;green&quot;,IF(C2=&quot;medium&quot;,&quot;x&quot;,&quot;&quot;),&quot;&quot;)</pre><div><code>AND</code> yasak olduğunda ikinci koşul ilk <code>IF</code>'in <b>doğru</b> dalına yazılır. Her iki <code>IF</code>'in yanlış dalında <code>""</code> olmalıdır; unutulursa <code>FALSE</code> yazar.</div></div></div>
@@ -105,7 +103,6 @@ textarea.code.blank{min-height:48px}
 <div class="row"><button class="main" id="btn14" onclick="check(14)">Check</button><button onclick="sol(14)">Show solution</button></div>
 <div id="res14"></div><div class="sol" id="sol14"><div>Model answer:</div><pre>=AVERAGE(SUMIF(A2:A9,&quot;Lime&quot;,C2:C9),COUNTIF(A2:A9,&quot;Lime&quot;))</pre><div><code>SUMIF(A2:A9,"Lime",C2:C9)</code> toplam stoğu, <code>COUNTIF(A2:A9,"Lime")</code> satır adedini verir; dış <code>AVERAGE</code> ikisinin ortalamasını operatörsüz hesaplar.</div></div></div>
 <h2 class="part">Part B — Quiz 2–3–4 (pc_qz_2-3-4.zip) Kalıpları (14)</h2>
-<p class="note">Quiz arşivindeki <code>qz2.jpeg</code>, <code>qz3.jpeg</code>, <code>qz6_birlesik.jpeg</code> ve <code>133305.png</code> sorularının açık uçlu yazma ve tuzak-çıktı uyarlamaları.</p>
 <div class="q" id="q15"><p class="qt"><span class="num">16.</span><span class="badge">Quiz</span>Table 5. <i>(Quiz 2 — qz2)</i> Count the products with <b>at least 20</b> units in stock (<code>C2:C9</code>) and <b>exactly 5</b> units sold (<code>D2:D9</code>). <b>Constraint:</b> Use <b>at most one function</b> and <b>no operators</b>.</p><input class="ans" id="in15" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn15" onclick="check(15)">Check</button><button onclick="sol(15)">Show solution</button></div>
 <div id="res15"></div><div class="sol" id="sol15"><div>Model answer:</div><pre>=COUNTIFS(C2:C9,&quot;&gt;=20&quot;,D2:D9,5)</pre><div>İki koşul aynı satırda arandığı için tek <code>COUNTIFS</code>: <code>=COUNTIFS(C2:C9,"&gt;=20",D2:D9,5)</code> ("=5" veya "5" de geçerlidir).</div></div></div>
@@ -158,7 +155,6 @@ textarea.code.blank{min-height:48px}
 <div id="res28"></div>
 <div class="sol" id="sol28"><div>Answer:</div><b>0</b><div><code>SUMIFS</code>'in ilk argümanı toplanacak aralıktır; burada metin sütunu <code>B2:B9</code> verildiği için sonuç <b>0</b> olur.</div></div></div>
 <h2 class="part">Part C — Ders Slaytı Final Soruları (13)</h2>
-<p class="note">PC INTRO.pdf s. 229–248 ders slaytlarındaki temel Excel sınav soruları ve tuzakları.</p>
 <div class="q" id="q29"><p class="qt"><span class="num">30.</span>Table 3. Write a formula for <b>E2</b> (copied down to E7) that shows <code>"Same"</code> if Amount Received equals Amount Invoice, otherwise <code>"Different"</code>. <b>Constraint:</b> Use <b>at most one function</b> and <b>no arithmetic operators</b>.</p><input class="ans" id="in29" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn29" onclick="check(29)">Check</button><button onclick="sol(29)">Show solution</button></div>
 <div id="res29"></div><div class="sol" id="sol29"><div>Model answer:</div><pre>=IF(B2=C2,&quot;Same&quot;,&quot;Different&quot;)</pre><div><code>=IF(B2=C2,"Same","Different")</code>.</div></div></div>
@@ -734,21 +730,21 @@ function check(i) {
   var res = document.getElementById("res" + i);
   if (q.kind === "xw") {
     var r = gradeExcel(q, v, XT, XV);
-    res.innerHTML = '<div class="out"><span class="msg">' + (r.ok ? "✔ " : "✘ ") + E(r.msg) + "</span>" +
+    res.innerHTML = '<div class="out"><span class="msg">' + (r.ok ? "Correct: " : "Wrong: ") + E(r.msg) + "</span>" +
       (r.val !== undefined && r.val !== null ? '<div class="small">Your formula on the visible table: <code>' + E(r.val) + "</code></div>" : "") + "</div>";
     return mark(i, r.ok);
   }
   if (q.kind === "code") return runCode(i, v);
   var good = q.ans.some(function (a) { return same(v, a, q.norm); });
-  res.innerHTML = '<span class="res">' + (good ? "✔ Correct" : "✘ Wrong") + "</span>";
+  res.innerHTML = '<span class="res">' + (good ? "Correct" : "Wrong") + "</span>";
   mark(i, good);
 }
 function runCode(i, code) {
   var res = document.getElementById("res" + i);
   document.getElementById("sol" + i).classList.add("open");
-  res.innerHTML = '<div class="out"><div class="small">GitHub Pages statik sürümünde C/MATLAB derleyici sunucusu yoktur. Model çözüm aşağıda açıldı; kodunu karşılaştırıp işaretleyebilirsin:</div>' +
-    '<div class="row"><button class="main" onclick="mark(' + i + ', true); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>✔ Self-checked: Correct</span>\'">✔ Doğru Yaptım</button>' +
-    '<button onclick="mark(' + i + ', false); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>✘ Tekrar Bakacağım</span>\'">✘ Tekrar Bakacağım</button></div></div>';
+  res.innerHTML = '<div class="out">' +
+    '<div class="row"><button class="main" onclick="mark(' + i + ', true); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Correct</span>\'">Doğru Yaptım</button>' +
+    '<button onclick="mark(' + i + ', false); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Tekrar Bakacağım</span>\'">Tekrar Bakacağım</button></div></div>';
 }
 function sol(i) { document.getElementById("sol" + i).classList.toggle("open"); }
 document.addEventListener("keydown", function (e) {
@@ -800,7 +796,7 @@ score();
     if (d.s) {
       box.classList.add(d.s);
       if (res) {
-        var txt = d.s === "ok" ? "✔ Correct (saved)" : "✘ Wrong (saved)";
+        var txt = d.s === "ok" ? "Correct (saved)" : "Wrong (saved)";
         if (res.tagName === "SPAN") res.textContent = txt;
         else res.innerHTML = '<span class="res">' + txt + "</span>";
       }

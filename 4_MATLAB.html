@@ -54,10 +54,8 @@ textarea.code.blank{min-height:48px}
 .exam-pane{display:none}
 .exam-pane.active{display:block}
 </style></head><body>
-<header><h1>PC Intro — MATLAB (19 write + 21 output)</h1><a href="index.html" style="font-size:14px">← Ana Sayfa</a><span id="score"></span><span class="small" title="Cevaplar otomatik kaydedilir">💾 auto-saved</span><button onclick="resetAll()">Sıfırla / Reset</button></header>
-<p class="note">Öncelik <b>Part A</b> (sınav taslağı matris/<code>mean(C(:))</code> çıktısı) ve <b>Part B</b> (sınav taslağı tek satır boşluk doldurma — tarayıcıda otomatik kontrollü). Çıktı ve tek satır boşluk doldurma soruları tarayıcıda otomatik kontrol edilir; tam kod yazma sorularında model çözümle karşılaştırma yapılır.</p>
+<header><h1>PC Intro — MATLAB (19 write + 21 output)</h1><a href="index.html" style="font-size:14px">Ana Sayfa</a><span id="score"></span><button onclick="resetAll()">Sıfırla / Reset</button></header>
 <h2 class="part">Part A — Sınav Taslağı: Matris Dönüşümü &amp; mean/sum Çıktısı (10)</h2>
-<p class="note">Sınav taslağı MATLAB Soru 1 kalıbı: seçili elemanlardan alt-matris kurma, <code>./</code> + <code>floor/ceil/fix/round</code>, <code>ones/zeros</code> üzerine <code>C([r],[c]) = B</code> ataması ve <code>mean(C(:))</code> / <code>sum(C(:))</code> farkı.</p>
 <div class="q" id="q0"><p class="qt"><span class="num">1.</span><span class="badge">Sınav Taslağı</span>What is displayed?</p><pre>A = [49 23 18 64 52;
      14 87 35 41 29;
      31 12 76 58 93];
@@ -162,7 +160,6 @@ disp(sum(C(:)))</pre><input class="ans" id="in9" autocomplete="off" spellcheck="
 <div id="res9"></div>
 <div class="sol" id="sol9"><div>Answer:</div><b>12</b><div><code>floor(A./10) = [3 6 2 8; 4 1 7 5]</code>, <code>mod(..., 4) = [3 2 2 0; 0 1 3 1]</code>. 1. ve 3. sütunlar C'nin 2. ve 4. sütunlarına konur: [3 2; 0 3] (toplam 8) + kalan 4 tane 1 = 12.</div></div></div>
 <h2 class="part">Part B — Sınav Taslağı &amp; Quiz: Tek Satır Boşluk Doldurma (10)</h2>
-<p class="note">Sınav taslağı MATLAB Soru 2 ve Quiz <code>133017.png</code> kalıbı: yalnızca <code>..........................</code> yerine gelecek <b>tek satırlık MATLAB kodunu</b> yazınız. Yazdığınız tek satır tarayıcıda otomatik olarak kontrol edilir.</p>
 <div class="q" id="q10"><p class="qt"><span class="num">11.</span><span class="badge">Sınav Taslağı</span>Fill in the single missing line so that the output is <b>29</b> (using <code>find</code> and <code>mod</code> to select elements whose remainder modulo 8 is 7).</p><pre>mat = [ceil(-2.5:3:8);
        floor(3.7:2:10.2);
        ones(1,4).*(5:5:20)];
@@ -254,7 +251,6 @@ disp(A)</pre><textarea class="code blank" id="in19" spellcheck="false" placehold
 <div class="row"><button class="main" id="btn19" onclick="check(19)">Check</button><button onclick="sol(19)">Show solution</button></div>
 <div id="res19"></div><div class="sol" id="sol19"><div>Model solution:</div><pre>i = size(A,1) + 1;</pre><div>İç döngünün her sütunda yalnızca 1 kez çalışması için <code>i</code>, satır sayısından büyük yapılmalıdır (örn. <code>i = size(A,1) + 1;</code> veya <code>break;</code>).</div></div></div>
 <h2 class="part">Part C — Quiz 3–4 (pc_qz_2-3-4.zip) Soruları (10)</h2>
-<p class="note">Quiz arşivindeki <code>sr1</code>–<code>sr5</code> sorularının birebir çıktı izleme ve kod yazma hâlleri.</p>
 <div class="q" id="q20"><p class="qt"><span class="num">21.</span><span class="badge">Quiz</span>What is displayed? (Quiz 4 — <code>sr2</code>)</p><pre>x = [1 2 3; 26 5 9; 11 5 15; 10 12 14];
 disp(sum(x([find(x&gt;15)&#x27; find(x&lt;3)&#x27;; x(find(x&lt;3))&#x27; fix(x(find(x&gt;25))/10)&#x27;])))</pre><input class="ans" id="in20" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn20" onclick="check(20)">Check</button><button onclick="sol(20)">Show solution</button></div>
@@ -367,7 +363,6 @@ while (j &lt;= c)
 end
 disp(A)</pre><div>Her sütundan sonra <code>i = 1</code> sıfırlanmalıdır.</div></div></div>
 <h2 class="part">Part D — Ders Slaytı Final Soruları (10)</h2>
-<p class="note">PC Intro devamı.pdf s. 74–97 final örnekleri ve temel MATLAB çıktı tuzakları.</p>
 <div class="q" id="q30"><p class="qt"><span class="num">31.</span><i>Final-style.</i> Write function <code>maxnum</code> taking 4 numbers and returning the maximum using <b>only one <code>if</code></b> statement (<code>elseif</code> allowed) and <b>no <code>max</code></b>. Start with <code>function mx = maxnum(n1, n2, n3, n4)</code>.</p><textarea class="code" id="in30" spellcheck="false"></textarea>
 <div class="row"><button class="main" id="btn30" onclick="check(30)">Çözümle Karşılaştır</button><button onclick="sol(30)">Show solution</button></div>
 <div id="res30"></div><div class="sol" id="sol30"><div>Model solution:</div><pre>function mx = maxnum(n1, n2, n3, n4)
@@ -534,21 +529,21 @@ function check(i) {
   var res = document.getElementById("res" + i);
   if (q.kind === "xw") {
     var r = gradeExcel(q, v, XT, XV);
-    res.innerHTML = '<div class="out"><span class="msg">' + (r.ok ? "✔ " : "✘ ") + E(r.msg) + "</span>" +
+    res.innerHTML = '<div class="out"><span class="msg">' + (r.ok ? "Correct: " : "Wrong: ") + E(r.msg) + "</span>" +
       (r.val !== undefined && r.val !== null ? '<div class="small">Your formula on the visible table: <code>' + E(r.val) + "</code></div>" : "") + "</div>";
     return mark(i, r.ok);
   }
   if (q.kind === "code") return runCode(i, v);
   var good = q.ans.some(function (a) { return same(v, a, q.norm); });
-  res.innerHTML = '<span class="res">' + (good ? "✔ Correct" : "✘ Wrong") + "</span>";
+  res.innerHTML = '<span class="res">' + (good ? "Correct" : "Wrong") + "</span>";
   mark(i, good);
 }
 function runCode(i, code) {
   var res = document.getElementById("res" + i);
   document.getElementById("sol" + i).classList.add("open");
-  res.innerHTML = '<div class="out"><div class="small">GitHub Pages statik sürümünde C/MATLAB derleyici sunucusu yoktur. Model çözüm aşağıda açıldı; kodunu karşılaştırıp işaretleyebilirsin:</div>' +
-    '<div class="row"><button class="main" onclick="mark(' + i + ', true); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>✔ Self-checked: Correct</span>\'">✔ Doğru Yaptım</button>' +
-    '<button onclick="mark(' + i + ', false); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>✘ Tekrar Bakacağım</span>\'">✘ Tekrar Bakacağım</button></div></div>';
+  res.innerHTML = '<div class="out">' +
+    '<div class="row"><button class="main" onclick="mark(' + i + ', true); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Correct</span>\'">Doğru Yaptım</button>' +
+    '<button onclick="mark(' + i + ', false); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Tekrar Bakacağım</span>\'">Tekrar Bakacağım</button></div></div>';
 }
 function sol(i) { document.getElementById("sol" + i).classList.toggle("open"); }
 document.addEventListener("keydown", function (e) {
@@ -600,7 +595,7 @@ score();
     if (d.s) {
       box.classList.add(d.s);
       if (res) {
-        var txt = d.s === "ok" ? "✔ Correct (saved)" : "✘ Wrong (saved)";
+        var txt = d.s === "ok" ? "Correct (saved)" : "Wrong (saved)";
         if (res.tagName === "SPAN") res.textContent = txt;
         else res.innerHTML = '<span class="res">' + txt + "</span>";
       }

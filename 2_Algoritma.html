@@ -54,10 +54,8 @@ textarea.code.blank{min-height:48px}
 .exam-pane{display:none}
 .exam-pane.active{display:block}
 </style></head><body>
-<header><h1>PC Intro — Algoritma &amp; Sözde Kod (36)</h1><a href="index.html" style="font-size:14px">← Ana Sayfa</a><span id="score"></span><span class="small" title="Cevaplar otomatik kaydedilir">💾 auto-saved</span><button onclick="resetAll()">Sıfırla / Reset</button></header>
-<p class="note">Öncelik <b>Part A</b> (sınav taslağındaki iç içe azalan FOR + satır özeti kalıbı) ve <b>Part B</b> (Quiz 3–4 akış şeması ve FOR soruları). Çok satırlı çıktılarda her satırı alt alta yazınız (<code>Ctrl+Enter</code> ile kontrol).</p>
+<header><h1>PC Intro — Algoritma &amp; Sözde Kod (36)</h1><a href="index.html" style="font-size:14px">Ana Sayfa</a><span id="score"></span><button onclick="resetAll()">Sıfırla / Reset</button></header>
 <h2 class="part">Part A — Sınav Taslağı: İç İçe FOR &amp; Satır Özeti İzleme (12)</h2>
-<p class="note"><code>print</code> değerleri aksi belirtilmedikçe boşluksuz bitişik yazar; <code>print "\n"</code> yeni satıra geçirir. Her satırda <code>s = 0</code> sıfırlanıp sıfırlanmadığına ve iç döngünün <code>step</code> yönüne dikkat ediniz.</p>
 <div class="q" id="q0"><p class="qt"><span class="num">1.</span><span class="badge">Sınav Taslağı</span>What is the output?</p><pre>start
 for m = 1 to 5 step 1 do
     s = 0
@@ -302,7 +300,6 @@ end</pre><input class="ans" id="in11" autocomplete="off" spellcheck="false" plac
 <div class="row"><button class="main" onclick="check(11)">Check</button><button onclick="sol(11)">Show solution</button><span class="res" id="res11"></span></div>
 <div class="sol" id="sol11"><div>Answer:</div><b>(m + k) % 2 == 0</b><div>m ve k aynı paritedeyken (ikisi de tek veya ikisi de çift → <code>(m + k) % 2 == 0</code> veya <code>m % 2 == k % 2</code>) k yazdırılır.</div></div></div>
 <h2 class="part">Part B — Quiz 3–4 (pc_qz_2-3-4.zip) Soruları ve Varyantları (10)</h2>
-<p class="note">Lab Exam / Quiz 3–4 arşivindeki akış şeması ve iç içe FOR sorularının birebir ve revize edilmiş açık uçlu hâlleri.</p>
 <div class="q" id="q12"><p class="qt"><span class="num">13.</span><span class="badge">Quiz</span>What will be the output of the following algorithm? (Quiz 3 — <code>133113</code>)</p><pre>1. START
 2. row ← 3, col ← 5
 3. FOR i ← 1 TO row STEP 1 DO
@@ -430,7 +427,6 @@ PRINT x[1], &quot; &quot;, x[2], &quot; &quot;, x[3], &quot; &quot;, x[4]</pre><
 <div class="row"><button class="main" onclick="check(21)">Check</button><button onclick="sol(21)">Show solution</button><span class="res" id="res21"></span></div>
 <div class="sol" id="sol21"><div>Answer:</div><b>2 2 2 2</b><div><code>x[n] ← t</code> yerine <code>x[n] ← x[m]</code> yazılmış! Her takasta büyük sayı kaybolur, en küçük değer (2) tüm diziye yayılır → <b>2 2 2 2</b>.</div></div></div>
 <h2 class="part">Part C — Ders Slaytı Final &amp; Temel İzleme Soruları (14)</h2>
-<p class="note">PC INTRO.pdf (s. 369–395) ve PC Intro devamı.pdf (s. 1–19) ders slaytlarındaki temel algoritma ve akış şeması soruları.</p>
 <div class="q" id="q22"><p class="qt"><span class="num">23.</span>What is printed when <code>grade = 95</code>?</p><pre>IF grade &gt;= 60 THEN result ← &quot;D&quot;
 ELSE IF grade &gt;= 70 THEN result ← &quot;C&quot;
 ELSE IF grade &gt;= 80 THEN result ← &quot;B&quot;
@@ -625,7 +621,7 @@ function check(i) {
   if (!inp.value.trim()) return;
   var good = q.ans.some(function (a) { return same(inp.value, a, q.norm); });
   box.classList.remove("ok", "bad"); box.classList.add(good ? "ok" : "bad");
-  document.getElementById("res" + i).textContent = good ? "✔ Correct" : "✘ Wrong";
+  document.getElementById("res" + i).textContent = good ? "Correct" : "Wrong";
   score();
 }
 function sol(i) { document.getElementById("sol" + i).classList.toggle("open"); }
@@ -673,7 +669,7 @@ score();
     if (d.s) {
       box.classList.add(d.s);
       if (res) {
-        var txt = d.s === "ok" ? "✔ Correct (saved)" : "✘ Wrong (saved)";
+        var txt = d.s === "ok" ? "Correct (saved)" : "Wrong (saved)";
         if (res.tagName === "SPAN") res.textContent = txt;
         else res.innerHTML = '<span class="res">' + txt + "</span>";
       }

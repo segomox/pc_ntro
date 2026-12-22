@@ -54,10 +54,8 @@ textarea.code.blank{min-height:48px}
 .exam-pane{display:none}
 .exam-pane.active{display:block}
 </style></head><body>
-<header><h1>PC Intro — C Programlama (14 write + 24 output)</h1><a href="index.html" style="font-size:14px">← Ana Sayfa</a><span id="score"></span><span class="small" title="Cevaplar otomatik kaydedilir">💾 auto-saved</span><button onclick="resetAll()">Sıfırla / Reset</button></header>
-<p class="note">Öncelik <b>Part A</b> (sınav taslağındaki paylaşılan sayaçlı <code>for (; j &gt;= 1; i -= 1, j -= 2)</code> izleme soruları). Part A &amp; B çıktı soruları tarayıcıda otomatik kontrol edilir; Part C kod yazma sorularında model çözümle karşılaştırma yapılır.</p>
+<header><h1>PC Intro — C Programlama (14 write + 24 output)</h1><a href="index.html" style="font-size:14px">Ana Sayfa</a><span id="score"></span><button onclick="resetAll()">Sıfırla / Reset</button></header>
 <h2 class="part">Part A — Sınav Taslağı: Paylaşılan Sayaçlı İç İçe <code>for</code> İzleme (12)</h2>
-<p class="note">Sınav taslağı Bölüm 6 kalıbı: başlatmasız iç <code>for (; j &gt;= 1; i -= 1, j -= 2)</code>, iç döngüde dış sayacı (<code>i</code>) değiştirme, <code>j * i % N</code> önceliği, döngü sonrası <code>j</code> değeriyle <code>i</code> ve <code>N</code> güncellemesi ve dış <code>i--</code> adımının etkisi. Boşluklar ve satır sonları birebir kontrol edilir.</p>
 <div class="q" id="q0"><p class="qt"><span class="num">1.</span><span class="badge">Sınav Taslağı</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
 int main() {
     int i, j;
@@ -336,7 +334,6 @@ int main() {
 <div class="sol" id="sol11"><div>Answer:</div><pre>02
 02</pre><div>İç <code>for</code> yerine eşdeğer <code>while</code> yazılmış; <code>i--</code> ve <code>j -= 2</code> gövde sonunda çalışır.</div></div></div>
 <h2 class="part">Part B — Ders Slaytı &amp; Quiz Çıktı Tuzakları (12)</h2>
-<p class="note">PC Intro devamı.pdf (s. 100–143) ders slaytlarındaki temel C çıktı tuzakları.</p>
 <div class="q" id="q12"><p class="qt"><span class="num">13.</span>What is the exact output?</p><pre>int num = 216, sx = 0;
 while (num &gt; 0) {
     sx += (num % 4);
@@ -429,7 +426,6 @@ printf(&quot;%.2f %.2f&quot;, a, b);</pre><input class="ans" id="in23" autocompl
 <div id="res23"></div>
 <div class="sol" id="sol23"><div>Answer:</div><b>3.00 3.40</b><div><code>s/5 = 3</code> (tam sayı bölmesi), <code>s/5.0 = 3.4</code> → <b>3.00 3.40</b>.</div></div></div>
 <h2 class="part">Part C — Ders Slaytı Final Kod Yazma Soruları (14)</h2>
-<p class="note">PC Intro devamı.pdf s. 108–143 final kod yazma soruları (<code>gcc</code> ile gizli girdilerde test edilir).</p>
 <div class="q" id="q24"><p class="qt"><span class="num">25.</span>Read an integer and print whether it is even or odd (must use <code>%</code>). Output: <code>The Number 7 is odd</code> / <code>The Number 10 is even</code></p><textarea class="code" id="in24" spellcheck="false">#include &lt;stdio.h&gt;
 
 int main(int argc, char *argv[]) {
@@ -659,21 +655,21 @@ function check(i) {
   var res = document.getElementById("res" + i);
   if (q.kind === "xw") {
     var r = gradeExcel(q, v, XT, XV);
-    res.innerHTML = '<div class="out"><span class="msg">' + (r.ok ? "✔ " : "✘ ") + E(r.msg) + "</span>" +
+    res.innerHTML = '<div class="out"><span class="msg">' + (r.ok ? "Correct: " : "Wrong: ") + E(r.msg) + "</span>" +
       (r.val !== undefined && r.val !== null ? '<div class="small">Your formula on the visible table: <code>' + E(r.val) + "</code></div>" : "") + "</div>";
     return mark(i, r.ok);
   }
   if (q.kind === "code") return runCode(i, v);
   var good = q.ans.some(function (a) { return same(v, a, q.norm); });
-  res.innerHTML = '<span class="res">' + (good ? "✔ Correct" : "✘ Wrong") + "</span>";
+  res.innerHTML = '<span class="res">' + (good ? "Correct" : "Wrong") + "</span>";
   mark(i, good);
 }
 function runCode(i, code) {
   var res = document.getElementById("res" + i);
   document.getElementById("sol" + i).classList.add("open");
-  res.innerHTML = '<div class="out"><div class="small">GitHub Pages statik sürümünde C/MATLAB derleyici sunucusu yoktur. Model çözüm aşağıda açıldı; kodunu karşılaştırıp işaretleyebilirsin:</div>' +
-    '<div class="row"><button class="main" onclick="mark(' + i + ', true); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>✔ Self-checked: Correct</span>\'">✔ Doğru Yaptım</button>' +
-    '<button onclick="mark(' + i + ', false); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>✘ Tekrar Bakacağım</span>\'">✘ Tekrar Bakacağım</button></div></div>';
+  res.innerHTML = '<div class="out">' +
+    '<div class="row"><button class="main" onclick="mark(' + i + ', true); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Correct</span>\'">Doğru Yaptım</button>' +
+    '<button onclick="mark(' + i + ', false); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Tekrar Bakacağım</span>\'">Tekrar Bakacağım</button></div></div>';
 }
 function sol(i) { document.getElementById("sol" + i).classList.toggle("open"); }
 document.addEventListener("keydown", function (e) {
@@ -725,7 +721,7 @@ score();
     if (d.s) {
       box.classList.add(d.s);
       if (res) {
-        var txt = d.s === "ok" ? "✔ Correct (saved)" : "✘ Wrong (saved)";
+        var txt = d.s === "ok" ? "Correct (saved)" : "Wrong (saved)";
         if (res.tagName === "SPAN") res.textContent = txt;
         else res.innerHTML = '<span class="res">' + txt + "</span>";
       }
