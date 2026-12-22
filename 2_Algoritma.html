@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PC Intro — Algorithms &amp; Pseudocode (36)</title><style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;max-width:860px;margin:0 auto;padding:0 18px 80px;color:#1d1d1f;background:#fff;line-height:1.5}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:12px 0 10px;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;flex:1}
+#score{font-weight:600;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid #bbb;background:#f6f6f6;border-radius:5px;cursor:pointer}
+button:hover{background:#ececec}
+button.main{background:#1f4e79;color:#fff;border-color:#1f4e79}
+h2{font-size:17px;margin:34px 0 6px;color:#1f4e79;border-bottom:2px solid #1f4e79;padding-bottom:3px}
+.note{color:#555;font-size:14px;margin:8px 0 0}
+.q{border:1px solid #e2e2e2;border-left:4px solid #ccc;border-radius:6px;padding:12px 14px;margin:14px 0}
+.q.ok{border-left-color:#2e8b57;background:#f4fbf6}
+.q.bad{border-left-color:#c0392b;background:#fdf5f4}
+.qt{margin:0 0 8px}
+.num{font-weight:700;color:#1f4e79;margin-right:6px}
+pre{background:#f5f5f5;border:1px solid #e4e4e4;border-radius:4px;padding:9px 11px;overflow-x:auto;font:13.5px/1.45 ui-monospace,"DejaVu Sans Mono",Consolas,monospace;margin:6px 0 10px}
+code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:13.5px;background:#f2f2f2;padding:1px 4px;border-radius:3px}
+input.ans,textarea.ans{width:100%;font:14px ui-monospace,"DejaVu Sans Mono",Consolas,monospace;padding:7px 9px;border:1px solid #bbb;border-radius:4px}
+textarea.ans{min-height:84px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.res{font-weight:600;font-size:14px}
+.q.ok .res{color:#2e8b57}.q.bad .res{color:#c0392b}
+.sol{display:none;margin-top:10px;padding:9px 12px;background:#fffbea;border:1px solid #f0e2a8;border-radius:4px;font-size:14.5px}
+.sol.open{display:block}
+.sol pre{background:#fff}
+.hint{color:#777;font-size:12.5px;margin-left:auto}
+table.t{border-collapse:collapse;font-size:13.5px;margin:6px 0 14px}
+table.t th,table.t td{border:1px solid #ccc;padding:3px 9px;text-align:left}
+table.t th{background:#eef3f8}
+table.t td.rn{background:#eef3f8;color:#555;text-align:center}
+.tcap{font-weight:600;font-size:14px;margin-top:8px}
+#tpanel{display:none;position:fixed;right:14px;bottom:60px;max-height:75vh;overflow:auto;background:#fff;border:1px solid #bbb;border-radius:6px;padding:8px 14px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:9}
+#tpanel.open{display:block}
+#tbtn{position:fixed;right:14px;bottom:14px;z-index:10}
+textarea.code{width:100%;min-height:170px;font:13.5px/1.45 ui-monospace,"DejaVu Sans Mono",Consolas,monospace;padding:8px 10px;border:1px solid #bbb;border-radius:4px;tab-size:4;resize:vertical;background:#fcfcfc}
+textarea.code.blank{min-height:48px}
+.part{background:#1f4e79;color:#fff;padding:6px 12px;border-radius:5px;font-size:16px;margin:30px 0 4px;border:none}
+.ex{font-size:13.5px;color:#333;margin:4px 0 8px}
+.ex pre{margin:3px 0 6px}
+.out{margin-top:10px;font-size:14px}
+.out .msg{font-weight:600}
+.tr{border:1px solid #e3e3e3;border-radius:4px;margin:6px 0;padding:6px 9px;background:#fff}
+.tr.p{border-left:4px solid #2e8b57}.tr.f{border-left:4px solid #c0392b}
+.tr pre{margin:3px 0;max-height:220px}
+.cols{display:flex;gap:10px}.cols>div{flex:1;min-width:0}
+.small{font-size:12.5px;color:#666}
+.warn{color:#b15c00;font-weight:600}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 6px;border-radius:4px;background:#e8f0fe;color:#1f4e79;margin-right:6px;vertical-align:middle}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.tabs button.active{background:#1f4e79;color:#fff;border-color:#1f4e79}
+.exam-pane{display:none}
+.exam-pane.active{display:block}
+</style></head><body>
+<header><h1>PC Intro — Algoritma &amp; Sözde Kod (36)</h1><a href="index.html" style="font-size:14px">← Ana Sayfa</a><span id="score"></span><span class="small" title="Cevaplar otomatik kaydedilir">💾 auto-saved</span><button onclick="resetAll()">Sıfırla / Reset</button></header>
+<p class="note">Öncelik <b>Part A</b> (sınav taslağındaki iç içe azalan FOR + satır özeti kalıbı) ve <b>Part B</b> (Quiz 3–4 akış şeması ve FOR soruları). Çok satırlı çıktılarda her satırı alt alta yazınız (<code>Ctrl+Enter</code> ile kontrol).</p>
+<h2 class="part">Part A — Sınav Taslağı: İç İçe FOR &amp; Satır Özeti İzleme (12)</h2>
+<p class="note"><code>print</code> değerleri aksi belirtilmedikçe boşluksuz bitişik yazar; <code>print "\n"</code> yeni satıra geçirir. Her satırda <code>s = 0</code> sıfırlanıp sıfırlanmadığına ve iç döngünün <code>step</code> yönüne dikkat ediniz.</p>
+<div class="q" id="q0"><p class="qt"><span class="num">1.</span><span class="badge">Sınav Taslağı</span>What is the output?</p><pre>start
+for m = 1 to 5 step 1 do
+    s = 0
+    for k = m to 1 step -1 do
+        if (m + k) % 2 == 0 then
+            print k
+            s = s + k
+        else
+            print &quot;*&quot;
+        endif
+    endfor
+    print &quot;=&quot;, s
+    print &quot;\n&quot;
+endfor
+end</pre><textarea class="ans" id="in0" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(0)">Check</button><button onclick="sol(0)">Show solution</button><span class="res" id="res0"></span></div>
+<div class="sol" id="sol0"><div>Answer:</div><pre>1=1
+2*=2
+3*1=4
+4*2*=6
+5*3*1=9</pre><div>Her satırda <code>s = 0</code> sıfırlanır ve <code>k</code>, <code>m</code>'den 1'e geriye gider. <code>(m+k)%2 == 0</code> iken <code>k</code> basılıp <code>s</code>'ye eklenir; değilse <code>*</code> basılır. Satır sonunda <code>=s</code> yazılır.</div></div></div>
+<div class="q" id="q1"><p class="qt"><span class="num">2.</span><span class="badge">Sınav Taslağı</span>What is the output?</p><pre>start
+for m = 1 to 5 step 1 do
+    s = 0
+    for k = m to 1 step -1 do
+        if (m + k) % 2 == 1 then
+            print k
+            s = s + k
+        else
+            print &quot;*&quot;
+        endif
+    endfor
+    print &quot;=&quot;, s
+    print &quot;\n&quot;
+endfor
+end</pre><textarea class="ans" id="in1" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(1)">Check</button><button onclick="sol(1)">Show solution</button><span class="res" id="res1"></span></div>
+<div class="sol" id="sol1"><div>Answer:</div><pre>*=0
+*1=1
+*2*=2
+*3*1=4
+*4*2*=6</pre><div>Koşul bu kez <code>(m + k) % 2 == 1</code> (tek toplam). m=1'de (1+1=2 çift) olduğu için sadece <code>*=0</code> çıkar; m=4'te k=3 ve k=1 seçilir → <code>*3*1=4</code>.</div></div></div>
+<div class="q" id="q2"><p class="qt"><span class="num">3.</span><span class="badge">Sınav Taslağı</span>What is the output?</p><pre>start
+for m = 4 to 1 step -1 do
+    s = 0
+    for k = m to 1 step -1 do
+        if (m + k) % 2 == 0 then
+            print k
+            s = s + k
+        else
+            print &quot;-&quot;
+        endif
+    endfor
+    print &quot;=&quot;, s
+    print &quot;\n&quot;
+endfor
+end</pre><textarea class="ans" id="in2" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(2)">Check</button><button onclick="sol(2)">Show solution</button><span class="res" id="res2"></span></div>
+<div class="sol" id="sol2"><div>Answer:</div><pre>4-2-=6
+3-1=4
+2-=2
+1=1</pre><div>Dış döngü 4'ten 1'e geriye gider: ilk satır en uzun (4 eleman), son satır 1 elemanlıdır.</div></div></div>
+<div class="q" id="q3"><p class="qt"><span class="num">4.</span><span class="badge">Sınav Taslağı</span>What is the output? (Watch where <code>s = 0</code> is placed!)</p><pre>start
+s = 0
+for m = 1 to 4 step 1 do
+    for k = m to 1 step -1 do
+        if (m + k) % 2 == 0 then
+            print k
+            s = s + k
+        else
+            print &quot;*&quot;
+        endif
+    endfor
+    print &quot;=&quot;, s
+    print &quot;\n&quot;
+endfor
+end</pre><textarea class="ans" id="in3" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(3)">Check</button><button onclick="sol(3)">Show solution</button><span class="res" id="res3"></span></div>
+<div class="sol" id="sol3"><div>Answer:</div><pre>1=1
+2*=3
+3*1=7
+4*2*=13</pre><div>Tuzak: <code>s = 0</code> dış döngünün <b>dışında</b>! Bu yüzden <code>s</code> her satırda sıfırlanmaz, birikimli (kümülatif) artar: 1, 1+2=3, 3+4=7, 7+6=13.</div></div></div>
+<div class="q" id="q4"><p class="qt"><span class="num">5.</span><span class="badge">Sınav Taslağı</span>What is the output?</p><pre>start
+for m = 1 to 5 step 1 do
+    s = 0
+    for k = m to 1 step -2 do
+        if k % 2 == 1 then
+            print k
+            s = s + k
+        else
+            print &quot;#&quot;
+        endif
+    endfor
+    print &quot;=&quot;, s
+    print &quot;\n&quot;
+endfor
+end</pre><textarea class="ans" id="in4" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(4)">Check</button><button onclick="sol(4)">Show solution</button><span class="res" id="res4"></span></div>
+<div class="sol" id="sol4"><div>Answer:</div><pre>1=1
+#=0
+31=4
+##=0
+531=9</pre><div>İç döngü <code>step -2</code> ile gider: m tekse hep tek sayılar (m=5 → 5,3,1 → <code>531=9</code>), m çiftse hep çift sayılar (m=4 → 4,2 → <code>##=0</code>) üretilir.</div></div></div>
+<div class="q" id="q5"><p class="qt"><span class="num">6.</span><span class="badge">Sınav Taslağı</span>What is the output?</p><pre>start
+for m = 1 to 4 step 1 do
+    s = 0
+    for k = m to 1 step -1 do
+        if (m * k) % 2 == 0 then
+            print k
+            s = s + k
+        else
+            print &quot;*&quot;
+        endif
+    endfor
+    print &quot;=&quot;, s
+    print &quot;\n&quot;
+endfor
+end</pre><textarea class="ans" id="in5" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(5)">Check</button><button onclick="sol(5)">Show solution</button><span class="res" id="res5"></span></div>
+<div class="sol" id="sol5"><div>Answer:</div><pre>*=0
+21=3
+*2*=2
+4321=10</pre><div><code>(m * k) % 2 == 0</code>: m çiftse her k için çarpım çifttir (tüm k'lar yazılır); m tekse yalnızca çift k'lar yazılır.</div></div></div>
+<div class="q" id="q6"><p class="qt"><span class="num">7.</span><span class="badge">Sınav Taslağı</span>What is the output?</p><pre>start
+for m = 1 to 5 step 1 do
+    s = 0
+    for k = m to 1 step -1 do
+        if (m + k) % 3 == 0 then
+            print k
+            s = s + k
+        else
+            print &quot;*&quot;
+        endif
+    endfor
+    print &quot;=&quot;, s
+    print &quot;\n&quot;
+endfor
+end</pre><textarea class="ans" id="in6" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(6)">Check</button><button onclick="sol(6)">Show solution</button><span class="res" id="res6"></span></div>
+<div class="sol" id="sol6"><div>Answer:</div><pre>*=0
+*1=1
+3**=3
+**2*=2
+*4**1=5</pre><div>3'e bölünebilme koşulu: m=1 (hiçbiri → *=0), m=2 (k=1 → *1=1), m=3 (k=3 → 3**=3), m=4 (k=2 → **2*=2), m=5 (k=4,1 → *4**1=5).</div></div></div>
+<div class="q" id="q7"><p class="qt"><span class="num">8.</span><span class="badge">Sınav Taslağı</span>What is the output?</p><pre>start
+for m = 1 to 4 step 1 do
+    p = 1
+    for k = m to 1 step -1 do
+        if (m + k) % 2 == 0 then
+            print k
+            p = p * k
+        else
+            print &quot;*&quot;
+        endif
+    endfor
+    print &quot;=&quot;, p
+    print &quot;\n&quot;
+endfor
+end</pre><textarea class="ans" id="in7" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(7)">Check</button><button onclick="sol(7)">Show solution</button><span class="res" id="res7"></span></div>
+<div class="sol" id="sol7"><div>Answer:</div><pre>1=1
+2*=2
+3*1=3
+4*2*=8</pre><div>Toplam yerine çarpım akümülatörü <code>p = 1</code> kullanılıyor: m=4 için k=4,2 → 4×2 = 8 (<code>4*2*=8</code>).</div></div></div>
+<div class="q" id="q8"><p class="qt"><span class="num">9.</span><span class="badge">Sınav Taslağı</span>What is the output?</p><pre>start
+for m = 1 to 4 step 1 do
+    s = 0
+    for k = 4 to 1 step -1 do
+        if (k &lt;= m) and ((m + k) % 2 == 0) then
+            print k
+            s = s + k
+        else
+            print &quot;.&quot;
+        endif
+    endfor
+    print &quot;=&quot;, s
+    print &quot;\n&quot;
+endfor
+end</pre><textarea class="ans" id="in8" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(8)">Check</button><button onclick="sol(8)">Show solution</button><span class="res" id="res8"></span></div>
+<div class="sol" id="sol8"><div>Answer:</div><pre>...1=1
+..2.=2
+.3.1=4
+4.2.=6</pre><div>İç döngü her satırda 4'ten 1'e 4 sütun basar; yalnızca <code>k &lt;= m</code> ve <code>(m+k)</code> çiftken <code>k</code> yazılır.</div></div></div>
+<div class="q" id="q9"><p class="qt"><span class="num">10.</span><span class="badge">Sınav Taslağı</span>What is the output?</p><pre>start
+for m = 2 to 6 step 2 do
+    s = 0
+    for k = m to 1 step -1 do
+        if k % 2 == 0 then
+            print k
+            s = s + k
+        else
+            print &quot;*&quot;
+        endif
+    endfor
+    print &quot;=&quot;, s
+    print &quot;\n&quot;
+endfor
+end</pre><textarea class="ans" id="in9" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(9)">Check</button><button onclick="sol(9)">Show solution</button><span class="res" id="res9"></span></div>
+<div class="sol" id="sol9"><div>Answer:</div><pre>2*=2
+4*2*=6
+6*4*2*=12</pre><div>Dış döngü yalnızca m = 2, 4, 6 değerlerini alır (3 satır). Her satırda çift k'lar yazılır ve toplanır.</div></div></div>
+<div class="q" id="q10"><p class="qt"><span class="num">11.</span><span class="badge">Sınav Taslağı</span>What is the output?</p><pre>start
+for m = 1 to 4 step 1 do
+    c = 0
+    for k = 1 to m step 1 do
+        if (m + k) % 2 == 0 then
+            print k
+        else
+            print &quot;*&quot;
+            c = c + 1
+        endif
+    endfor
+    print &quot;:&quot;, c
+    print &quot;\n&quot;
+endfor
+end</pre><textarea class="ans" id="in10" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(10)">Check</button><button onclick="sol(10)">Show solution</button><span class="res" id="res10"></span></div>
+<div class="sol" id="sol10"><div>Answer:</div><pre>1:0
+*2:1
+1*3:1
+*2*4:2</pre><div>İç döngü bu kez 1'den m'ye artarak gider ve <code>c</code> sayısı <b>yıldız (*) adedini</b> sayar (rakam toplamı değil!).</div></div></div>
+<div class="q" id="q11"><p class="qt"><span class="num">12.</span><span class="badge">Sınav Taslağı</span>Write the missing <code>if</code> condition <code>[ ? ]</code> so that the algorithm prints:<pre>1=1
+2*=2
+3*1=4
+4*2*=6</pre></p><pre>start
+for m = 1 to 4 step 1 do
+    s = 0
+    for k = m to 1 step -1 do
+        if [ ? ] then
+            print k
+            s = s + k
+        else
+            print &quot;*&quot;
+        endif
+    endfor
+    print &quot;=&quot;, s
+    print &quot;\n&quot;
+endfor
+end</pre><input class="ans" id="in11" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(11)">Check</button><button onclick="sol(11)">Show solution</button><span class="res" id="res11"></span></div>
+<div class="sol" id="sol11"><div>Answer:</div><b>(m + k) % 2 == 0</b><div>m ve k aynı paritedeyken (ikisi de tek veya ikisi de çift → <code>(m + k) % 2 == 0</code> veya <code>m % 2 == k % 2</code>) k yazdırılır.</div></div></div>
+<h2 class="part">Part B — Quiz 3–4 (pc_qz_2-3-4.zip) Soruları ve Varyantları (10)</h2>
+<p class="note">Lab Exam / Quiz 3–4 arşivindeki akış şeması ve iç içe FOR sorularının birebir ve revize edilmiş açık uçlu hâlleri.</p>
+<div class="q" id="q12"><p class="qt"><span class="num">13.</span><span class="badge">Quiz</span>What will be the output of the following algorithm? (Quiz 3 — <code>133113</code>)</p><pre>1. START
+2. row ← 3, col ← 5
+3. FOR i ← 1 TO row STEP 1 DO
+       FOR j ← col TO 1 STEP -1 DO
+           IF (i == (j % 4)) OR (j == (col + 2) - i) THEN
+               PRINT &quot;1&quot;
+           ELSE
+               PRINT &quot;0&quot;
+           ENDIF
+       ENDFOR
+       PRINT &quot;\n&quot;
+   ENDFOR
+4. STOP</pre><textarea class="ans" id="in12" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(12)">Check</button><button onclick="sol(12)">Show solution</button><span class="res" id="res12"></span></div>
+<div class="sol" id="sol12"><div>Answer:</div><pre>10001
+10010
+01100</pre><div>j, 5'ten 1'e iner (j%4 sırasıyla 1, 0, 3, 2, 1; col+2−i = 7−i). i=1: j=5,1 (j%4=1) → 10001. i=2: j=5 (7−2=5) ve j=2 (2%4=2) → 10010. i=3: j=4 (7−3=4) ve j=3 (3%4=3) → 01100.</div></div></div>
+<div class="q" id="q13"><p class="qt"><span class="num">14.</span><span class="badge">Quiz</span>What will be the output of the following algorithm?</p><pre>1. START
+2. row ← 3, col ← 5
+3. FOR i ← 1 TO row STEP 1 DO
+       FOR j ← col TO 1 STEP -1 DO
+           IF (i == (j % 3)) OR (j == col - i) THEN
+               PRINT &quot;1&quot;
+           ELSE
+               PRINT &quot;0&quot;
+           ENDIF
+       ENDFOR
+       PRINT &quot;\n&quot;
+   ENDFOR
+4. STOP</pre><textarea class="ans" id="in13" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(13)">Check</button><button onclick="sol(13)">Show solution</button><span class="res" id="res13"></span></div>
+<div class="sol" id="sol13"><div>Answer:</div><pre>01001
+10110
+00010</pre><div>j: 5,4,3,2,1 (j%3: 2,1,0,2,1). i=1: j=4,1 → 01001. i=2: j=5,3,2 → 10110. i=3: j%3 hiç 3 olmaz, sadece j=5−3=2 → 00010.</div></div></div>
+<div class="q" id="q14"><p class="qt"><span class="num">15.</span><span class="badge">Quiz</span>What will be the output of the following algorithm?</p><pre>1. START
+2. row ← 3, col ← 4
+3. FOR i ← 1 TO row STEP 1 DO
+       FOR j ← col TO 1 STEP -1 DO
+           IF (i == (j % 3)) OR (j == (col + 1) - i) THEN
+               PRINT &quot;1&quot;
+           ELSE
+               PRINT &quot;0&quot;
+           ENDIF
+       ENDFOR
+       PRINT &quot;\n&quot;
+   ENDFOR
+4. STOP</pre><textarea class="ans" id="in14" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(14)">Check</button><button onclick="sol(14)">Show solution</button><span class="res" id="res14"></span></div>
+<div class="sol" id="sol14"><div>Answer:</div><pre>1001
+0110
+0010</pre><div>j: 4,3,2,1 (j%3: 1,0,2,1; col+1−i = 5−i). i=1 → 1001, i=2 → 0110, i=3 → 0010.</div></div></div>
+<div class="q" id="q15"><p class="qt"><span class="num">16.</span><span class="badge">Quiz</span>What will be the output of the following flowchart for <code>num = 16571</code>? (Quiz 3 — <code>133046</code>)</p><pre>START
+INPUT num
+sum ← 0
+WHILE (num % 10) &lt; 5 DO
+    sum ← sum + num % 10
+    num ← num / 10          (integer division)
+ENDWHILE
+OUTPUT sum
+STOP</pre><input class="ans" id="in15" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(15)">Check</button><button onclick="sol(15)">Show solution</button><span class="res" id="res15"></span></div>
+<div class="sol" id="sol15"><div>Answer:</div><b>1</b><div>İlk turda 16571 % 10 = 1 &lt; 5 → sum = 1, num = 1657. İkinci kontrolde 1657 % 10 = 7 &lt; 5 yanlış! Döngü hemen durur, çıktı <b>1</b> (tüm basamaklar toplanmaz).</div></div></div>
+<div class="q" id="q16"><p class="qt"><span class="num">17.</span><span class="badge">Quiz</span>What will be the output of the following flowchart-style algorithm for <code>num = 27384</code>?</p><pre>START
+INPUT num
+sum ← 0
+WHILE (num % 10) &gt; 2 DO
+    sum ← sum + num % 10
+    num ← num / 10          (integer division)
+ENDWHILE
+OUTPUT sum
+STOP</pre><input class="ans" id="in16" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(16)">Check</button><button onclick="sol(16)">Show solution</button><span class="res" id="res16"></span></div>
+<div class="sol" id="sol16"><div>Answer:</div><b>22</b><div>Son basamaklar 4, 8, 3, 7 sırayla &gt; 2 olduğu için toplanır (22). Sonra num = 2 olur, 2 &gt; 2 yanlış → durur. Çıktı <b>22</b>.</div></div></div>
+<div class="q" id="q17"><p class="qt"><span class="num">18.</span><span class="badge">Quiz</span>The flowchart below computes the product of odd numbers from 1 to 20 (19·17·…·1). Write the missing expression <code>[ ? ]</code>. (Quiz 3 — <code>133205</code>)</p><pre>Start
+MX ← 1, Index ← 19
+  ┌──────────────► MX ← MX * Index
+  │                       │
+ [ ? ]  ◄── Yes ──  Index &gt; 1 ?
+                          │ No
+                     Display MX
+                         End</pre><input class="ans" id="in17" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(17)">Check</button><button onclick="sol(17)">Show solution</button><span class="res" id="res17"></span></div>
+<div class="sol" id="sol17"><div>Answer:</div><b>Index = Index - 2</b><div>Sayaç 19'dan 1'e 2'şer azalmalıdır: <code>Index = Index - 2</code>. Index - 1 yazılırsa çiftler de girer, Index + 2 yazılırsa sonsuz döngü olur.</div></div></div>
+<div class="q" id="q18"><p class="qt"><span class="num">19.</span><span class="badge">Quiz</span>The flowchart below computes the product of the <b>even</b> numbers from 20 down to 2. Write the missing expression <code>[ ? ]</code>.</p><pre>Start
+MX ← 1, Index ← 20
+  ┌──────────────► MX ← MX * Index
+  │                       │
+ [ ? ]  ◄── Yes ──  Index &gt; 2 ?
+                          │ No
+                     Display MX
+                         End</pre><input class="ans" id="in18" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(18)">Check</button><button onclick="sol(18)">Show solution</button><span class="res" id="res18"></span></div>
+<div class="sol" id="sol18"><div>Answer:</div><b>Index = Index - 2</b><div>Sayaç 20, 18, …, 2 diye 2'şer azalmalıdır: <code>Index = Index - 2</code>.</div></div></div>
+<div class="q" id="q19"><p class="qt"><span class="num">20.</span><span class="badge">Quiz</span>The flowchart below computes the product of the <b>odd</b> numbers from 1 up to 19. Write the missing expression <code>[ ? ]</code>.</p><pre>Start
+MX ← 1, Index ← 1
+  ┌──────────────► MX ← MX * Index
+  │                       │
+ [ ? ]  ◄── Yes ──  Index &lt; 19 ?
+                          │ No
+                     Display MX
+                         End</pre><input class="ans" id="in19" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(19)">Check</button><button onclick="sol(19)">Show solution</button><span class="res" id="res19"></span></div>
+<div class="sol" id="sol19"><div>Answer:</div><b>Index = Index + 2</b><div>Sayaç 1'den 19'a 2'şer artmalıdır: <code>Index = Index + 2</code>.</div></div></div>
+<div class="q" id="q20"><p class="qt"><span class="num">21.</span><span class="badge">Quiz</span>What will be the output of the following algorithm? (Quiz 3 double-multiply trap)</p><pre>MX ← 1, Index ← 7
+REPEAT
+    MX ← MX * Index
+    IF Index &gt; 1 THEN
+        Index ← Index - 3
+        MX ← MX * Index
+    ENDIF
+UNTIL NOT (Index &gt; 1)
+PRINT MX</pre><input class="ans" id="in20" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(20)">Check</button><button onclick="sol(20)">Show solution</button><span class="res" id="res20"></span></div>
+<div class="sol" id="sol20"><div>Answer:</div><b>112</b><div>1. tur: MX = 1·7 = 7, IF içinde Index = 4 ve MX = 7·4 = 28. Başa dönünce 4 <b>ikinci kez</b> çarpılır: 28·4 = 112, sonra Index = 1 ve 112·1 = 112.</div></div></div>
+<div class="q" id="q21"><p class="qt"><span class="num">22.</span><span class="badge">Quiz</span>Array <code>x</code> is 1-indexed: <code>x = [9, 4, 7, 2]</code>. What will be printed? (Quiz broken-swap trap)</p><pre>FOR m ← 1 TO 3 DO
+    FOR n ← m + 1 TO 4 DO
+        IF x[m] &gt; x[n] THEN
+            t ← x[m]
+            x[m] ← x[n]
+            x[n] ← x[m]
+        ENDIF
+    ENDFOR
+ENDFOR
+PRINT x[1], &quot; &quot;, x[2], &quot; &quot;, x[3], &quot; &quot;, x[4]</pre><input class="ans" id="in21" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(21)">Check</button><button onclick="sol(21)">Show solution</button><span class="res" id="res21"></span></div>
+<div class="sol" id="sol21"><div>Answer:</div><b>2 2 2 2</b><div><code>x[n] ← t</code> yerine <code>x[n] ← x[m]</code> yazılmış! Her takasta büyük sayı kaybolur, en küçük değer (2) tüm diziye yayılır → <b>2 2 2 2</b>.</div></div></div>
+<h2 class="part">Part C — Ders Slaytı Final &amp; Temel İzleme Soruları (14)</h2>
+<p class="note">PC INTRO.pdf (s. 369–395) ve PC Intro devamı.pdf (s. 1–19) ders slaytlarındaki temel algoritma ve akış şeması soruları.</p>
+<div class="q" id="q22"><p class="qt"><span class="num">23.</span>What is printed when <code>grade = 95</code>?</p><pre>IF grade &gt;= 60 THEN result ← &quot;D&quot;
+ELSE IF grade &gt;= 70 THEN result ← &quot;C&quot;
+ELSE IF grade &gt;= 80 THEN result ← &quot;B&quot;
+ELSE IF grade &gt;= 90 THEN result ← &quot;A&quot;
+ELSE result ← &quot;F&quot;
+ENDIF
+PRINT result</pre><input class="ans" id="in22" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(22)">Check</button><button onclick="sol(22)">Show solution</button><span class="res" id="res22"></span></div>
+<div class="sol" id="sol22"><div>Answer:</div><b>D</b><div>ELSE IF zincirinde ilk doğru dal çalışır: 95 >= 60 hemen doğru → <b>D</b>.</div></div></div>
+<div class="q" id="q23"><p class="qt"><span class="num">24.</span>How many times is <code>Hello</code> printed?</p><pre>FOR i ← 1 TO 10 STEP 3 DO
+    PRINT &quot;Hello&quot;
+ENDFOR</pre><input class="ans" id="in23" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(23)">Check</button><button onclick="sol(23)">Show solution</button><span class="res" id="res23"></span></div>
+<div class="sol" id="sol23"><div>Answer:</div><b>4</b><div>i sırasıyla 1, 4, 7, 10 (10 dahil) → <b>4</b> kez.</div></div></div>
+<div class="q" id="q24"><p class="qt"><span class="num">25.</span>What will be the output?</p><pre>FOR i ← 10 TO 1 STEP -3 DO
+    PRINT i, &quot; &quot;
+ENDFOR</pre><input class="ans" id="in24" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(24)">Check</button><button onclick="sol(24)">Show solution</button><span class="res" id="res24"></span></div>
+<div class="sol" id="sol24"><div>Answer:</div><b>10 7 4 1</b><div>10'dan 1'e −3 adımla: 10, 7, 4, 1.</div></div></div>
+<div class="q" id="q25"><p class="qt"><span class="num">26.</span>What will be the output?</p><pre>x ← 5
+WHILE x &lt; 5 DO
+    x ← x + 1
+ENDWHILE
+PRINT x * 2</pre><input class="ans" id="in25" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(25)">Check</button><button onclick="sol(25)">Show solution</button><span class="res" id="res25"></span></div>
+<div class="sol" id="sol25"><div>Answer:</div><b>10</b><div>5 < 5 en başta yanlış olduğundan döngü hiç çalışmaz; x = 5 kalır → 10.</div></div></div>
+<div class="q" id="q26"><p class="qt"><span class="num">27.</span>What is the final value of <code>count</code>?</p><pre>count ← 0
+FOR i ← 1 TO 4 DO
+    FOR j ← i TO 4 DO
+        count ← count + 1
+    ENDFOR
+ENDFOR
+PRINT count</pre><input class="ans" id="in26" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(26)">Check</button><button onclick="sol(26)">Show solution</button><span class="res" id="res26"></span></div>
+<div class="sol" id="sol26"><div>Answer:</div><b>10</b><div>İç döngü i'den 4'e gider: 4 + 3 + 2 + 1 = <b>10</b>.</div></div></div>
+<div class="q" id="q27"><p class="qt"><span class="num">28.</span>What will be the output?</p><pre>n ← 1200, rev ← 0
+WHILE n &gt; 0 DO
+    rev ← rev * 10 + n % 10
+    n ← n / 10 (integer division)
+ENDWHILE
+PRINT rev</pre><input class="ans" id="in27" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(27)">Check</button><button onclick="sol(27)">Show solution</button><span class="res" id="res27"></span></div>
+<div class="sol" id="sol27"><div>Answer:</div><b>21</b><div>Sondaki sıfırlar ters çevrilince başa geçer ve yok olur: <b>21</b>.</div></div></div>
+<div class="q" id="q28"><p class="qt"><span class="num">29.</span>What will be the output?</p><pre>FOR i ← 1 TO 4 DO
+    FOR j ← 1 TO i DO
+        PRINT j % 2
+    ENDFOR
+    PRINT &quot;\n&quot;
+ENDFOR</pre><textarea class="ans" id="in28" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(28)">Check</button><button onclick="sol(28)">Show solution</button><span class="res" id="res28"></span></div>
+<div class="sol" id="sol28"><div>Answer:</div><pre>1
+10
+101
+1010</pre><div>Tek j'ler 1, çift j'ler 0 basar.</div></div></div>
+<div class="q" id="q29"><p class="qt"><span class="num">30.</span>What will be the output?</p><pre>FOR i ← 1 TO 3 DO
+    FOR j ← 3 TO 1 STEP -1 DO
+        IF j &lt;= i THEN PRINT &quot;*&quot; ELSE PRINT &quot;-&quot; ENDIF
+    ENDFOR
+    PRINT &quot;\n&quot;
+ENDFOR</pre><textarea class="ans" id="in29" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" onclick="check(29)">Check</button><button onclick="sol(29)">Show solution</button><span class="res" id="res29"></span></div>
+<div class="sol" id="sol29"><div>Answer:</div><pre>--*
+-**
+***</pre><div>j, 3'ten 1'e iner; j <= i sağ taraftaki sütunlardır.</div></div></div>
+<div class="q" id="q30"><p class="qt"><span class="num">31.</span><i>Final-style.</i> Binary → decimal. What will be the output?</p><pre>bin ← 1011, dec ← 0, p ← 1
+WHILE bin &gt; 0 DO
+    dec ← dec + (bin % 10) * p
+    p ← p * 2
+    bin ← bin / 10 (integer division)
+ENDWHILE
+PRINT dec</pre><input class="ans" id="in30" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(30)">Check</button><button onclick="sol(30)">Show solution</button><span class="res" id="res30"></span></div>
+<div class="sol" id="sol30"><div>Answer:</div><b>11</b><div>1·1 + 1·2 + 0·4 + 1·8 = <b>11</b>.</div></div></div>
+<div class="q" id="q31"><p class="qt"><span class="num">32.</span>Write the STEP value so that the loop prints <code>20 15 10 5</code>.</p><pre>FOR i ← 20 TO 2 STEP ( ? ) DO
+    PRINT i, &quot; &quot;
+ENDFOR</pre><input class="ans" id="in31" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(31)">Check</button><button onclick="sol(31)">Show solution</button><span class="res" id="res31"></span></div>
+<div class="sol" id="sol31"><div>Answer:</div><b>-5</b><div>20'den 2'ye 5'er azalmak için <b>-5</b>.</div></div></div>
+<div class="q" id="q32"><p class="qt"><span class="num">33.</span><i>Final-style.</i> What will be the output for <code>a = 2, b = 4, c = 3</code>?</p><pre>d ← b^2 − 4ac
+IF (d &gt; 0) THEN OUTPUT &quot;2 roots&quot;
+ELSE IF (d == 0) THEN OUTPUT &quot;1 root&quot;
+ELSE OUTPUT &quot;There is no real root&quot;
+ENDIF</pre><input class="ans" id="in32" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(32)">Check</button><button onclick="sol(32)">Show solution</button><span class="res" id="res32"></span></div>
+<div class="sol" id="sol32"><div>Answer:</div><b>There is no real root</b><div>d = 16 − 24 = −8 < 0 → gerçek kök yok.</div></div></div>
+<div class="q" id="q33"><p class="qt"><span class="num">34.</span><i>Final-style.</i> Student's final grade. What will be the output for <code>midterm = 40, final = 58</code>?</p><pre>grade ← midterm * 0.4 + final * 0.6
+IF (grade &gt;= 50) AND (final &gt;= 50) THEN
+    PRINT grade, &quot; PASS&quot;
+ELSE
+    PRINT grade, &quot; FAIL&quot;
+ENDIF</pre><input class="ans" id="in33" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(33)">Check</button><button onclick="sol(33)">Show solution</button><span class="res" id="res33"></span></div>
+<div class="sol" id="sol33"><div>Answer:</div><b>50.8 PASS</b><div>grade = 16 + 34.8 = 50.8 >= 50 ve final = 58 >= 50 → <b>50.8 PASS</b>.</div></div></div>
+<div class="q" id="q34"><p class="qt"><span class="num">35.</span>What will be the output? (Independent IFs trap)</p><pre>x ← 10
+IF x &gt;= 10 THEN x ← x - 4 ENDIF
+IF x &gt;= 6 THEN x ← x - 3 ENDIF
+IF x &lt; 5 THEN x ← x + 10 ELSE x ← x + 1 ENDIF
+PRINT x</pre><input class="ans" id="in34" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(34)">Check</button><button onclick="sol(34)">Show solution</button><span class="res" id="res34"></span></div>
+<div class="sol" id="sol34"><div>Answer:</div><b>13</b><div>Üçü de bağımsız IF! 10 → 6 → 3 → <b>13</b>.</div></div></div>
+<div class="q" id="q35"><p class="qt"><span class="num">36.</span>What will be the output for <code>X = −450</code>? (Lecture notes, slide 18)</p><pre>INPUT X
+N ← 1, T ← X
+REPEAT
+    X ← X / 10 (real division)
+    IF NOT (X &lt; 1) THEN N ← N + 1 ENDIF
+UNTIL (X &lt; 1)
+PRINT N, &quot; &quot;, T</pre><input class="ans" id="in35" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(35)">Check</button><button onclick="sol(35)">Show solution</button><span class="res" id="res35"></span></div>
+<div class="sol" id="sol35"><div>Answer:</div><b>1 -450</b><div>İlk bölmede X = −45 < 1 hemen doğru çıkar; N = 1 kalır → <b>1 -450</b>.</div></div></div>
+
+<script>
+
+var QS = [{"ans": ["1=1\n2*=2\n3*1=4\n4*2*=6\n5*3*1=9"], "norm": "out"}, {"ans": ["*=0\n*1=1\n*2*=2\n*3*1=4\n*4*2*=6"], "norm": "out"}, {"ans": ["4-2-=6\n3-1=4\n2-=2\n1=1"], "norm": "out"}, {"ans": ["1=1\n2*=3\n3*1=7\n4*2*=13"], "norm": "out"}, {"ans": ["1=1\n#=0\n31=4\n##=0\n531=9"], "norm": "out"}, {"ans": ["*=0\n21=3\n*2*=2\n4321=10"], "norm": "out"}, {"ans": ["*=0\n*1=1\n3**=3\n**2*=2\n*4**1=5"], "norm": "out"}, {"ans": ["1=1\n2*=2\n3*1=3\n4*2*=8"], "norm": "out"}, {"ans": ["...1=1\n..2.=2\n.3.1=4\n4.2.=6"], "norm": "out"}, {"ans": ["2*=2\n4*2*=6\n6*4*2*=12"], "norm": "out"}, {"ans": ["1:0\n*2:1\n1*3:1\n*2*4:2"], "norm": "out"}, {"ans": ["(m+k)%2==0", "m+k%2==0", "(k+m)%2==0", "(m-k)%2==0", "m%2==k%2", "k%2==m%2"], "norm": "code"}, {"ans": ["10001\n10010\n01100"], "norm": "out"}, {"ans": ["01001\n10110\n00010"], "norm": "out"}, {"ans": ["1001\n0110\n0010"], "norm": "out"}, {"ans": ["1"], "norm": "num"}, {"ans": ["22"], "norm": "num"}, {"ans": ["Index=Index-2", "Index←Index-2", "Index-=2", "Index<-Index-2"], "norm": "code"}, {"ans": ["Index=Index-2", "Index←Index-2", "Index-=2", "Index<-Index-2"], "norm": "code"}, {"ans": ["Index=Index+2", "Index←Index+2", "Index+=2", "Index<-Index+2", "Index=2+Index"], "norm": "code"}, {"ans": ["112"], "norm": "num"}, {"ans": ["2 2 2 2"], "norm": "ws"}, {"ans": ["D"], "norm": "text"}, {"ans": ["4"], "norm": "num"}, {"ans": ["10 7 4 1"], "norm": "ws"}, {"ans": ["10"], "norm": "num"}, {"ans": ["10"], "norm": "num"}, {"ans": ["21"], "norm": "num"}, {"ans": ["1\n10\n101\n1010"], "norm": "out"}, {"ans": ["--*\n-**\n***"], "norm": "out"}, {"ans": ["11"], "norm": "num"}, {"ans": ["-5"], "norm": "num"}, {"ans": ["There is no real root"], "norm": "text"}, {"ans": ["50.8 PASS"], "norm": "ws"}, {"ans": ["13"], "norm": "num"}, {"ans": ["1 -450"], "norm": "ws"}];
+function norm(s, mode) {
+  s = String(s).replace(/\r/g, "").replace(/[−–]/g, "-").replace(/[“”„]/g, '"').replace(/[‘’]/g, "'");
+  if (mode === "out") {
+    var L = s.split("\n").map(function (l) { return l.replace(/\s+$/, ""); });
+    while (L.length && L[0] === "") L.shift();
+    while (L.length && L[L.length - 1] === "") L.pop();
+    return L.join("\n");
+  }
+  if (mode === "ws") {
+    return s.split("\n").map(function (l) { return l.trim().replace(/\s+/g, " "); })
+            .filter(function (l) { return l !== ""; }).join("\n").toLowerCase();
+  }
+  if (mode === "text") {
+    return s.trim().replace(/^["']+|["']+$/g, "").replace(/\s+/g, " ").toLowerCase();
+  }
+  if (mode === "num") {
+    var t = s.trim().replace(/\s+/g, "").replace(",", ".");
+    var v = Number(t);
+    return isNaN(v) || t === "" ? "x:" + t.toLowerCase() : v;
+  }
+  if (mode === "case_exact") {
+    return s.trim().replace(/^["']+|["']+$/g, "");
+  }
+  if (mode === "rep") {
+    var t = s.trim().replace(/_(?:16|10|8|2)\s*$/i, "").replace(/[\s_₀-₉]/g, "").replace(/,/g, ".").toUpperCase();
+    if (t.length >= 2 && t[0] === "(" && t[t.length - 1] === ")" && t.indexOf("(", 1) >= 0) {
+      var d = 0, wraps = true;
+      for (var k = 0; k < t.length - 1; k++) {
+        if (t[k] === "(") d++; else if (t[k] === ")") d--;
+        if (d === 0) { wraps = false; break; }
+      }
+      if (wraps) t = t.slice(1, -1);
+    }
+    t = t.replace(/^0X/, "");
+    var idx = t.indexOf(".");
+    if (idx < 0) return t.replace(/^0+/, "") || "0";
+    var ip = t.slice(0, idx).replace(/^0+/, "") || "0";
+    var fp = t.slice(idx + 1);
+    return ip + "." + fp;
+  }
+  if (mode === "bits" || mode === "bits_width" || mode === "bits_frac") {
+    var raw = s.trim().replace(/[\s_()₀-₉]/g, "").replace(/,/g, ".");
+    var had0x = /^0[xX]/.test(raw);
+    var t = raw.toUpperCase();
+    if (had0x) t = t.slice(2);
+    else if (/^0B[01.]+$/.test(t)) t = t.slice(2);
+    if (mode === "bits_width") return t;
+    var p = t.split(".");
+    var ip = p[0].replace(/^0+/, "") || "0";
+    if (mode === "bits_frac") {
+      return p.length > 1 ? ip + "." + p.slice(1).join("") : ip;
+    }
+    if (p.length > 1) { var fp = p.slice(1).join("").replace(/0+$/, ""); return fp ? ip + "." + fp : ip; }
+    return ip;
+  }
+  if (mode === "code") {
+    return s.toLowerCase().replace(/←|<-/g, "=").replace(/≤/g, "<=").replace(/≥/g, ">=")
+            .replace(/"/g, "'").replace(/\s+/g, "").replace(/;+$/, "");
+  }
+  if (mode === "formula") {
+    var t = s.toUpperCase().replace(/\s+/g, "").replace(/;/g, ",");
+    return t.charAt(0) === "=" ? t : "=" + t;
+  }
+  return s.trim();
+}
+function same(a, b, mode) {
+  var x = norm(a, mode), y = norm(b, mode);
+  if (mode === "num" && typeof x === "number" && typeof y === "number")
+    return Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(y));
+  return x === y;
+}
+var N = QS.length;
+function score() {
+  var ok = document.querySelectorAll(".q.ok").length, bad = document.querySelectorAll(".q.bad").length;
+  document.getElementById("score").textContent = "Score: " + ok + " / " + N + (bad ? "   (wrong: " + bad + ")" : "");
+}
+function check(i) {
+  var q = QS[i], box = document.getElementById("q" + i), inp = document.getElementById("in" + i);
+  if (!inp.value.trim()) return;
+  var good = q.ans.some(function (a) { return same(inp.value, a, q.norm); });
+  box.classList.remove("ok", "bad"); box.classList.add(good ? "ok" : "bad");
+  document.getElementById("res" + i).textContent = good ? "✔ Correct" : "✘ Wrong";
+  score();
+}
+function sol(i) { document.getElementById("sol" + i).classList.toggle("open"); }
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.id.indexOf("in") === 0) check(+e.target.id.slice(2));
+  if (e.key === "Enter" && e.ctrlKey && e.target.tagName === "TEXTAREA") check(+e.target.id.slice(2));
+});
+score();
+</script>
+<script id="pcq-persist">
+/* İlerleme kaydı: cevaplar ve doğru/yanlış durumu tarayıcıda (localStorage) saklanır. */
+(function () {
+  var KEY = "pcq:" + (location.pathname.split("/").pop() || "set");
+  function qkey(box) {
+    var qt = box.querySelector(".qt");
+    return qt ? qt.textContent.replace(/\s+/g, " ").trim().slice(0, 120) : box.id;
+  }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  var saving = false;
+  function saveAll() {
+    if (saving) return;
+    var data = {}, n = 0, ok = 0, bad = 0;
+    document.querySelectorAll(".q").forEach(function (box) {
+      var i = box.id.slice(1), inp = document.getElementById("in" + i);
+      var st = box.classList.contains("ok") ? "ok" : box.classList.contains("bad") ? "bad" : "";
+      var v = inp ? inp.value : "";
+      var starter = (typeof QS !== "undefined" && QS[i] && QS[i].starter) || "";
+      n++; if (st === "ok") ok++; if (st === "bad") bad++;
+      if (st || (v && v !== starter)) data[qkey(box)] = { v: v, s: st };
+    });
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      localStorage.setItem(KEY + ":sum", JSON.stringify({ n: n, ok: ok, bad: bad, t: Date.now() }));
+    } catch (e) {}
+  }
+  var timer = null;
+  function later() { clearTimeout(timer); timer = setTimeout(saveAll, 300); }
+
+  var data = load();
+  saving = true;
+  document.querySelectorAll(".q").forEach(function (box) {
+    var d = data[qkey(box)]; if (!d) return;
+    var i = box.id.slice(1), inp = document.getElementById("in" + i), res = document.getElementById("res" + i);
+    if (inp && typeof d.v === "string") inp.value = d.v;
+    if (d.s) {
+      box.classList.add(d.s);
+      if (res) {
+        var txt = d.s === "ok" ? "✔ Correct (saved)" : "✘ Wrong (saved)";
+        if (res.tagName === "SPAN") res.textContent = txt;
+        else res.innerHTML = '<span class="res">' + txt + "</span>";
+      }
+    }
+  });
+  saving = false;
+  if (typeof score === "function") score();
+  saveAll();
+
+  document.addEventListener("input", function (e) { if (e.target.id && e.target.id.indexOf("in") === 0) later(); });
+  var mo = new MutationObserver(later);
+  document.querySelectorAll(".q").forEach(function (box) { mo.observe(box, { attributes: true, attributeFilter: ["class"] }); });
+  window.addEventListener("beforeunload", saveAll);
+
+  window.resetAll = function () {
+    if (!confirm("Bu setteki TÜM cevaplar ve ilerleme silinsin mi?\nClear all answers and saved progress for this set?")) return;
+    saving = true;
+    for (var i = 0; i < N; i++) {
+      var q = (typeof QS !== "undefined") ? QS[i] : {};
+      var inp = document.getElementById("in" + i); if (inp) inp.value = (q && q.kind === "code") ? (q.starter || "") : "";
+      var box = document.getElementById("q" + i); if (box) box.classList.remove("ok", "bad");
+      var res = document.getElementById("res" + i); if (res) res.innerHTML = "";
+      var sl = document.getElementById("sol" + i); if (sl) sl.classList.remove("open");
+    }
+    saving = false;
+    try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + ":sum"); } catch (e) {}
+    if (typeof score === "function") score();
+    saveAll();
+    window.scrollTo(0, 0);
+  };
+})();
+</script>
+</body></html>

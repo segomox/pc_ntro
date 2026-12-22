@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PC Intro — Excel (30 write + 12 output)</title><style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;max-width:860px;margin:0 auto;padding:0 18px 80px;color:#1d1d1f;background:#fff;line-height:1.5}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:12px 0 10px;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;flex:1}
+#score{font-weight:600;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid #bbb;background:#f6f6f6;border-radius:5px;cursor:pointer}
+button:hover{background:#ececec}
+button.main{background:#1f4e79;color:#fff;border-color:#1f4e79}
+h2{font-size:17px;margin:34px 0 6px;color:#1f4e79;border-bottom:2px solid #1f4e79;padding-bottom:3px}
+.note{color:#555;font-size:14px;margin:8px 0 0}
+.q{border:1px solid #e2e2e2;border-left:4px solid #ccc;border-radius:6px;padding:12px 14px;margin:14px 0}
+.q.ok{border-left-color:#2e8b57;background:#f4fbf6}
+.q.bad{border-left-color:#c0392b;background:#fdf5f4}
+.qt{margin:0 0 8px}
+.num{font-weight:700;color:#1f4e79;margin-right:6px}
+pre{background:#f5f5f5;border:1px solid #e4e4e4;border-radius:4px;padding:9px 11px;overflow-x:auto;font:13.5px/1.45 ui-monospace,"DejaVu Sans Mono",Consolas,monospace;margin:6px 0 10px}
+code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:13.5px;background:#f2f2f2;padding:1px 4px;border-radius:3px}
+input.ans,textarea.ans{width:100%;font:14px ui-monospace,"DejaVu Sans Mono",Consolas,monospace;padding:7px 9px;border:1px solid #bbb;border-radius:4px}
+textarea.ans{min-height:84px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.res{font-weight:600;font-size:14px}
+.q.ok .res{color:#2e8b57}.q.bad .res{color:#c0392b}
+.sol{display:none;margin-top:10px;padding:9px 12px;background:#fffbea;border:1px solid #f0e2a8;border-radius:4px;font-size:14.5px}
+.sol.open{display:block}
+.sol pre{background:#fff}
+.hint{color:#777;font-size:12.5px;margin-left:auto}
+table.t{border-collapse:collapse;font-size:13.5px;margin:6px 0 14px}
+table.t th,table.t td{border:1px solid #ccc;padding:3px 9px;text-align:left}
+table.t th{background:#eef3f8}
+table.t td.rn{background:#eef3f8;color:#555;text-align:center}
+.tcap{font-weight:600;font-size:14px;margin-top:8px}
+#tpanel{display:none;position:fixed;right:14px;bottom:60px;max-height:75vh;overflow:auto;background:#fff;border:1px solid #bbb;border-radius:6px;padding:8px 14px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:9}
+#tpanel.open{display:block}
+#tbtn{position:fixed;right:14px;bottom:14px;z-index:10}
+textarea.code{width:100%;min-height:170px;font:13.5px/1.45 ui-monospace,"DejaVu Sans Mono",Consolas,monospace;padding:8px 10px;border:1px solid #bbb;border-radius:4px;tab-size:4;resize:vertical;background:#fcfcfc}
+textarea.code.blank{min-height:48px}
+.part{background:#1f4e79;color:#fff;padding:6px 12px;border-radius:5px;font-size:16px;margin:30px 0 4px;border:none}
+.ex{font-size:13.5px;color:#333;margin:4px 0 8px}
+.ex pre{margin:3px 0 6px}
+.out{margin-top:10px;font-size:14px}
+.out .msg{font-weight:600}
+.tr{border:1px solid #e3e3e3;border-radius:4px;margin:6px 0;padding:6px 9px;background:#fff}
+.tr.p{border-left:4px solid #2e8b57}.tr.f{border-left:4px solid #c0392b}
+.tr pre{margin:3px 0;max-height:220px}
+.cols{display:flex;gap:10px}.cols>div{flex:1;min-width:0}
+.small{font-size:12.5px;color:#666}
+.warn{color:#b15c00;font-weight:600}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 6px;border-radius:4px;background:#e8f0fe;color:#1f4e79;margin-right:6px;vertical-align:middle}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.tabs button.active{background:#1f4e79;color:#fff;border-color:#1f4e79}
+.exam-pane{display:none}
+.exam-pane.active{display:block}
+</style></head><body>
+<header><h1>PC Intro — Excel (30 write + 12 output)</h1><a href="index.html" style="font-size:14px">← Ana Sayfa</a><span id="score"></span><span class="small" title="Cevaplar otomatik kaydedilir">💾 auto-saved</span><button onclick="resetAll()">Sıfırla / Reset</button></header>
+<p class="note">Öncelik <b>Part A</b> (sınav taslağındaki <code>AND/OR</code> yasak + 2/3 <code>IF</code> kısıtları ve operatörsüz <code>AVERAGE(SUMIF, COUNTIF)</code>) ve <b>Part B</b> (Quiz 2–3–4 kalıpları). Sağ alttaki <b>Tables</b> düğmesi tabloları her an gösterir.</p>
+<h2>Tables</h2><div class="tcap">Table 1 — Items (Exam template: Color, Size, Price; rows 2–7)</div><table class="t"><tr><th></th><th>A: Item</th><th>B: Color</th><th>C: Size</th><th>D: Price</th></tr><tr><td class="rn">2</td><td>IT-1</td><td>green</td><td>medium</td><td>80</td></tr><tr><td class="rn">3</td><td>IT-2</td><td>red</td><td>small</td><td>90</td></tr><tr><td class="rn">4</td><td>IT-3</td><td>blue</td><td>large</td><td>120</td></tr><tr><td class="rn">5</td><td>IT-4</td><td>red</td><td>medium</td><td>150</td></tr><tr><td class="rn">6</td><td>IT-5</td><td>green</td><td>medium</td><td>200</td></tr><tr><td class="rn">7</td><td>IT-6</td><td>red</td><td>large</td><td>100</td></tr></table><div class="tcap">Table 2 — Transactions (Exam template: C2:C14 Product, D2:D14 Revenue)</div><table class="t"><tr><th></th><th>A: Tx</th><th>B: Region</th><th>C: Product</th><th>D: Revenue</th></tr><tr><td class="rn">2</td><td>T01</td><td>North</td><td>Phone</td><td>600</td></tr><tr><td class="rn">3</td><td>T02</td><td>South</td><td>Laptop</td><td>1200</td></tr><tr><td class="rn">4</td><td>T03</td><td>North</td><td>Tablet</td><td>400</td></tr><tr><td class="rn">5</td><td>T04</td><td>South</td><td>Phone</td><td>800</td></tr><tr><td class="rn">6</td><td>T05</td><td>East</td><td>Phone</td><td>500</td></tr><tr><td class="rn">7</td><td>T06</td><td>North</td><td>Laptop</td><td>1100</td></tr><tr><td class="rn">8</td><td>T07</td><td>North</td><td>Phone</td><td>700</td></tr><tr><td class="rn">9</td><td>T08</td><td>South</td><td>Tablet</td><td>350</td></tr><tr><td class="rn">10</td><td>T09</td><td>East</td><td>Laptop</td><td>950</td></tr><tr><td class="rn">11</td><td>T10</td><td>North</td><td>Phone</td><td>400</td></tr><tr><td class="rn">12</td><td>T11</td><td>South</td><td>Phone</td><td>650</td></tr><tr><td class="rn">13</td><td>T12</td><td>East</td><td>Tablet</td><td>450</td></tr><tr><td class="rn">14</td><td>T13</td><td>North</td><td>Laptop</td><td>1300</td></tr></table><div class="tcap">Table 3 — Invoices (Lecture slides s. 243–244)</div><table class="t"><tr><th></th><th>A: Invoice</th><th>B: Amount Invoice</th><th>C: Amount Received</th><th>D: Test?</th></tr><tr><td class="rn">2</td><td>INV-1</td><td>450</td><td>450</td><td>Yes</td></tr><tr><td class="rn">3</td><td>INV-2</td><td>380</td><td>100</td><td>No</td></tr><tr><td class="rn">4</td><td>INV-3</td><td>210</td><td>210</td><td>Yes</td></tr><tr><td class="rn">5</td><td>INV-4</td><td>620</td><td>300</td><td>No</td></tr><tr><td class="rn">6</td><td>INV-5</td><td>200</td><td>0</td><td>No</td></tr><tr><td class="rn">7</td><td>INV-6</td><td>400</td><td>395</td><td>Yes</td></tr></table><div class="tcap">Table 4 — Scores (Lecture slides s. 245–248)</div><table class="t"><tr><th></th><th>A: Student</th><th>B: Score 1</th><th>C: Score 2</th><th>D: Score 3</th></tr><tr><td class="rn">2</td><td>Ali</td><td>55</td><td>60</td><td>80</td></tr><tr><td class="rn">3</td><td>Bora</td><td>49</td><td>90</td><td>95</td></tr><tr><td class="rn">4</td><td>Cem</td><td>70</td><td>59</td><td>76</td></tr><tr><td class="rn">5</td><td>Dila</td><td>85</td><td>85</td><td>75</td></tr><tr><td class="rn">6</td><td>Ece</td><td>50</td><td>60</td><td>76</td></tr></table><div class="tcap">Table 5 — Stock &amp; Flowers (Quiz 2–3: qz2, qz3, qz6, 133305)</div><table class="t"><tr><th></th><th>A: Product</th><th>B: Region</th><th>C: In Stock</th><th>D: Sold</th><th>E: Price</th></tr><tr><td class="rn">2</td><td>Cheese</td><td>North</td><td>25</td><td>5</td><td>120</td></tr><tr><td class="rn">3</td><td>Lime</td><td>South</td><td>30</td><td>0</td><td>15</td></tr><tr><td class="rn">4</td><td>Rose</td><td>South</td><td>25</td><td>10</td><td>300</td></tr><tr><td class="rn">5</td><td>Lime</td><td>North</td><td>20</td><td>5</td><td>18</td></tr><tr><td class="rn">6</td><td>Carnations</td><td>South</td><td>30</td><td>15</td><td>250</td></tr><tr><td class="rn">7</td><td>Rose</td><td>West</td><td>40</td><td>20</td><td>300</td></tr><tr><td class="rn">8</td><td>Lime</td><td>South</td><td>12</td><td>5</td><td>21</td></tr><tr><td class="rn">9</td><td>Milk</td><td>North</td><td>19</td><td>5</td><td>30</td></tr></table>
+<h2 class="part">Part A — Sınav Taslağı: Kısıtlı Formül Yazma (15)</h2>
+<p class="note">Bu bölüm [sınav_taslagı.txt] içindeki 3 temel Excel kalıbını birebir ölçer: (1) <code>AND/OR</code> yasakken 2 <code>IF</code> ile VE/VEYA, (2) <code>AND/OR</code> yasakken <b>en fazla 3 <code>IF</code></b> ile karma <code>(A VE B) VEYA C</code> / <code>(A VEYA B) VE C</code>, (3) <b>operatörsüz ve en fazla 3 fonksiyonla</b> iki ayrı özet değerin ortalaması (<code>AVERAGE(SUMIF(...), COUNTIF(...))</code>). Formülünüz hem görünen tabloda hem 2 gizli sınır-değer tablosunda test edilir.</p>
+<div class="q" id="q0"><p class="qt"><span class="num">1.</span><span class="badge">Sınav Taslağı</span>Table 1. Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if Color (B2) is <code>"green"</code> <b>and</b> Size (C2) is <code>"medium"</code>, otherwise leaves the cell blank (<code>""</code>). <b>Constraint:</b> <code>AND</code> and <code>OR</code> are <b>forbidden</b>; use <b>at most 2 <code>IF</code></b> functions.</p><input class="ans" id="in0" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn0" onclick="check(0)">Check</button><button onclick="sol(0)">Show solution</button></div>
+<div id="res0"></div><div class="sol" id="sol0"><div>Model answer:</div><pre>=IF(B2=&quot;green&quot;,IF(C2=&quot;medium&quot;,&quot;x&quot;,&quot;&quot;),&quot;&quot;)</pre><div><code>AND</code> yasak olduğunda ikinci koşul ilk <code>IF</code>'in <b>doğru</b> dalına yazılır. Her iki <code>IF</code>'in yanlış dalında <code>""</code> olmalıdır; unutulursa <code>FALSE</code> yazar.</div></div></div>
+<div class="q" id="q1"><p class="qt"><span class="num">2.</span><span class="badge">Sınav Taslağı</span>Table 1. Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if <b>(Color is <code>"red"</code> AND Price &gt; 100) OR Size is <code>"small"</code></b>, otherwise <code>""</code>. <b>Constraint:</b> <code>AND</code> and <code>OR</code> are <b>forbidden</b>; use <b>at most 3 <code>IF</code></b> functions.</p><input class="ans" id="in1" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn1" onclick="check(1)">Check</button><button onclick="sol(1)">Show solution</button></div>
+<div id="res1"></div><div class="sol" id="sol1"><div>Model answer:</div><pre>=IF(C2=&quot;small&quot;,&quot;x&quot;,IF(B2=&quot;red&quot;,IF(D2&gt;100,&quot;x&quot;,&quot;&quot;),&quot;&quot;))</pre><div><b>Sınavın kritik kuralı:</b> <code>(A VE B) VEYA C</code> mantığını <b>3 IF</b> ile yazmak için tek başına <code>"x"</code> üreten <b>VEYA dalı (<code>C2="small"</code>) en dıştaki IF'e</b> konmalıdır! Önce <code>B2="red"</code> kontrol edilirse <code>C2="small"</code> iki ayrı yanlış dalda tekrar eder ve 4 IF harcanır.</div></div></div>
+<div class="q" id="q2"><p class="qt"><span class="num">3.</span><span class="badge">Sınav Taslağı</span>Table 2. Cells <code>C2:C14</code> contain product names and <code>D2:D14</code> contain the revenue from each transaction. Write a formula that shows the <b>arithmetic mean of these two values</b>:<br>• the number of <code>"Phone"</code> transactions<br>• the total revenue from <code>"Phone"</code> transactions<br><b>Constraint:</b> Use <b>at most three Excel functions</b> and <b>no operators</b>.</p><input class="ans" id="in2" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn2" onclick="check(2)">Check</button><button onclick="sol(2)">Show solution</button></div>
+<div id="res2"></div><div class="sol" id="sol2"><div>Model answer:</div><pre>=AVERAGE(SUMIF(C2:C14,&quot;Phone&quot;,D2:D14),COUNTIF(C2:C14,&quot;Phone&quot;))</pre><div><b>Çok önemli okuma farkı:</b> Burada işlem başına ortalama gelir (<code>AVERAGEIF</code> = toplam/adet) <b>değil</b>, <code>(adet + toplam gelir) / 2</code> isteniyor! <code>+</code> ve <code>/</code> yasak olduğu için <code>AVERAGE(SUMIF(...), COUNTIF(...))</code> yazılır (toplam 3 fonksiyon, 0 operatör).</div></div></div>
+<div class="q" id="q3"><p class="qt"><span class="num">4.</span><span class="badge">Sınav Taslağı</span>Table 1. Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if Color is <code>"red"</code> <b>or</b> Size is <code>"small"</code>, otherwise <code>""</code>. <b>Constraint:</b> <code>AND</code> and <code>OR</code> are <b>forbidden</b>; use <b>at most 2 <code>IF</code></b> functions.</p><input class="ans" id="in3" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn3" onclick="check(3)">Check</button><button onclick="sol(3)">Show solution</button></div>
+<div id="res3"></div><div class="sol" id="sol3"><div>Model answer:</div><pre>=IF(B2=&quot;red&quot;,&quot;x&quot;,IF(C2=&quot;small&quot;,&quot;x&quot;,&quot;&quot;))</pre><div><code>OR</code> yasakken ikinci koşul ilk <code>IF</code>'in <b>yanlış</b> dalına yazılır: ilk koşul doğruysa hemen <code>"x"</code>, değilse ikinci koşula bakılır.</div></div></div>
+<div class="q" id="q4"><p class="qt"><span class="num">5.</span><span class="badge">Sınav Taslağı</span>Table 1. Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if <b>(Color is <code>"green"</code> OR Color is <code>"blue"</code>) AND Price &gt;= 100</b>, otherwise <code>""</code>. <b>Constraint:</b> <code>AND</code> and <code>OR</code> are <b>forbidden</b>; use <b>at most 3 <code>IF</code></b> functions.</p><input class="ans" id="in4" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn4" onclick="check(4)">Check</button><button onclick="sol(4)">Show solution</button></div>
+<div id="res4"></div><div class="sol" id="sol4"><div>Model answer:</div><pre>=IF(D2&gt;=100,IF(B2=&quot;green&quot;,&quot;x&quot;,IF(B2=&quot;blue&quot;,&quot;x&quot;,&quot;&quot;)),&quot;&quot;)</pre><div>Simetrik <b>3 IF kuralı:</b> <code>(A VEYA B) VE C</code> için ortak zorunlu koşul olan <b><code>D2&gt;=100</code> en dıştaki IF'e</b> konmalıdır; aksi halde iki dalda tekrarlanıp 4 IF gerekir.</div></div></div>
+<div class="q" id="q5"><p class="qt"><span class="num">6.</span><span class="badge">Sınav Taslağı</span>Table 1. Write a formula for <b>E2</b> (copied down to E7) that returns <code>"OK"</code> if <b>(Size is <code>"large"</code> AND Price &gt;= 100) OR Color is <code>"green"</code></b>, otherwise <code>""</code>. <b>Constraint:</b> <code>AND</code> and <code>OR</code> are <b>forbidden</b>; use <b>at most 3 <code>IF</code></b> functions.</p><input class="ans" id="in5" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn5" onclick="check(5)">Check</button><button onclick="sol(5)">Show solution</button></div>
+<div id="res5"></div><div class="sol" id="sol5"><div>Model answer:</div><pre>=IF(B2=&quot;green&quot;,&quot;OK&quot;,IF(C2=&quot;large&quot;,IF(D2&gt;=100,&quot;OK&quot;,&quot;&quot;),&quot;&quot;))</pre><div>VEYA dalı <code>B2="green"</code> dış IF'e konur; yanlışsa <code>C2="large"</code> ve <code>D2&gt;=100</code> iç içe kontrol edilir.</div></div></div>
+<div class="q" id="q6"><p class="qt"><span class="num">7.</span><span class="badge">Sınav Taslağı</span>Table 1. Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if Color is <code>"red"</code> <b>and</b> Size is <code>"medium"</code> <b>and</b> Price &gt; 100, otherwise <code>""</code>. <b>Constraint:</b> <code>AND</code> and <code>OR</code> are <b>forbidden</b>; use <b>at most 3 <code>IF</code></b> functions.</p><input class="ans" id="in6" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn6" onclick="check(6)">Check</button><button onclick="sol(6)">Show solution</button></div>
+<div id="res6"></div><div class="sol" id="sol6"><div>Model answer:</div><pre>=IF(B2=&quot;red&quot;,IF(C2=&quot;medium&quot;,IF(D2&gt;100,&quot;x&quot;,&quot;&quot;),&quot;&quot;),&quot;&quot;)</pre><div>Üçlü VE koşulu, her biri doğru dalına gömülü 3 iç içe <code>IF</code> ile yazılır; her düzeyin yanlış dalı <code>""</code> olmalıdır.</div></div></div>
+<div class="q" id="q7"><p class="qt"><span class="num">8.</span><span class="badge">Sınav Taslağı</span>Table 2. Write a formula that returns the <b>arithmetic mean of these two values</b>: the number of <code>"Laptop"</code> transactions and the total revenue from <code>"Laptop"</code> transactions. <b>Constraint:</b> Use <b>at most three Excel functions</b> and <b>no operators</b>.</p><input class="ans" id="in7" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn7" onclick="check(7)">Check</button><button onclick="sol(7)">Show solution</button></div>
+<div id="res7"></div><div class="sol" id="sol7"><div>Model answer:</div><pre>=AVERAGE(SUMIF(C2:C14,&quot;Laptop&quot;,D2:D14),COUNTIF(C2:C14,&quot;Laptop&quot;))</pre><div>İki özet değerin ortalaması operatörsüz <code>=AVERAGE(SUMIF(...), COUNTIF(...))</code> ile alınır.</div></div></div>
+<div class="q" id="q8"><p class="qt"><span class="num">9.</span><span class="badge">Sınav Taslağı</span>Table 2. Write a formula that returns the <b>arithmetic mean of these two values</b>: the number of <code>"Phone"</code> transactions in the <code>"North"</code> region, and the total revenue of <code>"Phone"</code> transactions in the <code>"North"</code> region. <b>Constraint:</b> Use <b>at most three Excel functions</b> and <b>no operators</b>.</p><input class="ans" id="in8" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn8" onclick="check(8)">Check</button><button onclick="sol(8)">Show solution</button></div>
+<div id="res8"></div><div class="sol" id="sol8"><div>Model answer:</div><pre>=AVERAGE(SUMIFS(D2:D14,C2:C14,&quot;Phone&quot;,B2:B14,&quot;North&quot;),COUNTIFS(C2:C14,&quot;Phone&quot;,B2:B14,&quot;North&quot;))</pre><div>İki ölçüt olduğu için <code>SUMIFS</code> (toplanan aralık <code>D2:D14</code> başta!) ve <code>COUNTIFS</code> kullanılır; dışına <code>AVERAGE</code> sarılır.</div></div></div>
+<div class="q" id="q9"><p class="qt"><span class="num">10.</span><span class="badge">Sınav Taslağı</span>Table 2. Write a formula that returns the <b>sum of these two values</b>: total <code>"Tablet"</code> revenue, and the number of all transactions with revenue strictly greater than 500. <b>Constraint:</b> Use <b>at most three Excel functions</b> and <b>no operators</b>.</p><input class="ans" id="in9" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn9" onclick="check(9)">Check</button><button onclick="sol(9)">Show solution</button></div>
+<div id="res9"></div><div class="sol" id="sol9"><div>Model answer:</div><pre>=SUM(SUMIF(C2:C14,&quot;Tablet&quot;,D2:D14),COUNTIF(D2:D14,&quot;&gt;500&quot;))</pre><div><code>+</code> operatörü yasak olduğundan iki sonuç <code>SUM(değer1, değer2)</code> içine argüman olarak verilir.</div></div></div>
+<div class="q" id="q10"><p class="qt"><span class="num">11.</span><span class="badge">Sınav Taslağı</span>Table 2. <b>Compare carefully with Q3!</b> Write a formula that returns the <b>average revenue per transaction</b> for <code>"Phone"</code>. <b>Constraint:</b> Use <b>at most one function</b> and <b>no operators</b>.</p><input class="ans" id="in10" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn10" onclick="check(10)">Check</button><button onclick="sol(10)">Show solution</button></div>
+<div id="res10"></div><div class="sol" id="sol10"><div>Model answer:</div><pre>=AVERAGEIF(C2:C14,&quot;Phone&quot;,D2:D14)</pre><div>Burada işlem başına ortalama (toplam/adet) istendiği için tek fonksiyonla <code>=AVERAGEIF(C2:C14,"Phone",D2:D14)</code> yazılır. Q3'teki <code>AVERAGE(SUMIF, COUNTIF)</code> ile karıştırılmamalıdır!</div></div></div>
+<div class="q" id="q11"><p class="qt"><span class="num">12.</span><span class="badge">Sınav Taslağı</span>Table 2. Write a formula that returns the <b>arithmetic mean of the highest revenue and the lowest revenue</b> in <code>D2:D14</code>. <b>Constraint:</b> Use <b>at most three Excel functions</b> and <b>no operators</b>.</p><input class="ans" id="in11" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn11" onclick="check(11)">Check</button><button onclick="sol(11)">Show solution</button></div>
+<div id="res11"></div><div class="sol" id="sol11"><div>Model answer:</div><pre>=AVERAGE(MAX(D2:D14),MIN(D2:D14))</pre><div><code>(MAX+MIN)/2</code> yerine operatörsüz <code>=AVERAGE(MAX(D2:D14),MIN(D2:D14))</code> kullanılır.</div></div></div>
+<div class="q" id="q12"><p class="qt"><span class="num">13.</span><span class="badge">Sınav Taslağı</span>Table 4. Write a formula for <b>E2</b> (copied down to E6) that returns <code>"Bonus"</code> if <b>(Score 1 &gt;= 70 OR Score 2 &gt;= 85) AND Score 3 &gt;= 76</b>, otherwise <code>""</code>. <b>Constraint:</b> <code>AND</code> and <code>OR</code> are <b>forbidden</b>; use <b>at most 3 <code>IF</code></b> functions.</p><input class="ans" id="in12" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn12" onclick="check(12)">Check</button><button onclick="sol(12)">Show solution</button></div>
+<div id="res12"></div><div class="sol" id="sol12"><div>Model answer:</div><pre>=IF(D2&gt;=76,IF(B2&gt;=70,&quot;Bonus&quot;,IF(C2&gt;=85,&quot;Bonus&quot;,&quot;&quot;)),&quot;&quot;)</pre><div>Zorunlu VE koşulu <code>D2&gt;=76</code> en dışta kontrol edilir; böylece 3 IF yeterlidir.</div></div></div>
+<div class="q" id="q13"><p class="qt"><span class="num">14.</span><span class="badge">Sınav Taslağı</span>Table 3. Write a formula for <b>E2</b> (copied down to E7) that returns <code>"Deficiency"</code> if <code>(Amount Invoice − Amount Received) &gt; 200</code> <b>and</b> <code>Test?</code> is <code>"No"</code>, otherwise <code>"Not Deficiency"</code>. <b>Constraint:</b> <code>AND</code> and <code>OR</code> are <b>forbidden</b>; use <b>at most 2 <code>IF</code></b> functions.</p><input class="ans" id="in13" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn13" onclick="check(13)">Check</button><button onclick="sol(13)">Show solution</button></div>
+<div id="res13"></div><div class="sol" id="sol13"><div>Model answer:</div><pre>=IF(B2-C2&gt;200,IF(D2=&quot;No&quot;,&quot;Deficiency&quot;,&quot;Not Deficiency&quot;),&quot;Not Deficiency&quot;)</pre><div>Ders slaytı s. 243–244 ve sınav taslağı 2-IF kalıbı: her iki <code>IF</code>'in yanlış dalı <code>"Not Deficiency"</code> olmalıdır.</div></div></div>
+<div class="q" id="q14"><p class="qt"><span class="num">15.</span><span class="badge">Sınav Taslağı</span>Table 5. Write a formula that returns the <b>arithmetic mean of these two values</b>: the number of <code>"Lime"</code> rows and the total <b>In Stock</b> (<code>C2:C9</code>) of <code>"Lime"</code> rows. <b>Constraint:</b> Use <b>at most three Excel functions</b> and <b>no operators</b>.</p><input class="ans" id="in14" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn14" onclick="check(14)">Check</button><button onclick="sol(14)">Show solution</button></div>
+<div id="res14"></div><div class="sol" id="sol14"><div>Model answer:</div><pre>=AVERAGE(SUMIF(A2:A9,&quot;Lime&quot;,C2:C9),COUNTIF(A2:A9,&quot;Lime&quot;))</pre><div><code>SUMIF(A2:A9,"Lime",C2:C9)</code> toplam stoğu, <code>COUNTIF(A2:A9,"Lime")</code> satır adedini verir; dış <code>AVERAGE</code> ikisinin ortalamasını operatörsüz hesaplar.</div></div></div>
+<h2 class="part">Part B — Quiz 2–3–4 (pc_qz_2-3-4.zip) Kalıpları (14)</h2>
+<p class="note">Quiz arşivindeki <code>qz2.jpeg</code>, <code>qz3.jpeg</code>, <code>qz6_birlesik.jpeg</code> ve <code>133305.png</code> sorularının açık uçlu yazma ve tuzak-çıktı uyarlamaları.</p>
+<div class="q" id="q15"><p class="qt"><span class="num">16.</span><span class="badge">Quiz</span>Table 5. <i>(Quiz 2 — qz2)</i> Count the products with <b>at least 20</b> units in stock (<code>C2:C9</code>) and <b>exactly 5</b> units sold (<code>D2:D9</code>). <b>Constraint:</b> Use <b>at most one function</b> and <b>no operators</b>.</p><input class="ans" id="in15" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn15" onclick="check(15)">Check</button><button onclick="sol(15)">Show solution</button></div>
+<div id="res15"></div><div class="sol" id="sol15"><div>Model answer:</div><pre>=COUNTIFS(C2:C9,&quot;&gt;=20&quot;,D2:D9,5)</pre><div>İki koşul aynı satırda arandığı için tek <code>COUNTIFS</code>: <code>=COUNTIFS(C2:C9,"&gt;=20",D2:D9,5)</code> ("=5" veya "5" de geçerlidir).</div></div></div>
+<div class="q" id="q16"><p class="qt"><span class="num">17.</span><span class="badge">Quiz</span>Table 5. <i>(Quiz 2 — qz3)</i> Return the average <b>Price</b> (<code>E2:E9</code>) for all rows labelled <code>"Lime"</code>. <b>Constraint:</b> <code>AVERAGE</code>, <code>AVERAGEIF</code>, and <code>AVERAGEIFS</code> are <b>forbidden</b>; use <b>at most two functions</b>.</p><input class="ans" id="in16" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn16" onclick="check(16)">Check</button><button onclick="sol(16)">Show solution</button></div>
+<div id="res16"></div><div class="sol" id="sol16"><div>Model answer:</div><pre>=SUMIF(A2:A9,&quot;Lime&quot;,E2:E9)/COUNTIF(A2:A9,&quot;Lime&quot;)</pre><div>Quiz <code>qz3.jpeg</code> doğru şıkkı: <code>SUMIF / COUNTIF</code>. Paydada <code>COUNT</code> yazılırsa metin sayamadığı için <code>#DIV/0!</code> hatası verir.</div></div></div>
+<div class="q" id="q17"><p class="qt"><span class="num">18.</span><span class="badge">Quiz</span>Table 5. <i>(Quiz 2 — qz6)</i> Return the total <b>Price</b> (<code>E2:E9</code>) of <code>"Rose"</code> rows in the <code>"South"</code> region. <b>Constraint:</b> Use <b>at most one function</b> and <b>no operators</b>.</p><input class="ans" id="in17" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn17" onclick="check(17)">Check</button><button onclick="sol(17)">Show solution</button></div>
+<div id="res17"></div><div class="sol" id="sol17"><div>Model answer:</div><pre>=SUMIFS(E2:E9,A2:A9,&quot;Rose&quot;,B2:B9,&quot;South&quot;)</pre><div><code>SUMIFS</code>'te toplanacak aralık <code>E2:E9</code> <b>en baştadır</b>, ardından (aralık, ölçüt) çiftleri gelir.</div></div></div>
+<div class="q" id="q18"><p class="qt"><span class="num">19.</span><span class="badge">Quiz</span>Table 5. Return the average <b>Price</b> (<code>E2:E9</code>) of <code>"Lime"</code> rows in the <code>"South"</code> region. <b>Constraint:</b> Use <b>at most one function</b> and <b>no operators</b>.</p><input class="ans" id="in18" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn18" onclick="check(18)">Check</button><button onclick="sol(18)">Show solution</button></div>
+<div id="res18"></div><div class="sol" id="sol18"><div>Model answer:</div><pre>=AVERAGEIFS(E2:E9,A2:A9,&quot;Lime&quot;,B2:B9,&quot;South&quot;)</pre><div><code>AVERAGEIFS</code>'te ortalaması alınan aralık <code>E2:E9</code> baştadır; <code>AVERAGEIF</code>'te ise sondadır.</div></div></div>
+<div class="q" id="q19"><p class="qt"><span class="num">20.</span><span class="badge">Quiz</span>Table 5. Return the total <b>Price</b> of <code>"Rose"</code> and <code>"Carnations"</code> rows in the <code>"South"</code> region together. <b>Constraint:</b> <code>&lt;&gt;</code> and <code>IF</code> are <b>forbidden</b>; use <b>at most two functions</b>.</p><input class="ans" id="in19" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn19" onclick="check(19)">Check</button><button onclick="sol(19)">Show solution</button></div>
+<div id="res19"></div><div class="sol" id="sol19"><div>Model answer:</div><pre>=SUMIFS(E2:E9,A2:A9,&quot;Rose&quot;,B2:B9,&quot;South&quot;)+SUMIFS(E2:E9,A2:A9,&quot;Carnations&quot;,B2:B9,&quot;South&quot;)</pre><div>Aynı sütunda VEYA (Rose veya Carnations) için iki <code>SUMIFS</code> toplanır (veya gerçek Excel'de <code>SUM(SUMIFS(...,{"Rose","Carnations"},...))</code>).</div></div></div>
+<div class="q" id="q20"><p class="qt"><span class="num">21.</span><span class="badge">Quiz</span>Table 5. <i>(Quiz 2 — qz2 trap)</i> What is the value of <code>=COUNTIF(C2:C9,"&gt;=20")+COUNTIF(D2:D9,"=5")</code>?</p><input class="ans" id="in20" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn20" onclick="check(20)">Check</button><button onclick="sol(20)">Show solution</button></div>
+<div id="res20"></div>
+<div class="sol" id="sol20"><div>Answer:</div><b>10</b><div>Stoğu ≥20 olan 6 satır + satışı 5 olan 4 satır = <b>10</b>. İki koşulu birden sağlayan satırlar <b>iki kez</b> sayılır; VE için <code>COUNTIFS</code> gerekir.</div></div></div>
+<div class="q" id="q21"><p class="qt"><span class="num">22.</span><span class="badge">Quiz</span>Table 5. <i>(Quiz 2 — qz2 array trap)</i> What is the value of <code>=SUM(COUNTIFS(C2:C9,{"&lt;20","&gt;=20"},D2:D9,5))</code>?</p><input class="ans" id="in21" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn21" onclick="check(21)">Check</button><button onclick="sol(21)">Show solution</button></div>
+<div id="res21"></div>
+<div class="sol" id="sol21"><div>Answer:</div><b>4</b><div>Dizi sabiti iki ayrı COUNTIFS sonucunu (2 + 2) toplar → <b>4</b>. Yani satışı 5 olan tüm satırları sayar.</div></div></div>
+<div class="q" id="q22"><p class="qt"><span class="num">23.</span><span class="badge">Quiz</span>Table 5. <i>(Quiz 2 — qz3 trap)</i> What does <code>=SUMIF(A2:A9,"Lime",E2:E9)/COUNT(A2:A9)</code> return?</p><input class="ans" id="in22" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn22" onclick="check(22)">Check</button><button onclick="sol(22)">Show solution</button></div>
+<div id="res22"></div>
+<div class="sol" id="sol22"><div>Answer:</div><b>#DIV/0!</b><div><code>COUNT</code> yalnızca sayıları sayar; metin sütununda 0 döner → <b>#DIV/0!</b>. Doğrusu <code>COUNTIF(A2:A9,"Lime")</code>.</div></div></div>
+<div class="q" id="q23"><p class="qt"><span class="num">24.</span><span class="badge">Quiz</span>Table 5. <i>(Quiz 2 — qz6 trap)</i> What is the value of <code>=SUMIF(A2:A9,"Rose",E2:E9)+SUMIF(B2:B9,"South",E2:E9)</code>?</p><input class="ans" id="in23" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn23" onclick="check(23)">Check</button><button onclick="sol(23)">Show solution</button></div>
+<div id="res23"></div>
+<div class="sol" id="sol23"><div>Answer:</div><b>1186</b><div>Rose toplamı (600) + South toplamı (586) = <b>1186</b>. South+Rose satırı (300) <b>iki kez</b> sayılmıştır! Doğru VE cevabı 300'dür.</div></div></div>
+<div class="q" id="q24"><p class="qt"><span class="num">25.</span><span class="badge">Quiz</span>Table 5. <i>(Quiz 3 — 133305 swapped columns trap)</i> What is the value of <code>=SUMIFS(E2:E9,A2:A9,"South",B2:B9,"Carnations")</code>?</p><input class="ans" id="in24" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn24" onclick="check(24)">Check</button><button onclick="sol(24)">Show solution</button></div>
+<div id="res24"></div>
+<div class="sol" id="sol24"><div>Answer:</div><b>0</b><div>Ölçütler yanlış sütunlarda aranmış (A ürün sütunu, B bölge sütunu) → eşleşme yok: <b>0</b>.</div></div></div>
+<div class="q" id="q25"><p class="qt"><span class="num">26.</span><span class="badge">Quiz</span>Table 5. <i>(Quiz 3 — 133305 paired array trap)</i> What is the value of <code>=SUM(SUMIFS(E2:E9,B2:B9,{"Carnations","South"},A2:A9,{"South","Carnations"}))</code>?</p><input class="ans" id="in25" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn25" onclick="check(25)">Check</button><button onclick="sol(25)">Show solution</button></div>
+<div id="res25"></div>
+<div class="sol" id="sol25"><div>Answer:</div><b>250</b><div>İki dizi sabiti sırayla eşleşir: 1. çift (B=Carnations, A=South → 0) + 2. çift (B=South, A=Carnations → 250) = <b>250</b>!</div></div></div>
+<div class="q" id="q26"><p class="qt"><span class="num">27.</span><span class="badge">Quiz</span>Table 5. What is the value of <code>=SUM(SUMIFS(E2:E9,B2:B9,{"North","West"}))</code>?</p><input class="ans" id="in26" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn26" onclick="check(26)">Check</button><button onclick="sol(26)">Show solution</button></div>
+<div id="res26"></div>
+<div class="sol" id="sol26"><div>Answer:</div><b>468</b><div>North toplamı (120+18+30 = 168) + West toplamı (300) = <b>468</b>. Tek sütunda dizi sabiti VEYA gibi çalışır.</div></div></div>
+<div class="q" id="q27"><p class="qt"><span class="num">28.</span><span class="badge">Quiz</span>Table 5. What is the value of <code>=AVERAGEIF(E2:E9,"&gt;100",C2:C9)</code>?</p><input class="ans" id="in27" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn27" onclick="check(27)">Check</button><button onclick="sol(27)">Show solution</button></div>
+<div id="res27"></div>
+<div class="sol" id="sol27"><div>Answer:</div><b>30</b><div>Ölçüt E sütununa (&gt;100: Cheese 120, Rose 300, Carnations 250, Rose 300) uygulanır; ortalama C sütunundan alınır: (25+25+30+40)/4 = <b>30</b>.</div></div></div>
+<div class="q" id="q28"><p class="qt"><span class="num">29.</span><span class="badge">Quiz</span>Table 5. What is the value of <code>=SUMIFS(B2:B9,A2:A9,"Lime",B2:B9,"South")</code>?</p><input class="ans" id="in28" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn28" onclick="check(28)">Check</button><button onclick="sol(28)">Show solution</button></div>
+<div id="res28"></div>
+<div class="sol" id="sol28"><div>Answer:</div><b>0</b><div><code>SUMIFS</code>'in ilk argümanı toplanacak aralıktır; burada metin sütunu <code>B2:B9</code> verildiği için sonuç <b>0</b> olur.</div></div></div>
+<h2 class="part">Part C — Ders Slaytı Final Soruları (13)</h2>
+<p class="note">PC INTRO.pdf s. 229–248 ders slaytlarındaki temel Excel sınav soruları ve tuzakları.</p>
+<div class="q" id="q29"><p class="qt"><span class="num">30.</span>Table 3. Write a formula for <b>E2</b> (copied down to E7) that shows <code>"Same"</code> if Amount Received equals Amount Invoice, otherwise <code>"Different"</code>. <b>Constraint:</b> Use <b>at most one function</b> and <b>no arithmetic operators</b>.</p><input class="ans" id="in29" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn29" onclick="check(29)">Check</button><button onclick="sol(29)">Show solution</button></div>
+<div id="res29"></div><div class="sol" id="sol29"><div>Model answer:</div><pre>=IF(B2=C2,&quot;Same&quot;,&quot;Different&quot;)</pre><div><code>=IF(B2=C2,"Same","Different")</code>.</div></div></div>
+<div class="q" id="q30"><p class="qt"><span class="num">31.</span>Table 3. Count how many invoice amounts (<code>B2:B7</code>) are strictly between 200 and 400 (both excluded). <b>Constraint:</b> Use <b>at most one function</b> and <b>no operators</b>.</p><input class="ans" id="in30" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn30" onclick="check(30)">Check</button><button onclick="sol(30)">Show solution</button></div>
+<div id="res30"></div><div class="sol" id="sol30"><div>Model answer:</div><pre>=COUNTIFS(B2:B7,&quot;&gt;200&quot;,B2:B7,&quot;&lt;400&quot;)</pre><div>Aynı aralık iki kez yazılır: <code>=COUNTIFS(B2:B7,"&gt;200",B2:B7,"&lt;400")</code>.</div></div></div>
+<div class="q" id="q31"><p class="qt"><span class="num">32.</span>Table 3. Return the <b>second smallest</b> amount received (<code>C2:C7</code>). <b>Constraint:</b> Use <b>at most one function</b> and <b>no operators</b>.</p><input class="ans" id="in31" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn31" onclick="check(31)">Check</button><button onclick="sol(31)">Show solution</button></div>
+<div id="res31"></div><div class="sol" id="sol31"><div>Model answer:</div><pre>=SMALL(C2:C7,2)</pre><div><code>=SMALL(C2:C7,2)</code>. <code>MIN</code> yalnızca en küçüğü verir.</div></div></div>
+<div class="q" id="q32"><p class="qt"><span class="num">33.</span>Table 4. Write a formula for <b>E2</b> (copied down to E6) that converts Score 1 to a letter grade: &gt;89 → <code>"A"</code>, &gt;79 → <code>"B"</code>, &gt;69 → <code>"C"</code>, &gt;59 → <code>"D"</code>, else <code>"F"</code>. <b>Constraint:</b> Do <b>not</b> use <code>AND</code>, <code>OR</code>, or <code>NOT</code>.</p><input class="ans" id="in32" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn32" onclick="check(32)">Check</button><button onclick="sol(32)">Show solution</button></div>
+<div id="res32"></div><div class="sol" id="sol32"><div>Model answer:</div><pre>=IF(B2&gt;89,&quot;A&quot;,IF(B2&gt;79,&quot;B&quot;,IF(B2&gt;69,&quot;C&quot;,IF(B2&gt;59,&quot;D&quot;,&quot;F&quot;))))</pre><div>Büyükten küçüğe iç içe <code>IF</code> yazılır; sıra ters kurulursa herkes D alır.</div></div></div>
+<div class="q" id="q33"><p class="qt"><span class="num">34.</span>Table 4. Write a formula for <b>E2</b> (copied down to E6) for the arithmetic mean of B2, C2, and D2. <b>Constraint:</b> Do <b>not</b> use <code>SUM</code>, use <b>at most one function</b>, and <b>no operators</b>.</p><input class="ans" id="in33" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn33" onclick="check(33)">Check</button><button onclick="sol(33)">Show solution</button></div>
+<div id="res33"></div><div class="sol" id="sol33"><div>Model answer:</div><pre>=AVERAGE(B2:D2)</pre><div><code>=AVERAGE(B2:D2)</code>.</div></div></div>
+<div class="q" id="q34"><p class="qt"><span class="num">35.</span>Table 4. Write a formula for <b>F2</b> (copied down to F6) that returns <code>"Pass"</code> if Score 1 &gt;= 50, Score 2 &gt;= 60, and Score 3 &gt; 75, else <code>"Fail"</code>. <b>Constraint:</b> <b>No function name may appear more than once</b>.</p><input class="ans" id="in34" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn34" onclick="check(34)">Check</button><button onclick="sol(34)">Show solution</button></div>
+<div id="res34"></div><div class="sol" id="sol34"><div>Model answer:</div><pre>=IF(AND(B2&gt;=50,C2&gt;=60,D2&gt;75),&quot;Pass&quot;,&quot;Fail&quot;)</pre><div><code>=IF(AND(B2&gt;=50,C2&gt;=60,D2&gt;75),"Pass","Fail")</code>.</div></div></div>
+<div class="q" id="q35"><p class="qt"><span class="num">36.</span>Table 4. In one formula for <b>G2</b> (copied down to G6), return <code>"$500"</code> if the 3-score average is at least 70 <b>or</b> the student passes (B2&gt;=50, C2&gt;=60, D2&gt;75), else <code>"$0"</code>. <b>Constraint:</b> <b>No function name may appear more than once</b>.</p><input class="ans" id="in35" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn35" onclick="check(35)">Check</button><button onclick="sol(35)">Show solution</button></div>
+<div id="res35"></div><div class="sol" id="sol35"><div>Model answer:</div><pre>=IF(OR(AVERAGE(B2:D2)&gt;=70,AND(B2&gt;=50,C2&gt;=60,D2&gt;75)),&quot;$500&quot;,&quot;$0&quot;)</pre><div><code>=IF(OR(AVERAGE(B2:D2)&gt;=70,AND(B2&gt;=50,C2&gt;=60,D2&gt;75)),"$500","$0")</code>.</div></div></div>
+<div class="q" id="q36"><p class="qt"><span class="num">37.</span>Table 4. Write a formula for <b>H2</b> (copied down to H6) that rounds the student's 3-score average to the <b>nearest ten</b> (e.g. 81.67 → 80). <b>Constraint:</b> Do <b>not</b> use <code>SUM</code> and <b>no binary operators</b>.</p><input class="ans" id="in36" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn36" onclick="check(36)">Check</button><button onclick="sol(36)">Show solution</button></div>
+<div id="res36"></div><div class="sol" id="sol36"><div>Model answer:</div><pre>=ROUND(AVERAGE(B2:D2),-1)</pre><div>Onluğa yuvarlamak için <code>num_digits = -1</code> verilir: <code>=ROUND(AVERAGE(B2:D2),-1)</code>.</div></div></div>
+<div class="q" id="q37"><p class="qt"><span class="num">38.</span>Table 4. Return the difference between the highest score and the lowest score in <code>B2:D6</code>. <b>Constraint:</b> <code>MAX</code> and <code>MIN</code> are <b>forbidden</b>.</p><input class="ans" id="in37" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn37" onclick="check(37)">Check</button><button onclick="sol(37)">Show solution</button></div>
+<div id="res37"></div><div class="sol" id="sol37"><div>Model answer:</div><pre>=LARGE(B2:D6,1)-SMALL(B2:D6,1)</pre><div><code>MAX</code>/<code>MIN</code> yasakken <code>LARGE(...,1)</code> ve <code>SMALL(...,1)</code> kullanılır.</div></div></div>
+<div class="q" id="q38"><p class="qt"><span class="num">39.</span>Table 4. Count how many students have <b>all three</b> scores at least 60. <b>Constraint:</b> Use <b>at most one function</b> and <b>no operators</b>.</p><input class="ans" id="in38" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn38" onclick="check(38)">Check</button><button onclick="sol(38)">Show solution</button></div>
+<div id="res38"></div><div class="sol" id="sol38"><div>Model answer:</div><pre>=COUNTIFS(B2:B6,&quot;&gt;=60&quot;,C2:C6,&quot;&gt;=60&quot;,D2:D6,&quot;&gt;=60&quot;)</pre><div>Her sütun kendi ölçütüyle yazılır: <code>=COUNTIFS(B2:B6,"&gt;=60",C2:C6,"&gt;=60",D2:D6,"&gt;=60")</code>.</div></div></div>
+<div class="q" id="q39"><p class="qt"><span class="num">40.</span>Table 4. What does <code>=IF(B5&gt;59,"D",IF(B5&gt;69,"C",IF(B5&gt;79,"B",IF(B5&gt;89,"A","F"))))</code> return?</p><input class="ans" id="in39" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn39" onclick="check(39)">Check</button><button onclick="sol(39)">Show solution</button></div>
+<div id="res39"></div>
+<div class="sol" id="sol39"><div>Answer:</div><b>D</b><div>B5 = 85 &gt; 59 ilk koşulda doğru çıktığı için hemen <b>D</b> döner. İç içe IF'ler büyükten küçüğe yazılmalıdır.</div></div></div>
+<div class="q" id="q40"><p class="qt"><span class="num">41.</span>What is the value of <code>=ROUND(1250,-2)+ROUND(-2.5,0)</code>?</p><input class="ans" id="in40" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn40" onclick="check(40)">Check</button><button onclick="sol(40)">Show solution</button></div>
+<div id="res40"></div>
+<div class="sol" id="sol40"><div>Answer:</div><b>1297</b><div><code>ROUND(1250,-2) = 1300</code> (yüzlüğe yuvarlama), <code>ROUND(-2.5,0) = -3</code> (.5 sıfırdan uzağa). Toplam <b>1297</b>.</div></div></div>
+<div class="q" id="q41"><p class="qt"><span class="num">42.</span>Table 4. The formula <code>=$B2+B$2</code> is entered in F2 and copied to H4 (2 columns right, 2 rows down). What value appears in H4?</p><input class="ans" id="in41" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn41" onclick="check(41)">Check</button><button onclick="sol(41)">Show solution</button></div>
+<div id="res41"></div>
+<div class="sol" id="sol41"><div>Answer:</div><b>150</b><div>H4'te formül <code>=$B4+D$2</code> olur: B4 (70) + D2 (80) = <b>150</b>.</div></div></div>
+<button id="tbtn" class="main" onclick="toggleTables()">Tables</button><div id="tpanel"><div class="tcap">Table 1 — Items (Exam template: Color, Size, Price; rows 2–7)</div><table class="t"><tr><th></th><th>A: Item</th><th>B: Color</th><th>C: Size</th><th>D: Price</th></tr><tr><td class="rn">2</td><td>IT-1</td><td>green</td><td>medium</td><td>80</td></tr><tr><td class="rn">3</td><td>IT-2</td><td>red</td><td>small</td><td>90</td></tr><tr><td class="rn">4</td><td>IT-3</td><td>blue</td><td>large</td><td>120</td></tr><tr><td class="rn">5</td><td>IT-4</td><td>red</td><td>medium</td><td>150</td></tr><tr><td class="rn">6</td><td>IT-5</td><td>green</td><td>medium</td><td>200</td></tr><tr><td class="rn">7</td><td>IT-6</td><td>red</td><td>large</td><td>100</td></tr></table><div class="tcap">Table 2 — Transactions (Exam template: C2:C14 Product, D2:D14 Revenue)</div><table class="t"><tr><th></th><th>A: Tx</th><th>B: Region</th><th>C: Product</th><th>D: Revenue</th></tr><tr><td class="rn">2</td><td>T01</td><td>North</td><td>Phone</td><td>600</td></tr><tr><td class="rn">3</td><td>T02</td><td>South</td><td>Laptop</td><td>1200</td></tr><tr><td class="rn">4</td><td>T03</td><td>North</td><td>Tablet</td><td>400</td></tr><tr><td class="rn">5</td><td>T04</td><td>South</td><td>Phone</td><td>800</td></tr><tr><td class="rn">6</td><td>T05</td><td>East</td><td>Phone</td><td>500</td></tr><tr><td class="rn">7</td><td>T06</td><td>North</td><td>Laptop</td><td>1100</td></tr><tr><td class="rn">8</td><td>T07</td><td>North</td><td>Phone</td><td>700</td></tr><tr><td class="rn">9</td><td>T08</td><td>South</td><td>Tablet</td><td>350</td></tr><tr><td class="rn">10</td><td>T09</td><td>East</td><td>Laptop</td><td>950</td></tr><tr><td class="rn">11</td><td>T10</td><td>North</td><td>Phone</td><td>400</td></tr><tr><td class="rn">12</td><td>T11</td><td>South</td><td>Phone</td><td>650</td></tr><tr><td class="rn">13</td><td>T12</td><td>East</td><td>Tablet</td><td>450</td></tr><tr><td class="rn">14</td><td>T13</td><td>North</td><td>Laptop</td><td>1300</td></tr></table><div class="tcap">Table 3 — Invoices (Lecture slides s. 243–244)</div><table class="t"><tr><th></th><th>A: Invoice</th><th>B: Amount Invoice</th><th>C: Amount Received</th><th>D: Test?</th></tr><tr><td class="rn">2</td><td>INV-1</td><td>450</td><td>450</td><td>Yes</td></tr><tr><td class="rn">3</td><td>INV-2</td><td>380</td><td>100</td><td>No</td></tr><tr><td class="rn">4</td><td>INV-3</td><td>210</td><td>210</td><td>Yes</td></tr><tr><td class="rn">5</td><td>INV-4</td><td>620</td><td>300</td><td>No</td></tr><tr><td class="rn">6</td><td>INV-5</td><td>200</td><td>0</td><td>No</td></tr><tr><td class="rn">7</td><td>INV-6</td><td>400</td><td>395</td><td>Yes</td></tr></table><div class="tcap">Table 4 — Scores (Lecture slides s. 245–248)</div><table class="t"><tr><th></th><th>A: Student</th><th>B: Score 1</th><th>C: Score 2</th><th>D: Score 3</th></tr><tr><td class="rn">2</td><td>Ali</td><td>55</td><td>60</td><td>80</td></tr><tr><td class="rn">3</td><td>Bora</td><td>49</td><td>90</td><td>95</td></tr><tr><td class="rn">4</td><td>Cem</td><td>70</td><td>59</td><td>76</td></tr><tr><td class="rn">5</td><td>Dila</td><td>85</td><td>85</td><td>75</td></tr><tr><td class="rn">6</td><td>Ece</td><td>50</td><td>60</td><td>76</td></tr></table><div class="tcap">Table 5 — Stock &amp; Flowers (Quiz 2–3: qz2, qz3, qz6, 133305)</div><table class="t"><tr><th></th><th>A: Product</th><th>B: Region</th><th>C: In Stock</th><th>D: Sold</th><th>E: Price</th></tr><tr><td class="rn">2</td><td>Cheese</td><td>North</td><td>25</td><td>5</td><td>120</td></tr><tr><td class="rn">3</td><td>Lime</td><td>South</td><td>30</td><td>0</td><td>15</td></tr><tr><td class="rn">4</td><td>Rose</td><td>South</td><td>25</td><td>10</td><td>300</td></tr><tr><td class="rn">5</td><td>Lime</td><td>North</td><td>20</td><td>5</td><td>18</td></tr><tr><td class="rn">6</td><td>Carnations</td><td>South</td><td>30</td><td>15</td><td>250</td></tr><tr><td class="rn">7</td><td>Rose</td><td>West</td><td>40</td><td>20</td><td>300</td></tr><tr><td class="rn">8</td><td>Lime</td><td>South</td><td>12</td><td>5</td><td>21</td></tr><tr><td class="rn">9</td><td>Milk</td><td>North</td><td>19</td><td>5</td><td>30</td></tr></table></div>
+<script>
+var XL = (function () {
+  function E(e) { return { err: e }; }
+  function isErr(v) { return v && typeof v === "object" && "err" in v; }
+  function isRange(v) { return v && typeof v === "object" && "range" in v; }
+  function isArr(v) { return v && typeof v === "object" && "arr" in v; }
+
+  function tokenize(s) {
+    var t = [], i = 0, m;
+    while (i < s.length) {
+      var c = s[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (c === '"') {
+        var j = i + 1, str = "";
+        while (j < s.length) {
+          if (s[j] === '"') { if (s[j + 1] === '"') { str += '"'; j += 2; continue; } break; }
+          str += s[j++];
+        }
+        if (j >= s.length) throw "Unclosed quote";
+        t.push({ k: "str", v: str }); i = j + 1; continue;
+      }
+      if ((m = /^\$?[A-Za-z]{1,2}\$?\d+(:\$?[A-Za-z]{1,2}\$?\d+)?/.exec(s.slice(i))) && !/^[A-Za-z]+\(/.test(s.slice(i))) {
+        t.push({ k: "ref", v: m[0].toUpperCase() }); i += m[0].length; continue;
+      }
+      if ((m = /^\d+(\.\d+)?/.exec(s.slice(i)))) { t.push({ k: "num", v: parseFloat(m[0]) }); i += m[0].length; continue; }
+      if ((m = /^[A-Za-z][A-Za-z0-9.]*/.exec(s.slice(i)))) { t.push({ k: "id", v: m[0].toUpperCase() }); i += m[0].length; continue; }
+      if ((m = /^(<=|>=|<>)/.exec(s.slice(i)))) { t.push({ k: "op", v: m[0] }); i += 2; continue; }
+      if ("+-*/^&%=<>(),;:{}".indexOf(c) >= 0) { t.push({ k: "op", v: c === ";" ? "," : c }); i++; continue; }
+      throw "Unexpected character: " + c;
+    }
+    return t;
+  }
+
+  function colNum(L) { var n = 0; for (var i = 0; i < L.length; i++) n = n * 26 + (L.charCodeAt(i) - 64); return n; }
+  function parseRef(r, dr, dc) {
+    var m = /^(\$?)([A-Z]{1,2})(\$?)(\d+)$/.exec(r);
+    return { c: colNum(m[2]) + (m[1] ? 0 : (dc || 0)), r: parseInt(m[4], 10) + (m[3] ? 0 : (dr || 0)) };
+  }
+
+  function evaluate(formula, sheet, dr, dc) {
+    dr = dr || 0; dc = dc || 0;
+    var f = String(formula).trim();
+    if (f[0] !== "=") return E("Formula must start with =");
+    var toks = tokenize(f.slice(1)), p = 0;
+    function peek() { return toks[p]; }
+    function isOp(v) { var x = toks[p]; return x && x.k === "op" && x.v === v; }
+    function take(v) { if (!isOp(v)) throw "Expected " + v; p++; }
+    function cell(c, r) { if (c < 1 || r < 1) return E("#REF!"); var v = sheet.get(c, r); return v === undefined || v === null ? "" : v; }
+    function refVal(tok) {
+      var parts = tok.split(":");
+      var a = parseRef(parts[0], dr, dc);
+      if (parts.length === 1) return { range: [cell(a.c, a.r)], rows: 1, cols: 1, single: true };
+      var b = parseRef(parts[1], dr, dc), vals = [];
+      for (var r = Math.min(a.r, b.r); r <= Math.max(a.r, b.r); r++)
+        for (var c = Math.min(a.c, b.c); c <= Math.max(a.c, b.c); c++) vals.push(cell(c, r));
+      return { range: vals, rows: Math.abs(b.r - a.r) + 1, cols: Math.abs(b.c - a.c) + 1 };
+    }
+    function cmpE() {
+      var a = catE();
+      while (peek() && peek().k === "op" && ["=", "<>", "<", ">", "<=", ">="].indexOf(peek().v) >= 0) {
+        var o = toks[p++].v; a = compare(scalar(a), scalar(catE()), o);
+      }
+      return a;
+    }
+    function catE() { var a = addE(); while (isOp("&")) { p++; var b = scalar(addE()); a = scalar(a); a = isErr(a) ? a : isErr(b) ? b : txt(a) + txt(b); } return a; }
+    function addE() { var a = mulE(); while (isOp("+") || isOp("-")) { var o = toks[p++].v; a = arith(a, mulE(), o); } return a; }
+    function mulE() { var a = powE(); while (isOp("*") || isOp("/")) { var o = toks[p++].v; a = arith(a, powE(), o); } return a; }
+    function powE() { var a = pctE(); while (isOp("^")) { p++; a = arith(a, pctE(), "^"); } return a; }
+    function pctE() { var a = unE(); while (isOp("%")) { p++; a = arith(a, 100, "/"); } return a; }
+    function unE() {
+      if (isOp("-")) { p++; return arith(0, unE(), "-"); }
+      if (isOp("+")) { p++; return unE(); }
+      return prim();
+    }
+    function prim() {
+      var t = toks[p++];
+      if (!t) throw "Formula ends unexpectedly";
+      if (t.k === "num") return t.v;
+      if (t.k === "str") return t.v;
+      if (t.k === "ref") return refVal(t.v);
+      if (t.k === "op" && t.v === "(") { var v = cmpE(); take(")"); return v; }
+      if (t.k === "op" && t.v === "{") {
+        var items = [];
+        if (!isOp("}")) { items.push(scalar(cmpE())); while (isOp(",")) { p++; items.push(scalar(cmpE())); } }
+        take("}");
+        if (!items.length) throw "Empty array constant";
+        return { arr: items };
+      }
+      if (t.k === "id") {
+        if (isOp("(")) {
+          p++; var args = [];
+          if (!isOp(")")) { args.push(cmpE()); while (isOp(",")) { p++; args.push(cmpE()); } }
+          take(")");
+          return call(t.v, args);
+        }
+        if (t.v === "TRUE") return true;
+        if (t.v === "FALSE") return false;
+        return E("#NAME?");
+      }
+      throw "Unexpected " + t.v;
+    }
+    var res;
+    try { res = cmpE(); if (p < toks.length) throw "Unexpected " + toks[p].v; }
+    catch (e) { return E(typeof e === "string" ? e : "Syntax error"); }
+    return scalar(res);
+  }
+
+  function scalar(v) {
+    if (isRange(v)) return v.range.length === 1 ? v.range[0] : E("#VALUE!");
+    if (isArr(v)) return v.arr.length ? v.arr[0] : E("#VALUE!");
+    return v;
+  }
+  function txt(v) { return typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : String(v); }
+  function toNum(v) {
+    v = scalar(v);
+    if (isErr(v)) return v;
+    if (typeof v === "number") return v;
+    if (typeof v === "boolean") return v ? 1 : 0;
+    if (v === "") return 0;
+    var n = Number(v); return isNaN(n) ? E("#VALUE!") : n;
+  }
+  function arith(a, b, o) {
+    a = toNum(a); b = toNum(b);
+    if (isErr(a)) return a; if (isErr(b)) return b;
+    if (o === "+") return a + b; if (o === "-") return a - b; if (o === "*") return a * b;
+    if (o === "/") return b === 0 ? E("#DIV/0!") : a / b;
+    return Math.pow(a, b);
+  }
+  function rank(v) { return typeof v === "number" ? 0 : typeof v === "string" ? 1 : 2; }
+  function compare(a, b, o) {
+    if (isErr(a)) return a; if (isErr(b)) return b;
+    if (a === "" && typeof b === "number") a = 0; if (b === "" && typeof a === "number") b = 0;
+    var c;
+    if (rank(a) !== rank(b)) c = rank(a) - rank(b);
+    else if (typeof a === "string") { var x = a.toLowerCase(), y = b.toLowerCase(); c = x < x ? 0 : (x < y ? -1 : x > y ? 1 : 0); }
+    else c = (a === b) ? 0 : (a < b ? -1 : 1);
+    return o === "=" ? c === 0 : o === "<>" ? c !== 0 : o === "<" ? c < 0 : o === ">" ? c > 0 : o === "<=" ? c <= 0 : c >= 0;
+  }
+  function nums(args, countOnly) {
+    var out = [];
+    for (var i = 0; i < args.length; i++) {
+      var a = args[i];
+      if (isErr(a)) return a;
+      if (isArr(a)) {
+        for (var j = 0; j < a.arr.length; j++) {
+          var sub = a.arr[j];
+          if (isErr(sub)) return sub;
+          if (typeof sub === "number") out.push(sub);
+          else if (!countOnly) { var sn = toNum(sub); if (!isErr(sn)) out.push(sn); }
+        }
+        continue;
+      }
+      if (isRange(a) && !a.single) { a.range.forEach(function (v) { if (typeof v === "number") out.push(v); }); continue; }
+      if (isRange(a)) { var v = a.range[0]; if (typeof v === "number") out.push(v); continue; }
+      if (countOnly) {
+        if (typeof a === "number" || typeof a === "boolean" || (typeof a === "string" && a !== "" && !isNaN(Number(a)))) out.push(1);
+        continue;
+      }
+      var n = toNum(a); if (isErr(n)) return n; out.push(n);
+    }
+    return out;
+  }
+  function wildRe(pat) {
+    var rx = "^", i = 0;
+    while (i < pat.length) {
+      var ch = pat[i];
+      if (ch === "~" && i + 1 < pat.length) { rx += pat[i + 1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); i += 2; continue; }
+      if (ch === "*") { rx += ".*"; i++; continue; }
+      if (ch === "?") { rx += "."; i++; continue; }
+      rx += ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); i++;
+    }
+    return new RegExp(rx + "$", "i");
+  }
+  function crit(c) {
+    c = scalar(c);
+    if (isErr(c)) return function () { return false; };
+    var op = "=", operand = c, rawStr = typeof c === "string";
+    if (rawStr) {
+      var m = /^(<=|>=|<>|<|>|=)?(.*)$/.exec(c); op = m[1] || "="; operand = m[2];
+      if (!/[*?~]/.test(operand)) {
+        if (operand !== "" && !isNaN(Number(operand))) operand = Number(operand);
+        else if (/^(TRUE|FALSE)$/i.test(operand)) operand = /^TRUE$/i.test(operand);
+      }
+    }
+    return function (v) {
+      if (typeof operand === "number") {
+        if (typeof v !== "number") return op === "<>";
+        return compare(v, operand, op);
+      }
+      if (typeof operand === "boolean") {
+        if (typeof v !== "boolean") return op === "<>";
+        return compare(v, operand, op);
+      }
+      if (op === "=" || op === "<>") {
+        var eq;
+        if (/[*?~]/.test(String(operand))) {
+          eq = typeof v === "string" && wildRe(String(operand)).test(v);
+        } else {
+          eq = typeof v === "string" && v.toLowerCase() === String(operand).toLowerCase();
+        }
+        return op === "=" ? eq : !eq;
+      }
+      return typeof v === "string" && compare(v, String(operand), op);
+    };
+  }
+  function rng(a) { if (!isRange(a)) throw "A range is expected"; return a.range; }
+  function bools(args) {
+    var out = [];
+    for (var i = 0; i < args.length; i++) {
+      var a = args[i];
+      if (isErr(a)) return a;
+      if (isRange(a)) { a.range.forEach(function (v) { if (typeof v === "boolean") out.push(v); else if (typeof v === "number") out.push(v !== 0); }); continue; }
+      if (typeof a === "string") return E("#VALUE!");
+      out.push(typeof a === "boolean" ? a : a !== 0);
+    }
+    return out.length ? out : E("#VALUE!");
+  }
+  function roundX(x, d) {
+    var f = Math.pow(10, d), y = Math.abs(x) * f;
+    var r = Math.round(y + 1e-9);
+    return (x < 0 ? -r : r) / f;
+  }
+  function bcastCriteria(a, startIdx, singleEval) {
+    var len = null, j;
+    for (j = startIdx; j < a.length; j += 2) {
+      if (isArr(a[j])) {
+        if (len !== null && a[j].arr.length !== len) return E("#VALUE!");
+        len = a[j].arr.length;
+      }
+    }
+    if (len === null) return singleEval(a);
+    var res = [];
+    for (var idx = 0; idx < len; idx++) {
+      var sub = a.slice();
+      for (j = startIdx; j < a.length; j += 2) if (isArr(a[j])) sub[j] = a[j].arr[idx];
+      var r = singleEval(sub);
+      if (isErr(r)) return r;
+      res.push(r);
+    }
+    return { arr: res };
+  }
+  function call(name, a) {
+    var n, v, i, k, out;
+    switch (name) {
+      case "SUM": n = nums(a); return isErr(n) ? n : n.reduce(function (s, x) { return s + x; }, 0);
+      case "AVERAGE": n = nums(a); if (isErr(n)) return n; return n.length ? n.reduce(function (s, x) { return s + x; }, 0) / n.length : E("#DIV/0!");
+      case "MIN": n = nums(a); if (isErr(n)) return n; return n.length ? Math.min.apply(null, n) : 0;
+      case "MAX": n = nums(a); if (isErr(n)) return n; return n.length ? Math.max.apply(null, n) : 0;
+      case "COUNT": n = nums(a, true); return isErr(n) ? n : n.length;
+      case "COUNTIF":
+        if (a.length !== 2) return E("COUNTIF needs 2 arguments");
+        if (isArr(a[1])) return { arr: a[1].arr.map(function (c) { return call("COUNTIF", [a[0], c]); }) };
+        v = rng(a[0]); k = crit(a[1]); return v.filter(k).length;
+      case "COUNTIFS":
+        if (a.length < 2 || a.length % 2) return E("COUNTIFS needs range/criteria pairs");
+        return bcastCriteria(a, 1, function (aa) {
+          var vv = rng(aa[0]), cnt = 0;
+          for (var ii = 0; ii < vv.length; ii++) {
+            var ok = true;
+            for (var jj = 0; jj < aa.length; jj += 2) { var r = rng(aa[jj]); if (r.length !== vv.length) return E("#VALUE!"); if (!crit(aa[jj + 1])(r[ii])) ok = false; }
+            if (ok) cnt++;
+          }
+          return cnt;
+        });
+      case "SUMIF": case "AVERAGEIF":
+        if (a.length < 2 || a.length > 3) return E(name + " needs 2 or 3 arguments");
+        if (isArr(a[1])) return { arr: a[1].arr.map(function (c) { return call(name, a.length === 3 ? [a[0], c, a[2]] : [a[0], c]); }) };
+        v = rng(a[0]); var sr = a.length === 3 ? rng(a[2]) : v; k = crit(a[1]); var s = 0, c = 0;
+        for (i = 0; i < v.length; i++) if (k(v[i]) && typeof sr[i] === "number") { s += sr[i]; c++; }
+        return name === "SUMIF" ? s : (c ? s / c : E("#DIV/0!"));
+      case "SUMIFS":
+        if (a.length < 3 || a.length % 2 === 0) return E("SUMIFS needs sum_range, then range/criteria pairs");
+        return bcastCriteria(a, 2, function (aa) {
+          var vv = rng(aa[0]), sm = 0;
+          for (var ii = 0; ii < vv.length; ii++) {
+            var ok2 = true;
+            for (var jj = 1; jj < aa.length; jj += 2) { var r2 = rng(aa[jj]); if (r2.length !== vv.length) return E("#VALUE!"); if (!crit(aa[jj + 1])(r2[ii])) ok2 = false; }
+            if (ok2 && typeof vv[ii] === "number") sm += vv[ii];
+          }
+          return sm;
+        });
+      case "AVERAGEIFS":
+        if (a.length < 3 || a.length % 2 === 0) return E("AVERAGEIFS needs average_range, then range/criteria pairs");
+        return bcastCriteria(a, 2, function (aa) {
+          var vv = rng(aa[0]), s3 = 0, c3 = 0;
+          for (var ii = 0; ii < vv.length; ii++) {
+            var ok3 = true;
+            for (var jj = 1; jj < aa.length; jj += 2) { var r3 = rng(aa[jj]); if (r3.length !== vv.length) return E("#VALUE!"); if (!crit(aa[jj + 1])(r3[ii])) ok3 = false; }
+            if (ok3 && typeof vv[ii] === "number") { s3 += vv[ii]; c3++; }
+          }
+          return c3 ? s3 / c3 : E("#DIV/0!");
+        });
+      case "IF":
+        if (a.length < 2 || a.length > 3) return E("IF needs 2 or 3 arguments");
+        var c0 = scalar(a[0]); if (isErr(c0)) return c0;
+        if (typeof c0 === "string") return E("#VALUE!");
+        return scalar((typeof c0 === "boolean" ? c0 : c0 !== 0) ? a[1] : (a.length === 3 ? a[2] : false));
+      case "AND": n = bools(a); return isErr(n) ? n : n.every(function (x) { return x; });
+      case "OR": n = bools(a); return isErr(n) ? n : n.some(function (x) { return x; });
+      case "NOT": n = bools(a); return isErr(n) ? n : !n[0];
+      case "ROUND": var x = toNum(a[0]), d = a.length > 1 ? toNum(a[1]) : E("ROUND needs 2 arguments"); if (isErr(x)) return x; if (isErr(d)) return d; return roundX(x, Math.trunc(d));
+      case "INT": x = toNum(a[0]); return isErr(x) ? x : Math.floor(x);
+      case "TRUNC": x = toNum(a[0]); d = a.length > 1 ? toNum(a[1]) : 0; if (isErr(x)) return x; if (isErr(d)) return d; var tf = Math.pow(10, Math.trunc(d)); return Math.trunc(x * tf) / tf;
+      case "MOD": x = toNum(a[0]); d = a.length > 1 ? toNum(a[1]) : E("MOD needs 2 arguments"); if (isErr(x)) return x; if (isErr(d)) return d; return d === 0 ? E("#DIV/0!") : x - d * Math.floor(x / d);
+      case "ABS": x = toNum(a[0]); return isErr(x) ? x : Math.abs(x);
+      case "LARGE": case "SMALL":
+        if (isArr(a[1])) return { arr: a[1].arr.map(function (el) { return call(name, [a[0], el]); }) };
+        n = nums([a[0]]); if (isErr(n)) return n; k = toNum(a[1]); if (isErr(k)) return k;
+        n = n.slice().sort(function (p, q) { return name === "LARGE" ? q - p : p - q; });
+        return (k >= 1 && k <= n.length) ? n[Math.ceil(k) - 1] : E("#NUM!");
+      case "MODE":
+        n = nums(a); if (isErr(n)) return n; var best = null, bc = 1, cnt = {};
+        n.forEach(function (x) { cnt[x] = (cnt[x] || 0) + 1; if (cnt[x] > bc) { bc = cnt[x]; best = x; } });
+        return best === null ? E("#N/A") : best;
+    }
+    return E("#NAME? (" + name + ")");
+  }
+  function usedFunctions(f) {
+    var s = String(f).replace(/"[^"]*"/g, ""), m, out = [], re = /([A-Za-z]+)\s*\(/g;
+    while ((m = re.exec(s))) out.push(m[1].toUpperCase());
+    return out;
+  }
+  function usesOperators(f) { return /[+\-*\/^&]/.test(String(f).slice(1).replace(/"[^"]*"/g, "")); }
+  function show(v) {
+    if (isErr(v)) return v.err;
+    if (typeof v === "boolean") return v ? "TRUE" : "FALSE";
+    if (typeof v === "number") return String(Math.round(v * 1e9) / 1e9);
+    return String(v);
+  }
+  function equal(a, b) {
+    if (isErr(a) || isErr(b)) return isErr(a) && isErr(b) && a.err === b.err;
+    if (typeof a === "number" && typeof b === "number") return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+    if (typeof a === "string" && typeof b === "string") return a.toLowerCase() === b.toLowerCase();
+    return a === b;
+  }
+  function sheetOf(t) {
+    return { get: function (c, r) { if (r < 2) return t.head[c] === undefined ? "" : t.head[c]; var row = t.rows[r - 2]; return (row && c - 1 < row.length) ? row[c - 1] : ""; } };
+  }
+  return { evaluate: evaluate, tokenize: tokenize, sheetOf: sheetOf, show: show, equal: equal, usedFunctions: usedFunctions, usesOperators: usesOperators, isErr: isErr };
+})();
+if (typeof module !== "undefined") module.exports = XL;
+
+// Excel yazma sorusunu notlandırır (gelişmiş kısıtlama denetimi ile).
+function gradeExcel(q, formula, T, V) {
+  var f = String(formula).trim();
+  if (f && f[0] !== "=") f = "=" + f;
+  var body = f.slice(1);
+  var toks;
+  try { toks = XL.tokenize(body); }
+  catch (e) { return { ok: false, msg: "Syntax error: " + e }; }
+
+  // 1. Raw substring bans (even inside quotes, e.g. "<>", ">", "<")
+  if (q.forbidRaw) {
+    for (var ri = 0; ri < q.forbidRaw.length; ri++) {
+      if (body.indexOf(q.forbidRaw[ri]) >= 0)
+        return { ok: false, msg: "Constraint violated: '" + q.forbidRaw[ri] + "' is not allowed anywhere in this formula." };
+    }
+  }
+  if (q.noQuotes && toks.some(function (t) { return t.k === "str"; }))
+    return { ok: false, msg: "Constraint violated: quotation marks (text literals) are not allowed here." };
+  if (q.noNumbers && toks.some(function (t) { return t.k === "num"; }))
+    return { ok: false, msg: "Constraint violated: number literals are not allowed (use cell references only)." };
+  if (q.onlyRanges && toks.some(function (t) { return t.k === "ref" && t.v.indexOf(":") < 0; }))
+    return { ok: false, msg: "Constraint violated: individual cell references are not allowed (use multi-cell ':' ranges only)." };
+
+  // 2. Function constraints
+  var used = XL.usedFunctions(f);
+  if (q.allow) {
+    var bad = used.filter(function (u) { return q.allow.indexOf(u) < 0; });
+    if (bad.length) return { ok: false, msg: "Constraint violated — not allowed: " + bad.join(", ") };
+  }
+  if (q.forbid) {
+    var fbad = used.filter(function (u) { return q.forbid.indexOf(u) >= 0; });
+    if (fbad.length) return { ok: false, msg: "Constraint violated — forbidden function: " + fbad.join(", ") };
+  }
+  if (q.require) {
+    var miss = q.require.filter(function (r) { return used.indexOf(r) < 0; });
+    if (miss.length) return { ok: false, msg: "Constraint violated — missing required construct: " + miss.join(", ") };
+  }
+  if (q.maxFuncs !== undefined && q.maxFuncs !== null && used.length > q.maxFuncs) {
+    return { ok: false, msg: q.maxFuncs === 0
+      ? "Constraint violated: no functions are allowed in this formula (you used " + used.join(", ") + ")."
+      : "Constraint violated: at most " + q.maxFuncs + " function call(s) allowed (you used " + used.length + ": " + used.join(", ") + ")." };
+  }
+  if (q.noRepeatFunc) {
+    var seen = {};
+    for (var fi = 0; fi < used.length; fi++) {
+      seen[used[fi]] = (seen[used[fi]] || 0) + 1;
+      if (seen[used[fi]] > 1)
+        return { ok: false, msg: "Constraint violated: no function name may appear more than once (you used " + used[fi] + " " + seen[used[fi]] + " times)." };
+    }
+  }
+  if (q.maxPerFunc) {
+    var counts = {};
+    used.forEach(function (u) { counts[u] = (counts[u] || 0) + 1; });
+    for (var fn in q.maxPerFunc) {
+      if ((counts[fn] || 0) > q.maxPerFunc[fn])
+        return { ok: false, msg: "Constraint violated: " + fn + " may be used at most " + q.maxPerFunc[fn] + " time(s)." };
+    }
+  }
+
+  // 3. Operator constraints on token stream
+  if (q.noops && XL.usesOperators(f))
+    return { ok: false, msg: "Constraint violated: operators (+ - * / ^ &) are not allowed in this question." };
+  if (q.forbidOps) {
+    for (var ti = 0; ti < toks.length; ti++) {
+      var tk = toks[ti];
+      if (tk.k !== "op") continue;
+      if (q.allowNegLit && tk.v === "-" && ti + 1 < toks.length && toks[ti + 1].k === "num" &&
+          (ti === 0 || (toks[ti - 1].k === "op" && "(,{=<>+-*/^&".indexOf(toks[ti - 1].v[0]) >= 0))) {
+        continue;
+      }
+      if (q.forbidOps.indexOf(tk.v) >= 0)
+        return { ok: false, msg: "Constraint violated: operator '" + tk.v + "' is not allowed in this question." };
+    }
+  }
+  if (q.minComparisons) {
+    var nCmp = toks.filter(function (t) { return t.k === "op" && ["=", "<>", "<", ">", "<=", ">="].indexOf(t.v) >= 0; }).length;
+    if (nCmp < q.minComparisons)
+      return { ok: false, msg: "Constraint violated: every middle grade (B, C, D) must explicitly check both its lower and upper bound." };
+  }
+
+  // 4. Value evaluation across visible + hidden tables (and 2D dr x dc copies)
+  var base = T[q.table], tabs = [base].concat(V[q.table].map(function (rows) { return { head: base.head, rows: rows }; }));
+  var shown = null, nc = q.cols || 1;
+  for (var t = 0; t < tabs.length; t++) {
+    var sh = XL.sheetOf(tabs[t]), n = q.each ? tabs[t].rows.length : 1;
+    for (var dr = 0; dr < n; dr++) {
+      for (var dc = 0; dc < nc; dc++) {
+        var got = XL.evaluate(f, sh, dr, dc), exp = XL.evaluate(q.ref, sh, dr, dc);
+        if (t === 0 && dr === 0 && dc === 0) shown = XL.show(got);
+        if (XL.isErr(got) && t === 0 && dr === 0 && dc === 0) return { ok: false, msg: "Error: " + got.err, val: shown };
+        if (!XL.equal(got, exp)) {
+          var where = (q.each || nc > 1) ? " (when copied to +" + dr + " row, +" + dc + " col)" : "";
+          if (t === 0) return { ok: false, msg: "On the given table your formula gives " + XL.show(got) + where + " — that is not the expected result (check $ locking or logic).", val: shown };
+          return { ok: false, msg: "Correct on the visible table, but wrong on a hidden test table" + where + " (check ≥ vs >, $ locking, or hard-coded numbers).", val: shown };
+        }
+      }
+    }
+  }
+  return { ok: true, msg: "Correct — passed all constraints and " + (tabs.length - 1) + " hidden test tables" + (q.each ? (nc > 1 ? " across every row and column" : " on every row") : "") + ".", val: shown };
+}
+if (typeof module !== "undefined") module.exports = gradeExcel;
+
+var XT = [{"title": "Table 1 — Items (Exam template: Color, Size, Price; rows 2–7)", "head": ["", "A: Item", "B: Color", "C: Size", "D: Price"], "rows": [["IT-1", "green", "medium", 80], ["IT-2", "red", "small", 90], ["IT-3", "blue", "large", 120], ["IT-4", "red", "medium", 150], ["IT-5", "green", "medium", 200], ["IT-6", "red", "large", 100]]}, {"title": "Table 2 — Transactions (Exam template: C2:C14 Product, D2:D14 Revenue)", "head": ["", "A: Tx", "B: Region", "C: Product", "D: Revenue"], "rows": [["T01", "North", "Phone", 600], ["T02", "South", "Laptop", 1200], ["T03", "North", "Tablet", 400], ["T04", "South", "Phone", 800], ["T05", "East", "Phone", 500], ["T06", "North", "Laptop", 1100], ["T07", "North", "Phone", 700], ["T08", "South", "Tablet", 350], ["T09", "East", "Laptop", 950], ["T10", "North", "Phone", 400], ["T11", "South", "Phone", 650], ["T12", "East", "Tablet", 450], ["T13", "North", "Laptop", 1300]]}, {"title": "Table 3 — Invoices (Lecture slides s. 243–244)", "head": ["", "A: Invoice", "B: Amount Invoice", "C: Amount Received", "D: Test?"], "rows": [["INV-1", 450, 450, "Yes"], ["INV-2", 380, 100, "No"], ["INV-3", 210, 210, "Yes"], ["INV-4", 620, 300, "No"], ["INV-5", 200, 0, "No"], ["INV-6", 400, 395, "Yes"]]}, {"title": "Table 4 — Scores (Lecture slides s. 245–248)", "head": ["", "A: Student", "B: Score 1", "C: Score 2", "D: Score 3"], "rows": [["Ali", 55, 60, 80], ["Bora", 49, 90, 95], ["Cem", 70, 59, 76], ["Dila", 85, 85, 75], ["Ece", 50, 60, 76]]}, {"title": "Table 5 — Stock & Flowers (Quiz 2–3: qz2, qz3, qz6, 133305)", "head": ["", "A: Product", "B: Region", "C: In Stock", "D: Sold", "E: Price"], "rows": [["Cheese", "North", 25, 5, 120], ["Lime", "South", 30, 0, 15], ["Rose", "South", 25, 10, 300], ["Lime", "North", 20, 5, 18], ["Carnations", "South", 30, 15, 250], ["Rose", "West", 40, 20, 300], ["Lime", "South", 12, 5, 21], ["Milk", "North", 19, 5, 30]]}];
+var XV = [[[["I1", "green", "small", 100], ["I2", "red", "large", 101], ["I3", "red", "medium", 100], ["I4", "blue", "small", 50], ["I5", "green", "large", 99], ["I6", "red", "small", 200]], [["I1", "blue", "medium", 100], ["I2", "green", "medium", 99], ["I3", "red", "large", 150], ["I4", "green", "large", 100], ["I5", "red", "medium", 101], ["I6", "yellow", "small", 10]]], [[["T01", "North", "Phone", 500], ["T02", "South", "Laptop", 900], ["T03", "North", "Phone", 501], ["T04", "East", "Tablet", 300], ["T05", "North", "Tablet", 600], ["T06", "South", "Phone", 400], ["T07", "North", "Laptop", 1000], ["T08", "East", "Phone", 700], ["T09", "South", "Tablet", 200], ["T10", "North", "Phone", 300], ["T11", "East", "Laptop", 800], ["T12", "South", "Phone", 100], ["T13", "North", "Laptop", 1500]], [["T01", "South", "Phone", 250], ["T02", "North", "Laptop", 750], ["T03", "North", "Phone", 850], ["T04", "North", "Tablet", 500], ["T05", "East", "Tablet", 550], ["T06", "North", "Phone", 350], ["T07", "South", "Laptop", 1250], ["T08", "South", "Phone", 450], ["T09", "East", "Phone", 650], ["T10", "North", "Laptop", 950], ["T11", "East", "Tablet", 150], ["T12", "North", "Phone", 900], ["T13", "South", "Tablet", 300]]], [[["INV-1", 400, 200, "No"], ["INV-2", 201, 0, "Yes"], ["INV-3", 399, 399, "No"], ["INV-4", 200, 200, "No"], ["INV-5", 999, 798, "No"], ["INV-6", 350, 100, "Yes"]], [["INV-1", 150, 220, "Yes"], ["INV-2", 500, 299, "No"], ["INV-3", 250, 0, "Yes"], ["INV-4", 300, 300, "Yes"], ["INV-5", 205, 5, "No"], ["INV-6", 600, 100, "No"]]], [[["A", 90, 60, 76], ["B", 89, 59, 75], ["C", 80, 100, 90], ["D", 79, 61, 76], ["E", 59, 50, 100]], [["A", 60, 60, 75], ["B", 70, 70, 70], ["C", 69, 90, 80], ["D", 100, 60, 76], ["E", 50, 49, 99]]], [[["Lime", "South", 20, 5, 10], ["Rose", "South", 20, 4, 250], ["Lime", "North", 19, 5, 30], ["Carnations", "South", 21, 5, 140], ["Cheese", "North", 50, 6, 90], ["Rose", "North", 30, 5, 500], ["Onion", "South", 20, 5, 7], ["Lime", "South", 40, 0, 11]], [["Rose", "South", 22, 5, 180], ["Lime", "North", 18, 2, 16], ["Carnations", "South", 20, 5, 140], ["Lime", "South", 25, 5, 20], ["Carrot", "West", 5, 20, 3], ["Lime", "South", 60, 5, 24], ["Milk", "North", 19, 5, 40], ["Rose", "West", 20, 1, 130]]]];
+var QS = [{"kind": "xw", "ref": "=IF(B2=\"green\",IF(C2=\"medium\",\"x\",\"\"),\"\")", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 2}}, {"kind": "xw", "ref": "=IF(C2=\"small\",\"x\",IF(B2=\"red\",IF(D2>100,\"x\",\"\"),\"\"))", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=AVERAGE(SUMIF(C2:C14,\"Phone\",D2:D14),COUNTIF(C2:C14,\"Phone\"))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "xw", "ref": "=IF(B2=\"red\",\"x\",IF(C2=\"small\",\"x\",\"\"))", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 2}}, {"kind": "xw", "ref": "=IF(D2>=100,IF(B2=\"green\",\"x\",IF(B2=\"blue\",\"x\",\"\")),\"\")", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=IF(B2=\"green\",\"OK\",IF(C2=\"large\",IF(D2>=100,\"OK\",\"\"),\"\"))", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=IF(B2=\"red\",IF(C2=\"medium\",IF(D2>100,\"x\",\"\"),\"\"),\"\")", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=AVERAGE(SUMIF(C2:C14,\"Laptop\",D2:D14),COUNTIF(C2:C14,\"Laptop\"))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "xw", "ref": "=AVERAGE(SUMIFS(D2:D14,C2:C14,\"Phone\",B2:B14,\"North\"),COUNTIFS(C2:C14,\"Phone\",B2:B14,\"North\"))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "xw", "ref": "=SUM(SUMIF(C2:C14,\"Tablet\",D2:D14),COUNTIF(D2:D14,\">500\"))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "xw", "ref": "=AVERAGEIF(C2:C14,\"Phone\",D2:D14)", "table": 1, "each": false, "maxFuncs": 1, "noops": true}, {"kind": "xw", "ref": "=AVERAGE(MAX(D2:D14),MIN(D2:D14))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "xw", "ref": "=IF(D2>=76,IF(B2>=70,\"Bonus\",IF(C2>=85,\"Bonus\",\"\")),\"\")", "table": 3, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=IF(B2-C2>200,IF(D2=\"No\",\"Deficiency\",\"Not Deficiency\"),\"Not Deficiency\")", "table": 2, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 2}}, {"kind": "xw", "ref": "=AVERAGE(SUMIF(A2:A9,\"Lime\",C2:C9),COUNTIF(A2:A9,\"Lime\"))", "table": 4, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "xw", "ref": "=COUNTIFS(C2:C9,\">=20\",D2:D9,5)", "table": 4, "each": false, "maxFuncs": 1, "noops": true}, {"kind": "xw", "ref": "=SUMIF(A2:A9,\"Lime\",E2:E9)/COUNTIF(A2:A9,\"Lime\")", "table": 4, "each": false, "forbid": ["AVERAGE", "AVERAGEIF", "AVERAGEIFS"], "maxFuncs": 2}, {"kind": "xw", "ref": "=SUMIFS(E2:E9,A2:A9,\"Rose\",B2:B9,\"South\")", "table": 4, "each": false, "maxFuncs": 1, "noops": true}, {"kind": "xw", "ref": "=AVERAGEIFS(E2:E9,A2:A9,\"Lime\",B2:B9,\"South\")", "table": 4, "each": false, "maxFuncs": 1, "noops": true}, {"kind": "xw", "ref": "=SUMIFS(E2:E9,A2:A9,\"Rose\",B2:B9,\"South\")+SUMIFS(E2:E9,A2:A9,\"Carnations\",B2:B9,\"South\")", "table": 4, "each": false, "forbidRaw": ["<>"], "forbid": ["IF"], "maxFuncs": 2}, {"kind": "ans", "ans": ["10"], "norm": "num"}, {"kind": "ans", "ans": ["4"], "norm": "num"}, {"kind": "ans", "ans": ["#DIV/0!", "DIV/0", "#DIV/0", "DIV/0!"], "norm": "text"}, {"kind": "ans", "ans": ["1186"], "norm": "num"}, {"kind": "ans", "ans": ["0"], "norm": "num"}, {"kind": "ans", "ans": ["250"], "norm": "num"}, {"kind": "ans", "ans": ["468"], "norm": "num"}, {"kind": "ans", "ans": ["30"], "norm": "num"}, {"kind": "ans", "ans": ["0"], "norm": "num"}, {"kind": "xw", "ref": "=IF(B2=C2,\"Same\",\"Different\")", "table": 2, "each": true, "maxFuncs": 1, "forbidOps": ["+", "-", "*", "/", "^"]}, {"kind": "xw", "ref": "=COUNTIFS(B2:B7,\">200\",B2:B7,\"<400\")", "table": 2, "each": false, "maxFuncs": 1, "noops": true}, {"kind": "xw", "ref": "=SMALL(C2:C7,2)", "table": 2, "each": false, "maxFuncs": 1, "noops": true}, {"kind": "xw", "ref": "=IF(B2>89,\"A\",IF(B2>79,\"B\",IF(B2>69,\"C\",IF(B2>59,\"D\",\"F\"))))", "table": 3, "each": true, "forbid": ["AND", "OR", "NOT"]}, {"kind": "xw", "ref": "=AVERAGE(B2:D2)", "table": 3, "each": true, "forbid": ["SUM"], "maxFuncs": 1, "noops": true}, {"kind": "xw", "ref": "=IF(AND(B2>=50,C2>=60,D2>75),\"Pass\",\"Fail\")", "table": 3, "each": true, "noRepeatFunc": true}, {"kind": "xw", "ref": "=IF(OR(AVERAGE(B2:D2)>=70,AND(B2>=50,C2>=60,D2>75)),\"$500\",\"$0\")", "table": 3, "each": true, "noRepeatFunc": true}, {"kind": "xw", "ref": "=ROUND(AVERAGE(B2:D2),-1)", "table": 3, "each": true, "forbid": ["SUM"], "forbidOps": ["+", "-", "*", "/", "^", "&"], "allowNegLit": true}, {"kind": "xw", "ref": "=LARGE(B2:D6,1)-SMALL(B2:D6,1)", "table": 3, "each": false, "forbid": ["MAX", "MIN"]}, {"kind": "xw", "ref": "=COUNTIFS(B2:B6,\">=60\",C2:C6,\">=60\",D2:D6,\">=60\")", "table": 3, "each": false, "maxFuncs": 1, "noops": true}, {"kind": "ans", "ans": ["D"], "norm": "text"}, {"kind": "ans", "ans": ["1297"], "norm": "num"}, {"kind": "ans", "ans": ["150"], "norm": "num"}];
+function norm(s, mode) {
+  s = String(s).replace(/\r/g, "").replace(/[−–]/g, "-").replace(/[“”„]/g, '"').replace(/[‘’]/g, "'");
+  if (mode === "out") {
+    var L = s.split("\n").map(function (l) { return l.replace(/\s+$/, ""); });
+    while (L.length && L[0] === "") L.shift();
+    while (L.length && L[L.length - 1] === "") L.pop();
+    return L.join("\n");
+  }
+  if (mode === "ws") {
+    return s.split("\n").map(function (l) { return l.trim().replace(/\s+/g, " "); })
+            .filter(function (l) { return l !== ""; }).join("\n").toLowerCase();
+  }
+  if (mode === "text") {
+    return s.trim().replace(/^["']+|["']+$/g, "").replace(/\s+/g, " ").toLowerCase();
+  }
+  if (mode === "num") {
+    var t = s.trim().replace(/\s+/g, "").replace(",", ".");
+    var v = Number(t);
+    return isNaN(v) || t === "" ? "x:" + t.toLowerCase() : v;
+  }
+  if (mode === "case_exact") {
+    return s.trim().replace(/^["']+|["']+$/g, "");
+  }
+  if (mode === "rep") {
+    var t = s.trim().replace(/[\s_₀-₉]/g, "").replace(/,/g, ".").toUpperCase();
+    if (t.length >= 2 && t[0] === "(" && t[t.length - 1] === ")" && t.indexOf("(", 1) >= 0) {
+      var d = 0, wraps = true;
+      for (var k = 0; k < t.length - 1; k++) {
+        if (t[k] === "(") d++; else if (t[k] === ")") d--;
+        if (d === 0) { wraps = false; break; }
+      }
+      if (wraps) t = t.slice(1, -1);
+    }
+    t = t.replace(/^0X/, "");
+    var idx = t.indexOf(".");
+    if (idx < 0) return t.replace(/^0+/, "") || "0";
+    var ip = t.slice(0, idx).replace(/^0+/, "") || "0";
+    var fp = t.slice(idx + 1);
+    return ip + "." + fp;
+  }
+  if (mode === "bits" || mode === "bits_width" || mode === "bits_frac") {
+    var raw = s.trim().replace(/[\s_()₀-₉]/g, "").replace(/,/g, ".");
+    var had0x = /^0[xX]/.test(raw);
+    var t = raw.toUpperCase();
+    if (had0x) t = t.slice(2);
+    else if (/^0B[01.]+$/.test(t)) t = t.slice(2);
+    if (mode === "bits_width") return t;
+    var p = t.split(".");
+    var ip = p[0].replace(/^0+/, "") || "0";
+    if (mode === "bits_frac") {
+      return p.length > 1 ? ip + "." + p.slice(1).join("") : ip;
+    }
+    if (p.length > 1) { var fp = p.slice(1).join("").replace(/0+$/, ""); return fp ? ip + "." + fp : ip; }
+    return ip;
+  }
+  if (mode === "code") {
+    return s.toLowerCase().replace(/←|<-/g, "=").replace(/≤/g, "<=").replace(/≥/g, ">=")
+            .replace(/"/g, "'").replace(/\s+/g, "").replace(/;+$/, "");
+  }
+  if (mode === "formula") {
+    var t = s.toUpperCase().replace(/\s+/g, "").replace(/;/g, ",");
+    return t.charAt(0) === "=" ? t : "=" + t;
+  }
+  return s.trim();
+}
+function same(a, b, mode) {
+  var x = norm(a, mode), y = norm(b, mode);
+  if (mode === "num" && typeof x === "number" && typeof y === "number")
+    return Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(y));
+  return x === y;
+}
+var SERVER = location.protocol.indexOf("http") === 0 ? "" : "http://127.0.0.1:8765";
+var N = QS.length;
+function score() {
+  var ok = document.querySelectorAll(".q.ok").length, bad = document.querySelectorAll(".q.bad").length;
+  document.getElementById("score").textContent = "Score: " + ok + " / " + N + (bad ? "   (wrong: " + bad + ")" : "");
+}
+function mark(i, good) { var b = document.getElementById("q" + i); b.classList.remove("ok", "bad"); b.classList.add(good ? "ok" : "bad"); score(); }
+function E(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function check(i) {
+  var q = QS[i], v = document.getElementById("in" + i).value;
+  if (!v.trim()) return;
+  var res = document.getElementById("res" + i);
+  if (q.kind === "xw") {
+    var r = gradeExcel(q, v, XT, XV);
+    res.innerHTML = '<div class="out"><span class="msg">' + (r.ok ? "✔ " : "✘ ") + E(r.msg) + "</span>" +
+      (r.val !== undefined && r.val !== null ? '<div class="small">Your formula on the visible table: <code>' + E(r.val) + "</code></div>" : "") + "</div>";
+    return mark(i, r.ok);
+  }
+  if (q.kind === "code") return runCode(i, v);
+  var good = q.ans.some(function (a) { return same(v, a, q.norm); });
+  res.innerHTML = '<span class="res">' + (good ? "✔ Correct" : "✘ Wrong") + "</span>";
+  mark(i, good);
+}
+function runCode(i, code) {
+  var res = document.getElementById("res" + i);
+  document.getElementById("sol" + i).classList.add("open");
+  res.innerHTML = '<div class="out"><div class="small">GitHub Pages statik sürümünde C/MATLAB derleyici sunucusu yoktur. Model çözüm aşağıda açıldı; kodunu karşılaştırıp işaretleyebilirsin:</div>' +
+    '<div class="row"><button class="main" onclick="mark(' + i + ', true); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>✔ Self-checked: Correct</span>\'">✔ Doğru Yaptım</button>' +
+    '<button onclick="mark(' + i + ', false); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>✘ Tekrar Bakacağım</span>\'">✘ Tekrar Bakacağım</button></div></div>';
+}
+function sol(i) { document.getElementById("sol" + i).classList.toggle("open"); }
+document.addEventListener("keydown", function (e) {
+  var t = e.target;
+  if (t.tagName === "TEXTAREA" && t.classList.contains("code") && e.key === "Tab") {
+    e.preventDefault(); var s = t.selectionStart; t.value = t.value.slice(0, s) + "    " + t.value.slice(t.selectionEnd); t.selectionStart = t.selectionEnd = s + 4;
+  }
+  if (e.key === "Enter" && t.tagName === "INPUT" && t.id.indexOf("in") === 0) check(+t.id.slice(2));
+  if (e.key === "Enter" && e.ctrlKey && t.tagName === "TEXTAREA") check(+t.id.slice(2));
+});
+function toggleTables() { var p = document.getElementById("tpanel"); if (p) p.classList.toggle("open"); }
+score();
+</script>
+<script id="pcq-persist">
+/* İlerleme kaydı: cevaplar ve doğru/yanlış durumu tarayıcıda (localStorage) saklanır. */
+(function () {
+  var KEY = "pcq:" + (location.pathname.split("/").pop() || "set");
+  function qkey(box) {
+    var qt = box.querySelector(".qt");
+    return qt ? qt.textContent.replace(/\s+/g, " ").trim().slice(0, 120) : box.id;
+  }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  var saving = false;
+  function saveAll() {
+    if (saving) return;
+    var data = {}, n = 0, ok = 0, bad = 0;
+    document.querySelectorAll(".q").forEach(function (box) {
+      var i = box.id.slice(1), inp = document.getElementById("in" + i);
+      var st = box.classList.contains("ok") ? "ok" : box.classList.contains("bad") ? "bad" : "";
+      var v = inp ? inp.value : "";
+      var starter = (typeof QS !== "undefined" && QS[i] && QS[i].starter) || "";
+      n++; if (st === "ok") ok++; if (st === "bad") bad++;
+      if (st || (v && v !== starter)) data[qkey(box)] = { v: v, s: st };
+    });
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      localStorage.setItem(KEY + ":sum", JSON.stringify({ n: n, ok: ok, bad: bad, t: Date.now() }));
+    } catch (e) {}
+  }
+  var timer = null;
+  function later() { clearTimeout(timer); timer = setTimeout(saveAll, 300); }
+
+  var data = load();
+  saving = true;
+  document.querySelectorAll(".q").forEach(function (box) {
+    var d = data[qkey(box)]; if (!d) return;
+    var i = box.id.slice(1), inp = document.getElementById("in" + i), res = document.getElementById("res" + i);
+    if (inp && typeof d.v === "string") inp.value = d.v;
+    if (d.s) {
+      box.classList.add(d.s);
+      if (res) {
+        var txt = d.s === "ok" ? "✔ Correct (saved)" : "✘ Wrong (saved)";
+        if (res.tagName === "SPAN") res.textContent = txt;
+        else res.innerHTML = '<span class="res">' + txt + "</span>";
+      }
+    }
+  });
+  saving = false;
+  if (typeof score === "function") score();
+  saveAll();
+
+  document.addEventListener("input", function (e) { if (e.target.id && e.target.id.indexOf("in") === 0) later(); });
+  var mo = new MutationObserver(later);
+  document.querySelectorAll(".q").forEach(function (box) { mo.observe(box, { attributes: true, attributeFilter: ["class"] }); });
+  window.addEventListener("beforeunload", saveAll);
+
+  window.resetAll = function () {
+    if (!confirm("Bu setteki TÜM cevaplar ve ilerleme silinsin mi?\nClear all answers and saved progress for this set?")) return;
+    saving = true;
+    for (var i = 0; i < N; i++) {
+      var q = (typeof QS !== "undefined") ? QS[i] : {};
+      var inp = document.getElementById("in" + i); if (inp) inp.value = (q && q.kind === "code") ? (q.starter || "") : "";
+      var box = document.getElementById("q" + i); if (box) box.classList.remove("ok", "bad");
+      var res = document.getElementById("res" + i); if (res) res.innerHTML = "";
+      var sl = document.getElementById("sol" + i); if (sl) sl.classList.remove("open");
+    }
+    saving = false;
+    try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + ":sum"); } catch (e) {}
+    if (typeof score === "function") score();
+    saveAll();
+    window.scrollTo(0, 0);
+  };
+})();
+</script>
+</body></html>

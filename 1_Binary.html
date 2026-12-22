@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PC Intro — Taban Çevirme ve Binary (56)</title><style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;max-width:860px;margin:0 auto;padding:0 18px 80px;color:#1d1d1f;background:#fff;line-height:1.5}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:12px 0 10px;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;flex:1}
+#score{font-weight:600;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid #bbb;background:#f6f6f6;border-radius:5px;cursor:pointer}
+button:hover{background:#ececec}
+button.main{background:#1f4e79;color:#fff;border-color:#1f4e79}
+h2{font-size:17px;margin:34px 0 6px;color:#1f4e79;border-bottom:2px solid #1f4e79;padding-bottom:3px}
+.note{color:#555;font-size:14px;margin:8px 0 0}
+.q{border:1px solid #e2e2e2;border-left:4px solid #ccc;border-radius:6px;padding:12px 14px;margin:14px 0}
+.q.ok{border-left-color:#2e8b57;background:#f4fbf6}
+.q.bad{border-left-color:#c0392b;background:#fdf5f4}
+.qt{margin:0 0 8px}
+.num{font-weight:700;color:#1f4e79;margin-right:6px}
+pre{background:#f5f5f5;border:1px solid #e4e4e4;border-radius:4px;padding:9px 11px;overflow-x:auto;font:13.5px/1.45 ui-monospace,"DejaVu Sans Mono",Consolas,monospace;margin:6px 0 10px}
+code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:13.5px;background:#f2f2f2;padding:1px 4px;border-radius:3px}
+input.ans,textarea.ans{width:100%;font:14px ui-monospace,"DejaVu Sans Mono",Consolas,monospace;padding:7px 9px;border:1px solid #bbb;border-radius:4px}
+textarea.ans{min-height:84px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.res{font-weight:600;font-size:14px}
+.q.ok .res{color:#2e8b57}.q.bad .res{color:#c0392b}
+.sol{display:none;margin-top:10px;padding:9px 12px;background:#fffbea;border:1px solid #f0e2a8;border-radius:4px;font-size:14.5px}
+.sol.open{display:block}
+.sol pre{background:#fff}
+.hint{color:#777;font-size:12.5px;margin-left:auto}
+table.t{border-collapse:collapse;font-size:13.5px;margin:6px 0 14px}
+table.t th,table.t td{border:1px solid #ccc;padding:3px 9px;text-align:left}
+table.t th{background:#eef3f8}
+table.t td.rn{background:#eef3f8;color:#555;text-align:center}
+.tcap{font-weight:600;font-size:14px;margin-top:8px}
+#tpanel{display:none;position:fixed;right:14px;bottom:60px;max-height:75vh;overflow:auto;background:#fff;border:1px solid #bbb;border-radius:6px;padding:8px 14px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:9}
+#tpanel.open{display:block}
+#tbtn{position:fixed;right:14px;bottom:14px;z-index:10}
+textarea.code{width:100%;min-height:170px;font:13.5px/1.45 ui-monospace,"DejaVu Sans Mono",Consolas,monospace;padding:8px 10px;border:1px solid #bbb;border-radius:4px;tab-size:4;resize:vertical;background:#fcfcfc}
+textarea.code.blank{min-height:48px}
+.part{background:#1f4e79;color:#fff;padding:6px 12px;border-radius:5px;font-size:16px;margin:30px 0 4px;border:none}
+.ex{font-size:13.5px;color:#333;margin:4px 0 8px}
+.ex pre{margin:3px 0 6px}
+.out{margin-top:10px;font-size:14px}
+.out .msg{font-weight:600}
+.tr{border:1px solid #e3e3e3;border-radius:4px;margin:6px 0;padding:6px 9px;background:#fff}
+.tr.p{border-left:4px solid #2e8b57}.tr.f{border-left:4px solid #c0392b}
+.tr pre{margin:3px 0;max-height:220px}
+.cols{display:flex;gap:10px}.cols>div{flex:1;min-width:0}
+.small{font-size:12.5px;color:#666}
+.warn{color:#b15c00;font-weight:600}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 6px;border-radius:4px;background:#e8f0fe;color:#1f4e79;margin-right:6px;vertical-align:middle}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.tabs button.active{background:#1f4e79;color:#fff;border-color:#1f4e79}
+.exam-pane{display:none}
+.exam-pane.active{display:block}
+</style></head><body>
+<header><h1>PC Intro — Taban Çevirme &amp; Binary (56)</h1><a href="index.html" style="font-size:14px">← Ana Sayfa</a><span id="score"></span><span class="small" title="Cevaplar otomatik kaydedilir">💾 auto-saved</span><button onclick="resetAll()">Sıfırla / Reset</button></header>
+<p class="note">Öncelik <b>Part A &amp; B</b> (sınav taslağındaki kesirli 10 ↔ 16/8/2 dönüşümleri ve parantezli devir gösterimi). Virgül (<code>,</code>) ve nokta (<code>.</code>) ikisi de kabul edilir. Devirli sorularda tekrar eden bloğu parantez içine yazınız (ör. <code>15,4(A3D70)</code>).</p>
+<h2 class="part">Part A — Sınav Taslağı: (..,..)<sub>10</sub> → 16 ve 8 Tabanı (Devirli &amp; Yaklaşık) (16)</h2>
+<p class="note">Sınav şablonundaki birebir yöntem: kesir kısmı doğrudan <b>16</b> veya <b>8</b> ile çarpılır. Aynı kesir tekrar gelince devreden kısım <b>parantez içinde</b> yazılır (ör. <code>15,4(A3D70)</code> veya <code>15.4(A3D70)</code> — virgül ve nokta ikisi de kabul edilir). Uzun periyotlu 8 tabanı sorularında istenen basamak sayısı kadar yaklaşık yazınız.</p>
+<div class="q" id="q0"><p class="qt"><span class="num">1.</span><span class="badge">Sınav Taslağı</span>Convert <b>(21.29)<sub>10</sub></b> to <b>hexadecimal (base 16)</b> using parentheses for the repeating block (e.g. <code>15.4(A3D70)</code>).</p><input class="ans" id="in0" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(0)">Check</button><button onclick="sol(0)">Show solution</button><span class="res" id="res0"></span></div>
+<div class="sol" id="sol0"><div>Answer:</div><b>15.4(A3D70)</b><div>Tam kısım: 21/16 = 1 kalan 5 → 15. Kesir 16 ile çarpılır: 0,29×16=4,64 (4); 0,64×16=10,24 (A); 0,24×16=3,84 (3); 0,84×16=13,44 (D); 0,44×16=7,04 (7); 0,04×16=0,64 (0) → 0,64 tekrar geldi! Sonuç: <b>15,4(A3D70)</b>.</div></div></div>
+<div class="q" id="q1"><p class="qt"><span class="num">2.</span><span class="badge">Sınav Taslağı</span>Convert <b>(21.29)<sub>10</sub></b> to <b>octal (base 8)</b> (write the first <b>4</b> digits after the point).</p><input class="ans" id="in1" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(1)">Check</button><button onclick="sol(1)">Show solution</button><span class="res" id="res1"></span></div>
+<div class="sol" id="sol1"><div>Answer:</div><b>25.2243</b><div>Tam kısım: 21/8 = 2 kalan 5 → 25. Kesir 8 ile çarpılır: 0,29×8=2,32 (2); 0,32×8=2,56 (2); 0,56×8=4,48 (4); 0,48×8=3,84 (3) → ilk 4 basamak <b>25,2243</b>.</div></div></div>
+<div class="q" id="q2"><p class="qt"><span class="num">3.</span><span class="badge">Sınav Taslağı</span>Convert <b>(21.08)<sub>10</sub></b> to <b>hexadecimal (base 16)</b> using parentheses for the repeating block (e.g. <code>15.4(A3D70)</code>).</p><input class="ans" id="in2" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(2)">Check</button><button onclick="sol(2)">Show solution</button><span class="res" id="res2"></span></div>
+<div class="sol" id="sol2"><div>Answer:</div><b>15.(147AE)</b><div>Tam kısım: 21 → 15. Kesir: 0,08×16=1,28 (1); 0,28×16=4,48 (4); 0,48×16=7,68 (7); 0,68×16=10,88 (A); 0,88×16=14,08 (E) → 0,08 başa döndü! Sonuç: <b>15,(147AE)</b>.</div></div></div>
+<div class="q" id="q3"><p class="qt"><span class="num">4.</span><span class="badge">Sınav Taslağı</span>Convert <b>(21.08)<sub>10</sub></b> to <b>octal (base 8)</b> (write the first <b>4</b> digits after the point).</p><input class="ans" id="in3" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(3)">Check</button><button onclick="sol(3)">Show solution</button><span class="res" id="res3"></span></div>
+<div class="sol" id="sol3"><div>Answer:</div><b>25.0507</b><div>Tam kısım: 21 → 25. Kesir: 0,08×8=0,64 (0); 0,64×8=5,12 (5); 0,12×8=0,96 (0); 0,96×8=7,68 (7) → ilk 4 basamak <b>25,0507</b>.</div></div></div>
+<div class="q" id="q4"><p class="qt"><span class="num">5.</span><span class="badge">Sınav Taslağı</span>Convert <b>(37.14)<sub>10</sub></b> to <b>hexadecimal (base 16)</b> using parentheses for the repeating block (e.g. <code>15.4(A3D70)</code>).</p><input class="ans" id="in4" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(4)">Check</button><button onclick="sol(4)">Show solution</button><span class="res" id="res4"></span></div>
+<div class="sol" id="sol4"><div>Answer:</div><b>25.2(3D70A)</b><div>Tam kısım 16 tabanına bölünerek çevrilir. Kesir adımları (16 ile çarpma): 0.14×16=2.24→<b>2</b>; 0.24×16=3.84→<b>3</b>; 0.84×16=13.44→<b>D</b>; 0.44×16=7.04→<b>7</b>; 0.04×16=0.64→<b>0</b>; 0.64×16=10.24→<b>A</b>. Sonuç: <b>25.2(3D70A)</b>.</div></div></div>
+<div class="q" id="q5"><p class="qt"><span class="num">6.</span><span class="badge">Sınav Taslağı</span>Convert <b>(37.14)<sub>10</sub></b> to <b>octal (base 8)</b> (write the first <b>4</b> digits after the point).</p><input class="ans" id="in5" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(5)">Check</button><button onclick="sol(5)">Show solution</button><span class="res" id="res5"></span></div>
+<div class="sol" id="sol5"><div>Answer:</div><b>45.1075</b><div>Tam kısım 8 tabanına bölünerek çevrilir. Kesir adımları (8 ile çarpma): 0.14×8=1.12→<b>1</b>; 0.12×8=0.96→<b>0</b>; 0.96×8=7.68→<b>7</b>; 0.68×8=5.44→<b>5</b>; 0.44×8=3.52→<b>3</b>; 0.52×8=4.16→<b>4</b>; 0.16×8=1.28→<b>1</b>; 0.28×8=2.24→<b>2</b> .... Sonuç: <b>45.1075</b>.</div></div></div>
+<div class="q" id="q6"><p class="qt"><span class="num">7.</span><span class="badge">Sınav Taslağı</span>Convert <b>(45.36)<sub>10</sub></b> to <b>hexadecimal (base 16)</b> using parentheses for the repeating block (e.g. <code>15.4(A3D70)</code>).</p><input class="ans" id="in6" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(6)">Check</button><button onclick="sol(6)">Show solution</button><span class="res" id="res6"></span></div>
+<div class="sol" id="sol6"><div>Answer:</div><b>2D.(5C28F)</b><div>Tam kısım 16 tabanına bölünerek çevrilir. Kesir adımları (16 ile çarpma): 0.36×16=5.76→<b>5</b>; 0.76×16=12.16→<b>C</b>; 0.16×16=2.56→<b>2</b>; 0.56×16=8.96→<b>8</b>; 0.96×16=15.36→<b>F</b>. Sonuç: <b>2D.(5C28F)</b>.</div></div></div>
+<div class="q" id="q7"><p class="qt"><span class="num">8.</span><span class="badge">Sınav Taslağı</span>Convert <b>(45.36)<sub>10</sub></b> to <b>octal (base 8)</b> (write the first <b>4</b> digits after the point).</p><input class="ans" id="in7" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(7)">Check</button><button onclick="sol(7)">Show solution</button><span class="res" id="res7"></span></div>
+<div class="sol" id="sol7"><div>Answer:</div><b>55.2702</b><div>Tam kısım 8 tabanına bölünerek çevrilir. Kesir adımları (8 ile çarpma): 0.36×8=2.88→<b>2</b>; 0.88×8=7.04→<b>7</b>; 0.04×8=0.32→<b>0</b>; 0.32×8=2.56→<b>2</b>; 0.56×8=4.48→<b>4</b>; 0.48×8=3.84→<b>3</b>; 0.84×8=6.72→<b>6</b>; 0.72×8=5.76→<b>5</b> .... Sonuç: <b>55.2702</b>.</div></div></div>
+<div class="q" id="q8"><p class="qt"><span class="num">9.</span><span class="badge">Sınav Taslağı</span>Convert <b>(19.7)<sub>10</sub></b> to <b>hexadecimal (base 16)</b> using parentheses for the repeating block (e.g. <code>15.4(A3D70)</code>).</p><input class="ans" id="in8" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(8)">Check</button><button onclick="sol(8)">Show solution</button><span class="res" id="res8"></span></div>
+<div class="sol" id="sol8"><div>Answer:</div><b>13.B(3)</b><div>Tam kısım 16 tabanına bölünerek çevrilir. Kesir adımları (16 ile çarpma): 0.7×16=11.2→<b>B</b>; 0.2×16=3.2→<b>3</b>. Sonuç: <b>13.B(3)</b>.</div></div></div>
+<div class="q" id="q9"><p class="qt"><span class="num">10.</span><span class="badge">Sınav Taslağı</span>Convert <b>(19.7)<sub>10</sub></b> to <b>octal (base 8)</b> using parentheses for the repeating block (e.g. <code>15.4(A3D70)</code>).</p><input class="ans" id="in9" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(9)">Check</button><button onclick="sol(9)">Show solution</button><span class="res" id="res9"></span></div>
+<div class="sol" id="sol9"><div>Answer:</div><b>23.5(4631)</b><div>Tam kısım 8 tabanına bölünerek çevrilir. Kesir adımları (8 ile çarpma): 0.7×8=5.6→<b>5</b>; 0.6×8=4.8→<b>4</b>; 0.8×8=6.4→<b>6</b>; 0.4×8=3.2→<b>3</b>; 0.2×8=1.6→<b>1</b>. Sonuç: <b>23.5(4631)</b>.</div></div></div>
+<div class="q" id="q10"><p class="qt"><span class="num">11.</span><span class="badge">Sınav Taslağı</span>Convert <b>(28.3)<sub>10</sub></b> to <b>hexadecimal (base 16)</b> using parentheses for the repeating block (e.g. <code>15.4(A3D70)</code>).</p><input class="ans" id="in10" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(10)">Check</button><button onclick="sol(10)">Show solution</button><span class="res" id="res10"></span></div>
+<div class="sol" id="sol10"><div>Answer:</div><b>1C.4(C)</b><div>Tam kısım 16 tabanına bölünerek çevrilir. Kesir adımları (16 ile çarpma): 0.3×16=4.8→<b>4</b>; 0.8×16=12.8→<b>C</b>. Sonuç: <b>1C.4(C)</b>.</div></div></div>
+<div class="q" id="q11"><p class="qt"><span class="num">12.</span><span class="badge">Sınav Taslağı</span>Convert <b>(28.3)<sub>10</sub></b> to <b>octal (base 8)</b> using parentheses for the repeating block (e.g. <code>15.4(A3D70)</code>).</p><input class="ans" id="in11" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(11)">Check</button><button onclick="sol(11)">Show solution</button><span class="res" id="res11"></span></div>
+<div class="sol" id="sol11"><div>Answer:</div><b>34.2(3146)</b><div>Tam kısım 8 tabanına bölünerek çevrilir. Kesir adımları (8 ile çarpma): 0.3×8=2.4→<b>2</b>; 0.4×8=3.2→<b>3</b>; 0.2×8=1.6→<b>1</b>; 0.6×8=4.8→<b>4</b>; 0.8×8=6.4→<b>6</b>. Sonuç: <b>34.2(3146)</b>.</div></div></div>
+<div class="q" id="q12"><p class="qt"><span class="num">13.</span><span class="badge">Sınav Taslağı</span>Convert <b>(14.6)<sub>10</sub></b> to <b>hexadecimal (base 16)</b> using parentheses for the repeating block (e.g. <code>15.4(A3D70)</code>).</p><input class="ans" id="in12" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(12)">Check</button><button onclick="sol(12)">Show solution</button><span class="res" id="res12"></span></div>
+<div class="sol" id="sol12"><div>Answer:</div><b>E.(9)</b><div>Tam kısım 16 tabanına bölünerek çevrilir. Kesir adımları (16 ile çarpma): 0.6×16=9.6→<b>9</b>. Sonuç: <b>E.(9)</b>.</div></div></div>
+<div class="q" id="q13"><p class="qt"><span class="num">14.</span><span class="badge">Sınav Taslağı</span>Convert <b>(14.6)<sub>10</sub></b> to <b>octal (base 8)</b> using parentheses for the repeating block (e.g. <code>15.4(A3D70)</code>).</p><input class="ans" id="in13" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(13)">Check</button><button onclick="sol(13)">Show solution</button><span class="res" id="res13"></span></div>
+<div class="sol" id="sol13"><div>Answer:</div><b>16.(4631)</b><div>Tam kısım 8 tabanına bölünerek çevrilir. Kesir adımları (8 ile çarpma): 0.6×8=4.8→<b>4</b>; 0.8×8=6.4→<b>6</b>; 0.4×8=3.2→<b>3</b>; 0.2×8=1.6→<b>1</b>. Sonuç: <b>16.(4631)</b>.</div></div></div>
+<div class="q" id="q14"><p class="qt"><span class="num">15.</span><span class="badge">Sınav Taslağı</span>Convert <b>(53.2)<sub>10</sub></b> to <b>hexadecimal (base 16)</b> using parentheses for the repeating block (e.g. <code>15.4(A3D70)</code>).</p><input class="ans" id="in14" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(14)">Check</button><button onclick="sol(14)">Show solution</button><span class="res" id="res14"></span></div>
+<div class="sol" id="sol14"><div>Answer:</div><b>35.(3)</b><div>Tam kısım 16 tabanına bölünerek çevrilir. Kesir adımları (16 ile çarpma): 0.2×16=3.2→<b>3</b>. Sonuç: <b>35.(3)</b>.</div></div></div>
+<div class="q" id="q15"><p class="qt"><span class="num">16.</span><span class="badge">Sınav Taslağı</span>Convert <b>(62.8)<sub>10</sub></b> to <b>octal (base 8)</b> using parentheses for the repeating block (e.g. <code>15.4(A3D70)</code>).</p><input class="ans" id="in15" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(15)">Check</button><button onclick="sol(15)">Show solution</button><span class="res" id="res15"></span></div>
+<div class="sol" id="sol15"><div>Answer:</div><b>76.(6314)</b><div>Tam kısım 8 tabanına bölünerek çevrilir. Kesir adımları (8 ile çarpma): 0.8×8=6.4→<b>6</b>; 0.4×8=3.2→<b>3</b>; 0.2×8=1.6→<b>1</b>; 0.6×8=4.8→<b>4</b>. Sonuç: <b>76.(6314)</b>.</div></div></div>
+<h2 class="part">Part B — Sınav Taslağı: (..,..)<sub>16</sub> ve (..,..)<sub>8</sub> → Decimal &amp; Binary (16)</h2>
+<p class="note">Kesirli 16 ve 8 tabanlı sayılarda onluğa geçerken noktanın sağındaki basamaklar 16<sup>−1</sup>, 16<sup>−2</sup> veya 8<sup>−1</sup>, 8<sup>−2</sup> ağırlıklarına sahiptir. İkiliğe geçerken her hex rakamı 4 bit, her octal rakamı 3 bit olarak açılır.</p>
+<div class="q" id="q16"><p class="qt"><span class="num">17.</span><span class="badge">Sınav Taslağı</span>Convert <b>(2A.4)<sub>16</sub></b> to <b>decimal</b>.</p><input class="ans" id="in16" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(16)">Check</button><button onclick="sol(16)">Show solution</button><span class="res" id="res16"></span></div>
+<div class="sol" id="sol16"><div>Answer:</div><b>42.25</b><div>Tam kısım: 2·16<sup>1</sup> + 10·16<sup>0</sup> = 42. Kesir: 4/16 = 0.25. Toplam: <b>42.25</b>.</div></div></div>
+<div class="q" id="q17"><p class="qt"><span class="num">18.</span><span class="badge">Sınav Taslağı</span>Convert <b>(2A.4)<sub>16</sub></b> to <b>binary</b>.</p><input class="ans" id="in17" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(17)">Check</button><button onclick="sol(17)">Show solution</button><span class="res" id="res17"></span></div>
+<div class="sol" id="sol17"><div>Answer:</div><b>101010.01</b><div>Her rakam 4 bit açılır: 2A → 101010, .4 → .01. Sonuç: <b>101010.01</b>.</div></div></div>
+<div class="q" id="q18"><p class="qt"><span class="num">19.</span><span class="badge">Sınav Taslağı</span>Convert <b>(3F.C8)<sub>16</sub></b> to <b>decimal</b>.</p><input class="ans" id="in18" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(18)">Check</button><button onclick="sol(18)">Show solution</button><span class="res" id="res18"></span></div>
+<div class="sol" id="sol18"><div>Answer:</div><b>63.7812</b><div>Tam kısım: 3·16<sup>1</sup> + 15·16<sup>0</sup> = 63. Kesir: 12/16 + 8/256 = 0.78125. Toplam: <b>63.7812</b>.</div></div></div>
+<div class="q" id="q19"><p class="qt"><span class="num">20.</span><span class="badge">Sınav Taslağı</span>Convert <b>(3F.C8)<sub>16</sub></b> to <b>binary</b>.</p><input class="ans" id="in19" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(19)">Check</button><button onclick="sol(19)">Show solution</button><span class="res" id="res19"></span></div>
+<div class="sol" id="sol19"><div>Answer:</div><b>111111.11001</b><div>Her rakam 4 bit açılır: 3F → 111111, .C8 → .11001. Sonuç: <b>111111.11001</b>.</div></div></div>
+<div class="q" id="q20"><p class="qt"><span class="num">21.</span><span class="badge">Sınav Taslağı</span>Convert <b>(1B.2)<sub>16</sub></b> to <b>decimal</b>.</p><input class="ans" id="in20" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(20)">Check</button><button onclick="sol(20)">Show solution</button><span class="res" id="res20"></span></div>
+<div class="sol" id="sol20"><div>Answer:</div><b>27.125</b><div>Tam kısım: 1·16<sup>1</sup> + 11·16<sup>0</sup> = 27. Kesir: 2/16 = 0.125. Toplam: <b>27.125</b>.</div></div></div>
+<div class="q" id="q21"><p class="qt"><span class="num">22.</span><span class="badge">Sınav Taslağı</span>Convert <b>(1B.2)<sub>16</sub></b> to <b>binary</b>.</p><input class="ans" id="in21" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(21)">Check</button><button onclick="sol(21)">Show solution</button><span class="res" id="res21"></span></div>
+<div class="sol" id="sol21"><div>Answer:</div><b>11011.001</b><div>Her rakam 4 bit açılır: 1B → 11011, .2 → .001. Sonuç: <b>11011.001</b>.</div></div></div>
+<div class="q" id="q22"><p class="qt"><span class="num">23.</span><span class="badge">Sınav Taslağı</span>Convert <b>(A.8)<sub>16</sub></b> to <b>decimal</b>.</p><input class="ans" id="in22" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(22)">Check</button><button onclick="sol(22)">Show solution</button><span class="res" id="res22"></span></div>
+<div class="sol" id="sol22"><div>Answer:</div><b>10.5</b><div>Tam kısım: 10·16<sup>0</sup> = 10. Kesir: 8/16 = 0.5. Toplam: <b>10.5</b>.</div></div></div>
+<div class="q" id="q23"><p class="qt"><span class="num">24.</span><span class="badge">Sınav Taslağı</span>Convert <b>(A.8)<sub>16</sub></b> to <b>binary</b>.</p><input class="ans" id="in23" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(23)">Check</button><button onclick="sol(23)">Show solution</button><span class="res" id="res23"></span></div>
+<div class="sol" id="sol23"><div>Answer:</div><b>1010.1</b><div>Her rakam 4 bit açılır: A → 1010, .8 → .1. Sonuç: <b>1010.1</b>.</div></div></div>
+<div class="q" id="q24"><p class="qt"><span class="num">25.</span><span class="badge">Sınav Taslağı</span>Convert <b>(36.24)<sub>8</sub></b> to <b>decimal</b>.</p><input class="ans" id="in24" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(24)">Check</button><button onclick="sol(24)">Show solution</button><span class="res" id="res24"></span></div>
+<div class="sol" id="sol24"><div>Answer:</div><b>30.3125</b><div>Tam kısım: 3·8<sup>1</sup> + 6·8<sup>0</sup> = 30. Kesir: 2/8 + 4/64 = 0.3125. Toplam: <b>30.3125</b>.</div></div></div>
+<div class="q" id="q25"><p class="qt"><span class="num">26.</span><span class="badge">Sınav Taslağı</span>Convert <b>(36.24)<sub>8</sub></b> to <b>binary</b>.</p><input class="ans" id="in25" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(25)">Check</button><button onclick="sol(25)">Show solution</button><span class="res" id="res25"></span></div>
+<div class="sol" id="sol25"><div>Answer:</div><b>11110.0101</b><div>Her rakam 3 bit açılır: 36 → 11110, .24 → .0101. Sonuç: <b>11110.0101</b>.</div></div></div>
+<div class="q" id="q26"><p class="qt"><span class="num">27.</span><span class="badge">Sınav Taslağı</span>Convert <b>(57.4)<sub>8</sub></b> to <b>decimal</b>.</p><input class="ans" id="in26" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(26)">Check</button><button onclick="sol(26)">Show solution</button><span class="res" id="res26"></span></div>
+<div class="sol" id="sol26"><div>Answer:</div><b>47.5</b><div>Tam kısım: 5·8<sup>1</sup> + 7·8<sup>0</sup> = 47. Kesir: 4/8 = 0.5. Toplam: <b>47.5</b>.</div></div></div>
+<div class="q" id="q27"><p class="qt"><span class="num">28.</span><span class="badge">Sınav Taslağı</span>Convert <b>(57.4)<sub>8</sub></b> to <b>binary</b>.</p><input class="ans" id="in27" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(27)">Check</button><button onclick="sol(27)">Show solution</button><span class="res" id="res27"></span></div>
+<div class="sol" id="sol27"><div>Answer:</div><b>101111.1</b><div>Her rakam 3 bit açılır: 57 → 101111, .4 → .1. Sonuç: <b>101111.1</b>.</div></div></div>
+<div class="q" id="q28"><p class="qt"><span class="num">29.</span><span class="badge">Sınav Taslağı</span>Convert <b>(124.6)<sub>8</sub></b> to <b>decimal</b>.</p><input class="ans" id="in28" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(28)">Check</button><button onclick="sol(28)">Show solution</button><span class="res" id="res28"></span></div>
+<div class="sol" id="sol28"><div>Answer:</div><b>84.75</b><div>Tam kısım: 1·8<sup>2</sup> + 2·8<sup>1</sup> + 4·8<sup>0</sup> = 84. Kesir: 6/8 = 0.75. Toplam: <b>84.75</b>.</div></div></div>
+<div class="q" id="q29"><p class="qt"><span class="num">30.</span><span class="badge">Sınav Taslağı</span>Convert <b>(124.6)<sub>8</sub></b> to <b>binary</b>.</p><input class="ans" id="in29" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(29)">Check</button><button onclick="sol(29)">Show solution</button><span class="res" id="res29"></span></div>
+<div class="sol" id="sol29"><div>Answer:</div><b>1010100.11</b><div>Her rakam 3 bit açılır: 124 → 1010100, .6 → .11. Sonuç: <b>1010100.11</b>.</div></div></div>
+<div class="q" id="q30"><p class="qt"><span class="num">31.</span><span class="badge">Sınav Taslağı</span>Convert <b>(72.14)<sub>8</sub></b> to <b>decimal</b>.</p><input class="ans" id="in30" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(30)">Check</button><button onclick="sol(30)">Show solution</button><span class="res" id="res30"></span></div>
+<div class="sol" id="sol30"><div>Answer:</div><b>58.1875</b><div>Tam kısım: 7·8<sup>1</sup> + 2·8<sup>0</sup> = 58. Kesir: 1/8 + 4/64 = 0.1875. Toplam: <b>58.1875</b>.</div></div></div>
+<div class="q" id="q31"><p class="qt"><span class="num">32.</span><span class="badge">Sınav Taslağı</span>Convert <b>(72.14)<sub>8</sub></b> to <b>binary</b>.</p><input class="ans" id="in31" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(31)">Check</button><button onclick="sol(31)">Show solution</button><span class="res" id="res31"></span></div>
+<div class="sol" id="sol31"><div>Answer:</div><b>111010.0011</b><div>Her rakam 3 bit açılır: 72 → 111010, .14 → .0011. Sonuç: <b>111010.0011</b>.</div></div></div>
+<h2 class="part">Part C — Ders Slaytları: Binary, ASCII ve IEEE-754 (32-bit) (24)</h2>
+<p class="note">PC INTRO.pdf Ünite 2 slaytlarındaki temel dönüşümler, ASCII ve 32-bit IEEE-754 kayan nokta soruları.</p>
+<div class="q" id="q32"><p class="qt"><span class="num">33.</span>Convert (10110110)<sub>2</sub> to decimal.</p><input class="ans" id="in32" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(32)">Check</button><button onclick="sol(32)">Show solution</button><span class="res" id="res32"></span></div>
+<div class="sol" id="sol32"><div>Answer:</div><b>182</b><div>128 + 32 + 16 + 4 + 2 = 182.</div></div></div>
+<div class="q" id="q33"><p class="qt"><span class="num">34.</span>Convert (11111111)<sub>2</sub> to decimal.</p><input class="ans" id="in33" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(33)">Check</button><button onclick="sol(33)">Show solution</button><span class="res" id="res33"></span></div>
+<div class="sol" id="sol33"><div>Answer:</div><b>255</b><div>2<sup>8</sup> − 1 = 255.</div></div></div>
+<div class="q" id="q34"><p class="qt"><span class="num">35.</span>Convert (100)<sub>10</sub> to binary.</p><input class="ans" id="in34" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(34)">Check</button><button onclick="sol(34)">Show solution</button><span class="res" id="res34"></span></div>
+<div class="sol" id="sol34"><div>Answer:</div><b>1100100</b><div>100 = 64 + 32 + 4 → 1100100.</div></div></div>
+<div class="q" id="q35"><p class="qt"><span class="num">36.</span>Convert (77)<sub>10</sub> to binary.</p><input class="ans" id="in35" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(35)">Check</button><button onclick="sol(35)">Show solution</button><span class="res" id="res35"></span></div>
+<div class="sol" id="sol35"><div>Answer:</div><b>1001101</b><div>77 = 64 + 8 + 4 + 1 → 1001101 (kalanlar aşağıdan yukarı okunur).</div></div></div>
+<div class="q" id="q36"><p class="qt"><span class="num">37.</span>Convert (110.011)<sub>2</sub> to decimal.</p><input class="ans" id="in36" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(36)">Check</button><button onclick="sol(36)">Show solution</button><span class="res" id="res36"></span></div>
+<div class="sol" id="sol36"><div>Answer:</div><b>6.375</b><div>6 + 0/2 + 1/4 + 1/8 = 6.375.</div></div></div>
+<div class="q" id="q37"><p class="qt"><span class="num">38.</span>Convert (1010.0101)<sub>2</sub> to decimal.</p><input class="ans" id="in37" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(37)">Check</button><button onclick="sol(37)">Show solution</button><span class="res" id="res37"></span></div>
+<div class="sol" id="sol37"><div>Answer:</div><b>10.3125</b><div>10 + 1/4 + 1/16 = 10.3125.</div></div></div>
+<div class="q" id="q38"><p class="qt"><span class="num">39.</span>Convert (1101.0111)<sub>2</sub> to octal.</p><input class="ans" id="in38" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(38)">Check</button><button onclick="sol(38)">Show solution</button><span class="res" id="res38"></span></div>
+<div class="sol" id="sol38"><div>Answer:</div><b>15.34</b><div>Noktadan sola 3'lü: 001|101 → 15. Sağa 3'lü: 011|100 → .34.</div></div></div>
+<div class="q" id="q39"><p class="qt"><span class="num">40.</span>Convert (1011011)<sub>2</sub> to octal.</p><input class="ans" id="in39" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(39)">Check</button><button onclick="sol(39)">Show solution</button><span class="res" id="res39"></span></div>
+<div class="sol" id="sol39"><div>Answer:</div><b>133</b><div>Sağdan 3'lü: 1|011|011 → 133.</div></div></div>
+<div class="q" id="q40"><p class="qt"><span class="num">41.</span>Convert (110.1)<sub>2</sub> to hexadecimal.</p><input class="ans" id="in40" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(40)">Check</button><button onclick="sol(40)">Show solution</button><span class="res" id="res40"></span></div>
+<div class="sol" id="sol40"><div>Answer:</div><b>6.8</b><div>Tam kısım 0110 → 6. Kesir sağa 4 bite tamamlanır: .1000 → .8.</div></div></div>
+<div class="q" id="q41"><p class="qt"><span class="num">42.</span>Convert (11111010110)<sub>2</sub> to hexadecimal.</p><input class="ans" id="in41" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(41)">Check</button><button onclick="sol(41)">Show solution</button><span class="res" id="res41"></span></div>
+<div class="sol" id="sol41"><div>Answer:</div><b>7D6</b><div>Sağdan 4'lü: 111|1101|0110 → 7D6.</div></div></div>
+<div class="q" id="q42"><p class="qt"><span class="num">43.</span>Convert (FF.08)<sub>16</sub> to binary.</p><input class="ans" id="in42" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(42)">Check</button><button onclick="sol(42)">Show solution</button><span class="res" id="res42"></span></div>
+<div class="sol" id="sol42"><div>Answer:</div><b>11111111.00001</b><div>F→1111, F→1111, .0→0000, 8→1000 → 11111111.00001.</div></div></div>
+<div class="q" id="q43"><p class="qt"><span class="num">44.</span>Convert (100)<sub>8</sub> to binary.</p><input class="ans" id="in43" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(43)">Check</button><button onclick="sol(43)">Show solution</button><span class="res" id="res43"></span></div>
+<div class="sol" id="sol43"><div>Answer:</div><b>1000000</b><div>Sekizlik 100: 001 000 000 → 1000000 (= 64).</div></div></div>
+<div class="q" id="q44"><p class="qt"><span class="num">45.</span>Convert (13.625)<sub>10</sub> to binary.</p><input class="ans" id="in44" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(44)">Check</button><button onclick="sol(44)">Show solution</button><span class="res" id="res44"></span></div>
+<div class="sol" id="sol44"><div>Answer:</div><b>1101.101</b><div>13 = 1101; 0.625 → .101.</div></div></div>
+<div class="q" id="q45"><p class="qt"><span class="num">46.</span>Convert (6.8125)<sub>10</sub> to binary.</p><input class="ans" id="in45" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(45)">Check</button><button onclick="sol(45)">Show solution</button><span class="res" id="res45"></span></div>
+<div class="sol" id="sol45"><div>Answer:</div><b>110.1101</b><div>6 = 110; 0.8125 → 1.625(1), 1.25(1), 0.5(0), 1.0(1) → .1101.</div></div></div>
+<div class="q" id="q46"><p class="qt"><span class="num">47.</span>Write (0.1)<sub>10</sub> in binary using the <b>first 8 bits</b> after the binary point.</p><input class="ans" id="in46" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(46)">Check</button><button onclick="sol(46)">Show solution</button><span class="res" id="res46"></span></div>
+<div class="sol" id="sol46"><div>Answer:</div><b>0.00011001</b><div>0.1<sub>10</sub> = 0.0(0011)<sub>2</sub> → ilk 8 bit 0.00011001.</div></div></div>
+<div class="q" id="q47"><p class="qt"><span class="num">48.</span>Write (0.3)<sub>10</sub> in binary using the <b>first 8 bits</b> after the binary point.</p><input class="ans" id="in47" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(47)">Check</button><button onclick="sol(47)">Show solution</button><span class="res" id="res47"></span></div>
+<div class="sol" id="sol47"><div>Answer:</div><b>0.01001100</b><div>0.3<sub>10</sub> = 0.0(1001)<sub>2</sub> → ilk 8 bit 0.01001100.</div></div></div>
+<div class="q" id="q48"><p class="qt"><span class="num">49.</span>Capital <b>D</b> is stored in ASCII as <code>01000100</code>. Write lowercase <b>d</b> in 8-bit binary.</p><input class="ans" id="in48" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(48)">Check</button><button onclick="sol(48)">Show solution</button><span class="res" id="res48"></span></div>
+<div class="sol" id="sol48"><div>Answer:</div><b>01100100</b><div>Küçük harf = büyük harf + 32 (00100000): 01000100 → 01100100.</div></div></div>
+<div class="q" id="q49"><p class="qt"><span class="num">50.</span>The ASCII code of the character <b>'7'</b> — write it in decimal.</p><input class="ans" id="in49" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(49)">Check</button><button onclick="sol(49)">Show solution</button><span class="res" id="res49"></span></div>
+<div class="sol" id="sol49"><div>Answer:</div><b>55</b><div>'0' = 48 → '7' = 48 + 7 = 55.</div></div></div>
+<div class="q" id="q50"><p class="qt"><span class="num">51.</span>Write the IEEE-754 single precision representation of <b>10.5</b> in hexadecimal.</p><input class="ans" id="in50" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(50)">Check</button><button onclick="sol(50)">Show solution</button><span class="res" id="res50"></span></div>
+<div class="sol" id="sol50"><div>Answer:</div><b>41280000</b><div>10.5 = 1.0101×2<sup>3</sup>, üs = 130 = 10000010 → 0 10000010 0101000… = <b>41280000</b>.</div></div></div>
+<div class="q" id="q51"><p class="qt"><span class="num">52.</span>Write the IEEE-754 single precision representation of <b>−6.25</b> in hexadecimal.</p><input class="ans" id="in51" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(51)">Check</button><button onclick="sol(51)">Show solution</button><span class="res" id="res51"></span></div>
+<div class="sol" id="sol51"><div>Answer:</div><b>C0C80000</b><div>İşaret 1, 6.25 = 1.1001×2<sup>2</sup>, üs = 129 → <b>C0C80000</b>.</div></div></div>
+<div class="q" id="q52"><p class="qt"><span class="num">53.</span>Write the IEEE-754 single precision representation of <b>0.375</b> in hexadecimal.</p><input class="ans" id="in52" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(52)">Check</button><button onclick="sol(52)">Show solution</button><span class="res" id="res52"></span></div>
+<div class="sol" id="sol52"><div>Answer:</div><b>3EC00000</b><div>0.375 = 1.1×2<sup>−2</sup>, üs = 125 = 01111101 → <b>3EC00000</b>.</div></div></div>
+<div class="q" id="q53"><p class="qt"><span class="num">54.</span>What decimal value does the IEEE-754 single precision number <b>0x41A40000</b> represent?</p><input class="ans" id="in53" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(53)">Check</button><button onclick="sol(53)">Show solution</button><span class="res" id="res53"></span></div>
+<div class="sol" id="sol53"><div>Answer:</div><b>20.5</b><div>0 10000011 0100100… → üs 131−127 = 4, 1.01001×2<sup>4</sup> = 10100.1 = <b>20.5</b>.</div></div></div>
+<div class="q" id="q54"><p class="qt"><span class="num">55.</span>What decimal value does <b>0xC2C80000</b> represent?</p><input class="ans" id="in54" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(54)">Check</button><button onclick="sol(54)">Show solution</button><span class="res" id="res54"></span></div>
+<div class="sol" id="sol54"><div>Answer:</div><b>-100</b><div>İşaret 1, üs 133−127 = 6, −1.1001×2<sup>6</sup> = <b>−100</b>.</div></div></div>
+<div class="q" id="q55"><p class="qt"><span class="num">56.</span>What special value does <b>0x7F800000</b> represent?</p><input class="ans" id="in55" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" onclick="check(55)">Check</button><button onclick="sol(55)">Show solution</button><span class="res" id="res55"></span></div>
+<div class="sol" id="sol55"><div>Answer:</div><b>infinity</b><div>Üs 255 (11111111) ve fraction 0 → <b>+∞ (infinity)</b>.</div></div></div>
+
+<script>
+
+var QS = [{"ans": ["15.4(A3D70)"], "norm": "rep"}, {"ans": ["25.2243"], "norm": "bits_frac"}, {"ans": ["15.(147AE)"], "norm": "rep"}, {"ans": ["25.0507"], "norm": "bits_frac"}, {"ans": ["25.2(3D70A)"], "norm": "rep"}, {"ans": ["45.1075"], "norm": "bits_frac"}, {"ans": ["2D.(5C28F)"], "norm": "rep"}, {"ans": ["55.2702"], "norm": "bits_frac"}, {"ans": ["13.B(3)"], "norm": "rep"}, {"ans": ["23.5(4631)"], "norm": "rep"}, {"ans": ["1C.4(C)"], "norm": "rep"}, {"ans": ["34.2(3146)"], "norm": "rep"}, {"ans": ["E.(9)"], "norm": "rep"}, {"ans": ["16.(4631)"], "norm": "rep"}, {"ans": ["35.(3)"], "norm": "rep"}, {"ans": ["76.(6314)"], "norm": "rep"}, {"ans": ["42.25"], "norm": "num"}, {"ans": ["101010.01"], "norm": "bits"}, {"ans": ["63.7812"], "norm": "num"}, {"ans": ["111111.11001"], "norm": "bits"}, {"ans": ["27.125"], "norm": "num"}, {"ans": ["11011.001"], "norm": "bits"}, {"ans": ["10.5"], "norm": "num"}, {"ans": ["1010.1"], "norm": "bits"}, {"ans": ["30.3125"], "norm": "num"}, {"ans": ["11110.0101"], "norm": "bits"}, {"ans": ["47.5"], "norm": "num"}, {"ans": ["101111.1"], "norm": "bits"}, {"ans": ["84.75"], "norm": "num"}, {"ans": ["1010100.11"], "norm": "bits"}, {"ans": ["58.1875"], "norm": "num"}, {"ans": ["111010.0011"], "norm": "bits"}, {"ans": ["182"], "norm": "num"}, {"ans": ["255"], "norm": "num"}, {"ans": ["1100100"], "norm": "bits"}, {"ans": ["1001101"], "norm": "bits"}, {"ans": ["6.375"], "norm": "num"}, {"ans": ["10.3125"], "norm": "num"}, {"ans": ["15.34"], "norm": "bits"}, {"ans": ["133"], "norm": "bits"}, {"ans": ["6.8"], "norm": "bits"}, {"ans": ["7D6"], "norm": "bits"}, {"ans": ["11111111.00001"], "norm": "bits"}, {"ans": ["1000000"], "norm": "bits"}, {"ans": ["1101.101"], "norm": "bits"}, {"ans": ["110.1101"], "norm": "bits"}, {"ans": ["0.00011001"], "norm": "bits_frac"}, {"ans": ["0.01001100"], "norm": "bits_frac"}, {"ans": ["01100100"], "norm": "bits_width"}, {"ans": ["55"], "norm": "num"}, {"ans": ["41280000"], "norm": "bits_width"}, {"ans": ["C0C80000"], "norm": "bits_width"}, {"ans": ["3EC00000"], "norm": "bits_width"}, {"ans": ["20.5"], "norm": "num"}, {"ans": ["-100"], "norm": "num"}, {"ans": ["infinity", "+infinity", "inf", "+inf", "positive infinity", "∞", "+∞"], "norm": "text"}];
+function norm(s, mode) {
+  s = String(s).replace(/\r/g, "").replace(/[−–]/g, "-").replace(/[“”„]/g, '"').replace(/[‘’]/g, "'");
+  if (mode === "out") {
+    var L = s.split("\n").map(function (l) { return l.replace(/\s+$/, ""); });
+    while (L.length && L[0] === "") L.shift();
+    while (L.length && L[L.length - 1] === "") L.pop();
+    return L.join("\n");
+  }
+  if (mode === "ws") {
+    return s.split("\n").map(function (l) { return l.trim().replace(/\s+/g, " "); })
+            .filter(function (l) { return l !== ""; }).join("\n").toLowerCase();
+  }
+  if (mode === "text") {
+    return s.trim().replace(/^["']+|["']+$/g, "").replace(/\s+/g, " ").toLowerCase();
+  }
+  if (mode === "num") {
+    var t = s.trim().replace(/\s+/g, "").replace(",", ".");
+    var v = Number(t);
+    return isNaN(v) || t === "" ? "x:" + t.toLowerCase() : v;
+  }
+  if (mode === "case_exact") {
+    return s.trim().replace(/^["']+|["']+$/g, "");
+  }
+  if (mode === "rep") {
+    var t = s.trim().replace(/_(?:16|10|8|2)\s*$/i, "").replace(/[\s_₀-₉]/g, "").replace(/,/g, ".").toUpperCase();
+    if (t.length >= 2 && t[0] === "(" && t[t.length - 1] === ")" && t.indexOf("(", 1) >= 0) {
+      var d = 0, wraps = true;
+      for (var k = 0; k < t.length - 1; k++) {
+        if (t[k] === "(") d++; else if (t[k] === ")") d--;
+        if (d === 0) { wraps = false; break; }
+      }
+      if (wraps) t = t.slice(1, -1);
+    }
+    t = t.replace(/^0X/, "");
+    var idx = t.indexOf(".");
+    if (idx < 0) return t.replace(/^0+/, "") || "0";
+    var ip = t.slice(0, idx).replace(/^0+/, "") || "0";
+    var fp = t.slice(idx + 1);
+    return ip + "." + fp;
+  }
+  if (mode === "bits" || mode === "bits_width" || mode === "bits_frac") {
+    var raw = s.trim().replace(/[\s_()₀-₉]/g, "").replace(/,/g, ".");
+    var had0x = /^0[xX]/.test(raw);
+    var t = raw.toUpperCase();
+    if (had0x) t = t.slice(2);
+    else if (/^0B[01.]+$/.test(t)) t = t.slice(2);
+    if (mode === "bits_width") return t;
+    var p = t.split(".");
+    var ip = p[0].replace(/^0+/, "") || "0";
+    if (mode === "bits_frac") {
+      return p.length > 1 ? ip + "." + p.slice(1).join("") : ip;
+    }
+    if (p.length > 1) { var fp = p.slice(1).join("").replace(/0+$/, ""); return fp ? ip + "." + fp : ip; }
+    return ip;
+  }
+  if (mode === "code") {
+    return s.toLowerCase().replace(/←|<-/g, "=").replace(/≤/g, "<=").replace(/≥/g, ">=")
+            .replace(/"/g, "'").replace(/\s+/g, "").replace(/;+$/, "");
+  }
+  if (mode === "formula") {
+    var t = s.toUpperCase().replace(/\s+/g, "").replace(/;/g, ",");
+    return t.charAt(0) === "=" ? t : "=" + t;
+  }
+  return s.trim();
+}
+function same(a, b, mode) {
+  var x = norm(a, mode), y = norm(b, mode);
+  if (mode === "num" && typeof x === "number" && typeof y === "number")
+    return Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(y));
+  return x === y;
+}
+var N = QS.length;
+function score() {
+  var ok = document.querySelectorAll(".q.ok").length, bad = document.querySelectorAll(".q.bad").length;
+  document.getElementById("score").textContent = "Score: " + ok + " / " + N + (bad ? "   (wrong: " + bad + ")" : "");
+}
+function check(i) {
+  var q = QS[i], box = document.getElementById("q" + i), inp = document.getElementById("in" + i);
+  if (!inp.value.trim()) return;
+  var good = q.ans.some(function (a) { return same(inp.value, a, q.norm); });
+  box.classList.remove("ok", "bad"); box.classList.add(good ? "ok" : "bad");
+  document.getElementById("res" + i).textContent = good ? "✔ Correct" : "✘ Wrong";
+  score();
+}
+function sol(i) { document.getElementById("sol" + i).classList.toggle("open"); }
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.id.indexOf("in") === 0) check(+e.target.id.slice(2));
+  if (e.key === "Enter" && e.ctrlKey && e.target.tagName === "TEXTAREA") check(+e.target.id.slice(2));
+});
+score();
+</script>
+<script id="pcq-persist">
+/* İlerleme kaydı: cevaplar ve doğru/yanlış durumu tarayıcıda (localStorage) saklanır. */
+(function () {
+  var KEY = "pcq:" + (location.pathname.split("/").pop() || "set");
+  function qkey(box) {
+    var qt = box.querySelector(".qt");
+    return qt ? qt.textContent.replace(/\s+/g, " ").trim().slice(0, 120) : box.id;
+  }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  var saving = false;
+  function saveAll() {
+    if (saving) return;
+    var data = {}, n = 0, ok = 0, bad = 0;
+    document.querySelectorAll(".q").forEach(function (box) {
+      var i = box.id.slice(1), inp = document.getElementById("in" + i);
+      var st = box.classList.contains("ok") ? "ok" : box.classList.contains("bad") ? "bad" : "";
+      var v = inp ? inp.value : "";
+      var starter = (typeof QS !== "undefined" && QS[i] && QS[i].starter) || "";
+      n++; if (st === "ok") ok++; if (st === "bad") bad++;
+      if (st || (v && v !== starter)) data[qkey(box)] = { v: v, s: st };
+    });
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      localStorage.setItem(KEY + ":sum", JSON.stringify({ n: n, ok: ok, bad: bad, t: Date.now() }));
+    } catch (e) {}
+  }
+  var timer = null;
+  function later() { clearTimeout(timer); timer = setTimeout(saveAll, 300); }
+
+  var data = load();
+  saving = true;
+  document.querySelectorAll(".q").forEach(function (box) {
+    var d = data[qkey(box)]; if (!d) return;
+    var i = box.id.slice(1), inp = document.getElementById("in" + i), res = document.getElementById("res" + i);
+    if (inp && typeof d.v === "string") inp.value = d.v;
+    if (d.s) {
+      box.classList.add(d.s);
+      if (res) {
+        var txt = d.s === "ok" ? "✔ Correct (saved)" : "✘ Wrong (saved)";
+        if (res.tagName === "SPAN") res.textContent = txt;
+        else res.innerHTML = '<span class="res">' + txt + "</span>";
+      }
+    }
+  });
+  saving = false;
+  if (typeof score === "function") score();
+  saveAll();
+
+  document.addEventListener("input", function (e) { if (e.target.id && e.target.id.indexOf("in") === 0) later(); });
+  var mo = new MutationObserver(later);
+  document.querySelectorAll(".q").forEach(function (box) { mo.observe(box, { attributes: true, attributeFilter: ["class"] }); });
+  window.addEventListener("beforeunload", saveAll);
+
+  window.resetAll = function () {
+    if (!confirm("Bu setteki TÜM cevaplar ve ilerleme silinsin mi?\nClear all answers and saved progress for this set?")) return;
+    saving = true;
+    for (var i = 0; i < N; i++) {
+      var q = (typeof QS !== "undefined") ? QS[i] : {};
+      var inp = document.getElementById("in" + i); if (inp) inp.value = (q && q.kind === "code") ? (q.starter || "") : "";
+      var box = document.getElementById("q" + i); if (box) box.classList.remove("ok", "bad");
+      var res = document.getElementById("res" + i); if (res) res.innerHTML = "";
+      var sl = document.getElementById("sol" + i); if (sl) sl.classList.remove("open");
+    }
+    saving = false;
+    try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + ":sum"); } catch (e) {}
+    if (typeof score === "function") score();
+    saveAll();
+    window.scrollTo(0, 0);
+  };
+})();
+</script>
+</body></html>
