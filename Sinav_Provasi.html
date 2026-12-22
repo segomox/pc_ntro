@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PC Intro — Tam Sınav Provası (5 Set / 50 Soru)</title><style>
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;max-width:860px;margin:0 auto;padding:0 18px 80px;color:#1d1d1f;background:#fff;line-height:1.5}
@@ -10,7 +10,6 @@ button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid #bbb;backgr
 button:hover{background:#ececec}
 button.main{background:#1f4e79;color:#fff;border-color:#1f4e79}
 h2{font-size:17px;margin:34px 0 6px;color:#1f4e79;border-bottom:2px solid #1f4e79;padding-bottom:3px}
-.note{color:#555;font-size:14px;margin:8px 0 0}
 .q{border:1px solid #e2e2e2;border-left:4px solid #ccc;border-radius:6px;padding:12px 14px;margin:14px 0}
 .q.ok{border-left-color:#2e8b57;background:#f4fbf6}
 .q.bad{border-left-color:#c0392b;background:#fdf5f4}
@@ -54,29 +53,29 @@ textarea.code.blank{min-height:48px}
 .exam-pane{display:none}
 .exam-pane.active{display:block}
 </style></head><body>
-<header><h1>PC Intro — Tam Sınav Provası (5 Set)</h1><a href="index.html" style="font-size:14px">Ana Sayfa</a><span id="score"></span><button onclick="resetAll()">Sıfırla / Reset</button></header>
-<div class="tabs"><button id="tab1" class="active" onclick="showExam(1)">Deneme 1</button><button id="tab2" class="" onclick="showExam(2)">Deneme 2</button><button id="tab3" class="" onclick="showExam(3)">Deneme 3</button><button id="tab4" class="" onclick="showExam(4)">Deneme 4</button><button id="tab5" class="" onclick="showExam(5)">Deneme 5</button><button id="tab0" onclick="showExam(0)">Tümü (50 Soru)</button></div><div class="exam-pane active" id="exam1"><h2 class="part">Deneme 1 — Sınav Taslağı Birebir Profili (10 soru)</h2><div class="q" id="q0"><p class="qt"><span class="num">1.</span><span class="badge">Taban Çevirme</span>Convert <b>(27.18)<sub>10</sub></b> to <b>base 16</b> (use parentheses for repeating part).</p><input class="ans" id="in0" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<header><h1>PC Intro — Tam Sınav Provası (5 Set)</h1><a href="index.html" style="font-size:14px">Ana Sayfa</a><span id="score"></span><button onclick="resetAll()">Sıfırla</button></header>
+<div class="tabs"><button id="tab1" class="active" onclick="showExam(1)">Deneme 1</button><button id="tab2" class="" onclick="showExam(2)">Deneme 2</button><button id="tab3" class="" onclick="showExam(3)">Deneme 3</button><button id="tab4" class="" onclick="showExam(4)">Deneme 4</button><button id="tab5" class="" onclick="showExam(5)">Deneme 5</button><button id="tab0" onclick="showExam(0)">Tümü (50 Soru)</button></div><div class="exam-pane active" id="exam1"><h2 class="part">Deneme 1 (10 soru)</h2><div class="q" id="q0"><p class="qt"><span class="num">1.</span>Convert <b>(27.18)<sub>10</sub></b> to <b>base 16</b> (use parentheses for repeating part).</p><input class="ans" id="in0" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn0" onclick="check(0)">Check</button><button onclick="sol(0)">Show solution</button></div>
 <div id="res0"></div>
-<div class="sol" id="sol0"><div>Answer:</div><b>1B.2(E147A)</b><div>16 ile çarpma adımları: 0.18×16=2.88→<b>2</b>; 0.88×16=14.08→<b>E</b>; 0.08×16=1.28→<b>1</b>; 0.28×16=4.48→<b>4</b>; 0.48×16=7.68→<b>7</b>; 0.68×16=10.88→<b>A</b>. Sonuç: <b>1B.2(E147A)</b>.</div></div></div>
-<div class="q" id="q1"><p class="qt"><span class="num">2.</span><span class="badge">Taban Çevirme</span>Convert <b>(27.18)<sub>10</sub></b> to <b>base 8</b> (write the first <b>4</b> digits after the point).</p><input class="ans" id="in1" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="sol" id="sol0"><div>Answer:</div><b>1B.2(E147A)</b><div>16 ile çarpma adımları: 0.18×16=2.88→<b>2</b>; 0.88×16=14.08→<b>E</b>; 0.08×16=1.28→<b>1</b>; 0.28×16=4.48→<b>4</b>; 0.48×16=7.68→<b>7</b>; 0.68×16=10.88→<b>A</b> → <b>1B.2(E147A)</b>.</div></div></div>
+<div class="q" id="q1"><p class="qt"><span class="num">2.</span>Convert <b>(27.18)<sub>10</sub></b> to <b>base 8</b> (first <b>4</b> digits after the point).</p><input class="ans" id="in1" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn1" onclick="check(1)">Check</button><button onclick="sol(1)">Show solution</button></div>
 <div id="res1"></div>
-<div class="sol" id="sol1"><div>Answer:</div><b>33.1341</b><div>8 ile çarpma adımları: 0.18×8=1.44→<b>1</b>; 0.44×8=3.52→<b>3</b>; 0.52×8=4.16→<b>4</b>; 0.16×8=1.28→<b>1</b>; 0.28×8=2.24→<b>2</b>; 0.24×8=1.92→<b>1</b>; 0.92×8=7.36→<b>7</b>; 0.36×8=2.88→<b>2</b> .... İlk 4 basamak: <b>33.1341</b>.</div></div></div>
-<div class="q" id="q2"><p class="qt"><span class="num">3.</span><span class="badge">Taban Çevirme</span>Convert <b>(2E.4)<sub>16</sub></b> to <b>decimal</b>.</p><input class="ans" id="in2" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="sol" id="sol1"><div>Answer:</div><b>33.1341</b><div>8 ile çarpma adımları: 0.18×8=1.44→<b>1</b>; 0.44×8=3.52→<b>3</b>; 0.52×8=4.16→<b>4</b>; 0.16×8=1.28→<b>1</b>; 0.28×8=2.24→<b>2</b>; 0.24×8=1.92→<b>1</b>; 0.92×8=7.36→<b>7</b>; 0.36×8=2.88→<b>2</b> ... → <b>33.1341</b>.</div></div></div>
+<div class="q" id="q2"><p class="qt"><span class="num">3.</span>Convert <b>(2E.4)<sub>16</sub></b> to <b>decimal</b>.</p><input class="ans" id="in2" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn2" onclick="check(2)">Check</button><button onclick="sol(2)">Show solution</button></div>
 <div id="res2"></div>
-<div class="sol" id="sol2"><div>Answer:</div><b>46.25</b><div>Kesir kısmı 16<sup>−1</sup>, 16<sup>−2</sup> ağırlıklarıyla toplanır → <b>46.25</b>.</div></div></div>
-<div class="q" id="q3"><p class="qt"><span class="num">4.</span><span class="badge">Excel</span>Table 1 (Items). Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if Color (B2) is <code>"green"</code> <b>and</b> Size (C2) is <code>"medium"</code>, else <code>""</code>. <b>Constraint:</b> No <code>AND/OR</code>, at most <b>2 <code>IF</code></b>.</p><input class="ans" id="in3" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="sol" id="sol2"><div>Answer:</div><b>46.25</b><div>46 + 4/16 = <b>46.25</b>.</div></div></div>
+<div class="q" id="q3"><p class="qt"><span class="num">4.</span>Table 1. Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if Color (B2) is <code>"green"</code> <b>and</b> Size (C2) is <code>"medium"</code>, else <code>""</code>. <b>Constraint:</b> No <code>AND/OR</code>, at most <b>2 <code>IF</code></b>.</p><input class="ans" id="in3" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn3" onclick="check(3)">Check</button><button onclick="sol(3)">Show solution</button></div>
 <div id="res3"></div><div class="sol" id="sol3"><div>Model answer:</div><pre>=IF(B2=&quot;green&quot;,IF(C2=&quot;medium&quot;,&quot;x&quot;,&quot;&quot;),&quot;&quot;)</pre><div>İki iç içe <code>IF</code>; her yanlış dalda <code>""</code>.</div></div></div>
-<div class="q" id="q4"><p class="qt"><span class="num">5.</span><span class="badge">Excel</span>Table 1 (Items). Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if <b>(Color is <code>"red"</code> AND Price &gt; 100) OR Size is <code>"small"</code></b>, else <code>""</code>. <b>Constraint:</b> No <code>AND/OR</code>, at most <b>3 <code>IF</code></b>.</p><input class="ans" id="in4" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="q" id="q4"><p class="qt"><span class="num">5.</span>Table 1. Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if <b>(Color is <code>"red"</code> AND Price &gt; 100) OR Size is <code>"small"</code></b>, else <code>""</code>. <b>Constraint:</b> No <code>AND/OR</code>, at most <b>3 <code>IF</code></b>.</p><input class="ans" id="in4" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn4" onclick="check(4)">Check</button><button onclick="sol(4)">Show solution</button></div>
-<div id="res4"></div><div class="sol" id="sol4"><div>Model answer:</div><pre>=IF(C2=&quot;small&quot;,&quot;x&quot;,IF(B2=&quot;red&quot;,IF(D2&gt;100,&quot;x&quot;,&quot;&quot;),&quot;&quot;))</pre><div><code>C2="small"</code> en dıştaki IF'e konmalıdır ki 3 IF yetsin.</div></div></div>
-<div class="q" id="q5"><p class="qt"><span class="num">6.</span><span class="badge">Excel</span>Table 2 (Transactions, <code>C2:C14</code> Product, <code>D2:D14</code> Revenue). Write a formula that returns the <b>arithmetic mean of these two values</b>: the number of <code>"Phone"</code> transactions and the total revenue from <code>"Phone"</code> transactions. <b>Constraint:</b> At most <b>3 functions</b> and <b>no operators</b>.</p><input class="ans" id="in5" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div id="res4"></div><div class="sol" id="sol4"><div>Model answer:</div><pre>=IF(C2=&quot;small&quot;,&quot;x&quot;,IF(B2=&quot;red&quot;,IF(D2&gt;100,&quot;x&quot;,&quot;&quot;),&quot;&quot;))</pre><div>VEYA dalı <code>C2="small"</code> en dış <code>IF</code>'e konmalıdır.</div></div></div>
+<div class="q" id="q5"><p class="qt"><span class="num">6.</span>Table 2. Write a formula that returns the <b>arithmetic mean of these two values</b>: the number of <code>"Phone"</code> transactions and the total revenue from <code>"Phone"</code> transactions. <b>Constraint:</b> At most <b>3 functions</b> and <b>no operators</b>.</p><input class="ans" id="in5" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn5" onclick="check(5)">Check</button><button onclick="sol(5)">Show solution</button></div>
-<div id="res5"></div><div class="sol" id="sol5"><div>Model answer:</div><pre>=AVERAGE(SUMIF(C2:C14,&quot;Phone&quot;,D2:D14),COUNTIF(C2:C14,&quot;Phone&quot;))</pre><div><code>AVERAGE(SUMIF(...), COUNTIF(...))</code> (işlem başına ortalama <code>AVERAGEIF</code> değil!).</div></div></div>
-<div class="q" id="q6"><p class="qt"><span class="num">7.</span><span class="badge">MATLAB — Çıktı</span>What is the output?</p><pre>A = [49 23 18 64 52;
+<div id="res5"></div><div class="sol" id="sol5"><div>Model answer:</div><pre>=AVERAGE(SUMIF(C2:C14,&quot;Phone&quot;,D2:D14),COUNTIF(C2:C14,&quot;Phone&quot;))</pre><div><code>=AVERAGE(SUMIF(...), COUNTIF(...))</code>.</div></div></div>
+<div class="q" id="q6"><p class="qt"><span class="num">7.</span>What is displayed?</p><pre>A = [49 23 18 64 52;
      14 87 35 41 29;
      31 12 76 58 93];
 B = floor([A(3,4), A(3,5); A(2,4), A(2,5)]./10);
@@ -86,16 +85,16 @@ D = mean(C(:));
 disp(D)</pre><input class="ans" id="in6" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn6" onclick="check(6)">Check</button><button onclick="sol(6)">Show solution</button></div>
 <div id="res6"></div>
-<div class="sol" id="sol6"><div>Answer:</div><b>3</b><div>B = [5 9; 4 2], C toplamı 24, 24 / 8 = <b>3</b>.</div></div></div>
-<div class="q" id="q7"><p class="qt"><span class="num">8.</span><span class="badge">MATLAB — Boşluk Doldurma</span>Fill in the single missing line so that the output is <b>29</b> (select elements satisfying: <code>mod(mat, 8) == 7</code>).</p><pre>mat = [ceil(-2.5:3:8);
+<div class="sol" id="sol6"><div>Answer:</div><b>3</b><div>B = [5 9; 4 2], C toplamı 24 → 24 / 8 = <b>3</b>.</div></div></div>
+<div class="q" id="q7"><p class="qt"><span class="num">8.</span>Fill in the single missing line so that the output is <b>29</b> (select elements with <code>mod(mat, 8) == 7</code>).</p><pre>mat = [ceil(-2.5:3:8);
        floor(3.7:2:10.2);
        ones(1,4).*(5:5:20)];
 ..........................
 sumselected = sum(mat(selected));
-fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in7" spellcheck="false" placeholder="Write the single missing line here (Ctrl+Enter to test)"></textarea>
+fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in7" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
 <div class="row"><button class="main" id="btn7" onclick="check(7)">Check</button><button onclick="sol(7)">Show solution</button></div>
-<div id="res7"></div><div class="sol" id="sol7"><div>Model solution:</div><pre>selected = find(mod(mat, 8) == 7);</pre><div>Doğru satır: <code>selected = find(mod(mat, 8) == 7);</code> → toplam <b>29</b>.</div></div></div>
-<div class="q" id="q8"><p class="qt"><span class="num">9.</span><span class="badge">Algoritma</span>What is the output?</p><pre>start
+<div id="res7"></div><div class="sol" id="sol7"><div>Model solution:</div><pre>selected = find(mod(mat, 8) == 7);</pre><div><code>selected = find(mod(mat, 8) == 7);</code>.</div></div></div>
+<div class="q" id="q8"><p class="qt"><span class="num">9.</span>What is the output?</p><pre>start
 for m = 1 to 5 step 1 do
     s = 0
     for k = m to 1 step -1 do
@@ -109,15 +108,15 @@ for m = 1 to 5 step 1 do
     print &quot;=&quot;, s
     print &quot;\n&quot;
 endfor
-end</pre><textarea class="ans" id="in8" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+end</pre><textarea class="ans" id="in8" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
 <div class="row"><button class="main" id="btn8" onclick="check(8)">Check</button><button onclick="sol(8)">Show solution</button></div>
 <div id="res8"></div>
 <div class="sol" id="sol8"><div>Answer:</div><pre>1=1
 2*=2
 3*1=4
 4*2*=6
-5*3*1=9</pre><div>Her satırda <code>s = 0</code> sıfırlanır, <code>k</code> geriye gider, <code>(m+k)%2==0</code> sağlayanlar yazılır ve toplanır.</div></div></div>
-<div class="q" id="q9"><p class="qt"><span class="num">10.</span><span class="badge">C Programlama</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+5*3*1=9</pre><div>Her satırda <code>s = 0</code> sıfırlanır; <code>(m+k)%2 == 0</code> sağlayanlar yazılır ve toplanır.</div></div></div>
+<div class="q" id="q9"><p class="qt"><span class="num">10.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
 int main() {
     int i, j;
     int N = 3;
@@ -134,326 +133,273 @@ int main() {
 }</pre><input class="ans" id="in9" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn9" onclick="check(9)">Check</button><button onclick="sol(9)">Show solution</button></div>
 <div id="res9"></div>
-<div class="sol" id="sol9"><div>Answer:</div><b>02</b><div>İlk satırda (3,3)→0, (2,1)→2; çıkış i=1, j=-1; else: N=1, i=1; dış <code>i--</code> → i=0 ve biter.</div></div></div></div>
-<div class="exam-pane" id="exam2"><h2 class="part">Deneme 2 — Alternatif Varyant — 3-IF (A VEYA B) VE C & Çok Satırlı C (10 soru)</h2><div class="q" id="q10"><p class="qt"><span class="num">1.</span><span class="badge">Taban Çevirme</span>Convert <b>(34.12)<sub>10</sub></b> to <b>base 16</b> (use parentheses for repeating part).</p><input class="ans" id="in10" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="sol" id="sol9"><div>Answer:</div><b>02</b><div>İç döngü sonunda i=1, j=-1 → else: N=1, i=1 → dış <code>i--</code> ile i=0 olur ve tek satırda biter: <b>02</b>.</div></div></div></div>
+<div class="exam-pane" id="exam2"><h2 class="part">Deneme 2 (10 soru)</h2><div class="q" id="q10"><p class="qt"><span class="num">1.</span>What exact <b>decimal</b> value does the repeating hexadecimal fraction <b>(0.(3))<sub>16</sub></b> represent?</p><input class="ans" id="in10" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn10" onclick="check(10)">Check</button><button onclick="sol(10)">Show solution</button></div>
 <div id="res10"></div>
-<div class="sol" id="sol10"><div>Answer:</div><b>22.(1EB85)</b><div>16 ile çarpma adımları: 0.12×16=1.92→<b>1</b>; 0.92×16=14.72→<b>E</b>; 0.72×16=11.52→<b>B</b>; 0.52×16=8.32→<b>8</b>; 0.32×16=5.12→<b>5</b>. Sonuç: <b>22.(1EB85)</b>.</div></div></div>
-<div class="q" id="q11"><p class="qt"><span class="num">2.</span><span class="badge">Taban Çevirme</span>Convert <b>(34.12)<sub>10</sub></b> to <b>base 8</b> (write the first <b>4</b> digits after the point).</p><input class="ans" id="in11" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="sol" id="sol10"><div>Answer:</div><b>0.2</b><div>16x − x = 3 → 15x = 3 → x = <b>0.2</b>.</div></div></div>
+<div class="q" id="q11"><p class="qt"><span class="num">2.</span>Convert <b>(47.24)<sub>8</sub></b> to <b>decimal</b>.</p><input class="ans" id="in11" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn11" onclick="check(11)">Check</button><button onclick="sol(11)">Show solution</button></div>
 <div id="res11"></div>
-<div class="sol" id="sol11"><div>Answer:</div><b>42.0753</b><div>8 ile çarpma adımları: 0.12×8=0.96→<b>0</b>; 0.96×8=7.68→<b>7</b>; 0.68×8=5.44→<b>5</b>; 0.44×8=3.52→<b>3</b>; 0.52×8=4.16→<b>4</b>; 0.16×8=1.28→<b>1</b>; 0.28×8=2.24→<b>2</b>; 0.24×8=1.92→<b>1</b> .... İlk 4 basamak: <b>42.0753</b>.</div></div></div>
-<div class="q" id="q12"><p class="qt"><span class="num">3.</span><span class="badge">Taban Çevirme</span>Convert <b>(47.24)<sub>8</sub></b> to <b>decimal</b>.</p><input class="ans" id="in12" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="sol" id="sol11"><div>Answer:</div><b>39.3125</b><div>39 + 2/8 + 4/64 = <b>39.3125</b>.</div></div></div>
+<div class="q" id="q12"><p class="qt"><span class="num">3.</span>The 32-bit IEEE-754 float <code>0x41280000</code> represents <code>10.5</code>. What decimal number does <code>0xC1A80000</code> represent?</p><input class="ans" id="in12" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn12" onclick="check(12)">Check</button><button onclick="sol(12)">Show solution</button></div>
 <div id="res12"></div>
-<div class="sol" id="sol12"><div>Answer:</div><b>39.3125</b><div>Kesir kısmı 8<sup>−1</sup>, 8<sup>−2</sup> ağırlıklarıyla toplanır → <b>39.3125</b>.</div></div></div>
-<div class="q" id="q13"><p class="qt"><span class="num">4.</span><span class="badge">Excel</span>Table 1 (Items). Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if Color is <code>"red"</code> <b>or</b> Size is <code>"small"</code>, else <code>""</code>. <b>Constraint:</b> No <code>AND/OR</code>, at most <b>2 <code>IF</code></b>.</p><input class="ans" id="in13" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="sol" id="sol12"><div>Answer:</div><b>-21</b><div>İşaret terslenmiş (−) ve üs 1 artmış (×2) → −10.5 × 2 = <b>−21</b>.</div></div></div>
+<div class="q" id="q13"><p class="qt"><span class="num">4.</span>Table 4. Write a formula for <b>E2</b> (copied down to E6) that returns <code>"Pass"</code> if <b>at least two</b> of the student's three scores (<code>B2:D2</code>) are <code>&gt;= 70</code>, else <code>"Fail"</code>. <b>Constraint:</b> <code>AND</code> and <code>OR</code> are <b>forbidden</b>; use <b>at most 2 functions</b>.</p><input class="ans" id="in13" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn13" onclick="check(13)">Check</button><button onclick="sol(13)">Show solution</button></div>
-<div id="res13"></div><div class="sol" id="sol13"><div>Model answer:</div><pre>=IF(B2=&quot;red&quot;,&quot;x&quot;,IF(C2=&quot;small&quot;,&quot;x&quot;,&quot;&quot;))</pre><div><code>OR</code> yasakken ikinci koşul yanlış dala yazılır.</div></div></div>
-<div class="q" id="q14"><p class="qt"><span class="num">5.</span><span class="badge">Excel</span>Table 1 (Items). Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if <b>(Color is <code>"green"</code> OR Color is <code>"blue"</code>) AND Price &gt;= 100</b>, else <code>""</code>. <b>Constraint:</b> No <code>AND/OR</code>, at most <b>3 <code>IF</code></b>.</p><input class="ans" id="in14" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div id="res13"></div><div class="sol" id="sol13"><div>Model answer:</div><pre>=IF(COUNTIF(B2:D2,&quot;&gt;=70&quot;)&gt;=2,&quot;Pass&quot;,&quot;Fail&quot;)</pre><div><code>=IF(COUNTIF(B2:D2,"&gt;=70")&gt;=2,"Pass","Fail")</code>.</div></div></div>
+<div class="q" id="q14"><p class="qt"><span class="num">5.</span>Table 5. Return the average <b>Price</b> (<code>E2:E9</code>) for all <code>"Lime"</code> rows. <b>Constraint:</b> <code>AVERAGE</code>, <code>AVERAGEIF</code>, and <code>AVERAGEIFS</code> are <b>forbidden</b>; use <b>at most 2 functions</b>.</p><input class="ans" id="in14" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn14" onclick="check(14)">Check</button><button onclick="sol(14)">Show solution</button></div>
-<div id="res14"></div><div class="sol" id="sol14"><div>Model answer:</div><pre>=IF(D2&gt;=100,IF(B2=&quot;green&quot;,&quot;x&quot;,IF(B2=&quot;blue&quot;,&quot;x&quot;,&quot;&quot;)),&quot;&quot;)</pre><div>Zorunlu VE koşulu <code>D2&gt;=100</code> en dışa konur → 3 IF.</div></div></div>
-<div class="q" id="q15"><p class="qt"><span class="num">6.</span><span class="badge">Excel</span>Table 2 (Transactions). Write a formula that returns the <b>arithmetic mean of these two values</b>: the number of <code>"Laptop"</code> transactions and the total revenue from <code>"Laptop"</code> transactions. <b>Constraint:</b> At most <b>3 functions</b> and <b>no operators</b>.</p><input class="ans" id="in15" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div id="res14"></div><div class="sol" id="sol14"><div>Model answer:</div><pre>=SUMIF(A2:A9,&quot;Lime&quot;,E2:E9)/COUNTIF(A2:A9,&quot;Lime&quot;)</pre><div><code>=SUMIF(A2:A9,"Lime",E2:E9)/COUNTIF(A2:A9,"Lime")</code>.</div></div></div>
+<div class="q" id="q15"><p class="qt"><span class="num">6.</span>Table 4. What is the value of <code>=AVERAGE(B6:D6, 94)</code>?</p><input class="ans" id="in15" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn15" onclick="check(15)">Check</button><button onclick="sol(15)">Show solution</button></div>
-<div id="res15"></div><div class="sol" id="sol15"><div>Model answer:</div><pre>=AVERAGE(SUMIF(C2:C14,&quot;Laptop&quot;,D2:D14),COUNTIF(C2:C14,&quot;Laptop&quot;))</pre><div><code>=AVERAGE(SUMIF(C2:C14,"Laptop",D2:D14),COUNTIF(C2:C14,"Laptop"))</code>.</div></div></div>
-<div class="q" id="q16"><p class="qt"><span class="num">7.</span><span class="badge">MATLAB — Çıktı</span>What is the output?</p><pre>A = [28 54 17 61;
-     43 39 82 26;
-     15 73 49 32];
-B = floor([A(2,3), A(2,1); A(3,2), A(1,4)]./10);
-C = ones(3,3);
-C([1,3],[2,3]) = B;
-D = sum(C(:));
-disp(D)</pre><input class="ans" id="in16" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div id="res15"></div>
+<div class="sol" id="sol15"><div>Answer:</div><b>70</b><div>4 sayı birlikte ortalanır: (50 + 60 + 76 + 94) / 4 = <b>70</b>.</div></div></div>
+<div class="q" id="q16"><p class="qt"><span class="num">7.</span>What is displayed?</p><pre>A = [2 7 5;
+     6 1 8];
+disp([sum(A &gt; 4), sum(A(A &gt; 4))])</pre><input class="ans" id="in16" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn16" onclick="check(16)">Check</button><button onclick="sol(16)">Show solution</button></div>
 <div id="res16"></div>
-<div class="sol" id="sol16"><div>Answer:</div><b>30</b><div>B = [8 4; 7 6] (toplam 25) + kalan 5 tane 1 = <b>30</b>.</div></div></div>
-<div class="q" id="q17"><p class="qt"><span class="num">8.</span><span class="badge">MATLAB — Boşluk Doldurma</span>Fill in the single missing line so that the output is <b>65</b> (select elements satisfying: <code>divisible by 5 (mod(mat, 5) == 0)</code>).</p><pre>mat = [ceil(-1.2:2:5);
-       floor(4.9:3:14);
-       ones(1,4).*(5:5:20)];
-..........................
-sumselected = sum(mat(selected));
-fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in17" spellcheck="false" placeholder="Write the single missing line here (Ctrl+Enter to test)"></textarea>
+<div class="sol" id="sol16"><div>Answer:</div><b>1    1    2   26</b><div><code>sum(A &gt; 4)</code> sütunlardaki adetleri (<code>1 1 2</code>), <code>sum(A(A &gt; 4))</code> ise değerlerin toplamını (<code>26</code>) verir.</div></div></div>
+<div class="q" id="q17"><p class="qt"><span class="num">8.</span>Fill in the single missing <code>for</code> loop header so that for <code>N = 4</code> the program prints <code>1 / 121 / 12321 / 1234321</code> (one per line).</p><pre>for i = 1:N
+    for j = 1:i
+        fprintf(&#x27;%.0f&#x27;, j);
+    end
+    ..........................
+        fprintf(&#x27;%.0f&#x27;, j);
+    end
+    fprintf(&#x27;\n&#x27;);
+end</pre><textarea class="code blank" id="in17" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
 <div class="row"><button class="main" id="btn17" onclick="check(17)">Check</button><button onclick="sol(17)">Show solution</button></div>
-<div id="res17"></div><div class="sol" id="sol17"><div>Model solution:</div><pre>selected = find(mod(mat, 5) == 0);</pre><div>Doğru satır: <code>selected = find(mod(mat, 5) == 0);</code> → toplam <b>65</b>.</div></div></div>
-<div class="q" id="q18"><p class="qt"><span class="num">9.</span><span class="badge">Algoritma</span>What is the output?</p><pre>start
-for m = 1 to 5 step 1 do
-    s = 0
-    for k = m to 1 step -1 do
-        if (m + k) % 2 == 1 then
-            print k
-            s = s + k
-        else
-            print &quot;*&quot;
-        endif
-    endfor
-    print &quot;=&quot;, s
-    print &quot;\n&quot;
-endfor
-end</pre><textarea class="ans" id="in18" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div id="res17"></div><div class="sol" id="sol17"><div>Model solution:</div><pre>for j = i-1:-1:1</pre><div><code>for j = i-1:-1:1</code>.</div></div></div>
+<div class="q" id="q18"><p class="qt"><span class="num">9.</span>What is the output?</p><pre>START
+n ← 10, i ← 1, c ← 0
+WHILE i &lt; n DO
+    c ← c + 1
+    i ← i + 1
+    n ← n - 2
+ENDWHILE
+PRINT i, &quot; &quot;, n, &quot; &quot;, c
+STOP</pre><input class="ans" id="in18" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn18" onclick="check(18)">Check</button><button onclick="sol(18)">Show solution</button></div>
 <div id="res18"></div>
-<div class="sol" id="sol18"><div>Answer:</div><pre>*=0
-*1=1
-*2*=2
-*3*1=4
-*4*2*=6</pre><div><code>(m+k)%2 == 1</code> sağlayanlar yazdırılıp toplanır.</div></div></div>
-<div class="q" id="q19"><p class="qt"><span class="num">10.</span><span class="badge">C Programlama</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+<div class="sol" id="sol18"><div>Answer:</div><b>4 4 3</b><div>Üst sınır <code>n</code> her turda 2 azaldığı için döngü yalnızca 3 kez çalışır: i=4, n=4, c=3.</div></div></div>
+<div class="q" id="q19"><p class="qt"><span class="num">10.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
 int main() {
-    int i, j;
-    int N = 4;
-    for (i = N; i &gt; 0; i--) {
-        j = i;
-        for (; j &gt;= 1; i -= 1, j -= 2) {
-            printf(&quot;%d&quot;, j * i % N);
-        }
-        if (N % 2 == 0) { N -= 1; i += N; }
-        else { N -= 2; i = i + j + 1; }
-        printf(&quot;\n&quot;);
-    }
+    int a = 0, b = 3, c = 5;
+    if (a &amp;&amp; ++b)
+        c += 10;
+    if (b == 3 || ++a)
+        c += 20;
+    printf(&quot;%d %d %d&quot;, a, b, c);
     return 0;
-}</pre><textarea class="ans" id="in19" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+}</pre><input class="ans" id="in19" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn19" onclick="check(19)">Check</button><button onclick="sol(19)">Show solution</button></div>
 <div id="res19"></div>
-<div class="sol" id="sol19"><div>Answer:</div><pre>02
-10
-0
-0</pre><div>N=4 çift olduğu için 1. satır sonunda <code>if</code> çalışıp N=3, i artırılır ve 2. satıra geçilir.</div></div></div></div>
-<div class="exam-pane" id="exam3"><h2 class="part">Deneme 3 — Alternatif Varyant — SUMIFS/COUNTIFS & Azalan Dış Döngü (10 soru)</h2><div class="q" id="q20"><p class="qt"><span class="num">1.</span><span class="badge">Taban Çevirme</span>Convert <b>(42.6)<sub>10</sub></b> to <b>base 16</b> (use parentheses for repeating part).</p><input class="ans" id="in20" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="sol" id="sol19"><div>Answer:</div><b>0 3 25</b><div>Kısa devre nedeniyle ne <code>++b</code> ne de <code>++a</code> çalışır → <b>0 3 25</b>.</div></div></div></div>
+<div class="exam-pane" id="exam3"><h2 class="part">Deneme 3 (10 soru)</h2><div class="q" id="q20"><p class="qt"><span class="num">1.</span>Convert <b>(42.6)<sub>10</sub></b> to <b>base 16</b> (use parentheses for repeating part).</p><input class="ans" id="in20" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn20" onclick="check(20)">Check</button><button onclick="sol(20)">Show solution</button></div>
 <div id="res20"></div>
-<div class="sol" id="sol20"><div>Answer:</div><b>2A.(9)</b><div>16 ile çarpma adımları: 0.6×16=9.6→<b>9</b>. Sonuç: <b>2A.(9)</b>.</div></div></div>
-<div class="q" id="q21"><p class="qt"><span class="num">2.</span><span class="badge">Taban Çevirme</span>Convert <b>(42.6)<sub>10</sub></b> to <b>base 8</b> (use parentheses for repeating part).</p><input class="ans" id="in21" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="sol" id="sol20"><div>Answer:</div><b>2A.(9)</b><div>0.6×16=9.6→<b>9</b> → <b>2A.(9)</b>.</div></div></div>
+<div class="q" id="q21"><p class="qt"><span class="num">2.</span>A positive binary integer has hexadecimal representation <b>3A5</b>. If two zero bits (<code>00</code>) are appended to the right of its binary form, what is the new number in <b>hexadecimal</b>?</p><input class="ans" id="in21" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn21" onclick="check(21)">Check</button><button onclick="sol(21)">Show solution</button></div>
 <div id="res21"></div>
-<div class="sol" id="sol21"><div>Answer:</div><b>52.(4631)</b><div>8 ile çarpma adımları: 0.6×8=4.8→<b>4</b>; 0.8×8=6.4→<b>6</b>; 0.4×8=3.2→<b>3</b>; 0.2×8=1.6→<b>1</b>. Sonuç: <b>52.(4631)</b>.</div></div></div>
-<div class="q" id="q22"><p class="qt"><span class="num">3.</span><span class="badge">Taban Çevirme</span>Convert <b>(3B.8)<sub>16</sub></b> to <b>binary</b>.</p><input class="ans" id="in22" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="sol" id="sol21"><div>Answer:</div><b>E94</b><div><code>0011 1010 0101</code> + <code>00</code> = <code>1110 1001 0100</code> = <b>E94</b>.</div></div></div>
+<div class="q" id="q22"><p class="qt"><span class="num">3.</span>In 8-bit signed two's complement arithmetic, <code>01111111 + 00000001 = 10000000</code>. What decimal integer does this 8-bit signed result represent?</p><input class="ans" id="in22" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn22" onclick="check(22)">Check</button><button onclick="sol(22)">Show solution</button></div>
 <div id="res22"></div>
-<div class="sol" id="sol22"><div>Answer:</div><b>111011.1</b><div>Her rakam 4 bit açılır → <b>111011.1</b>.</div></div></div>
-<div class="q" id="q23"><p class="qt"><span class="num">4.</span><span class="badge">Excel</span>Table 3 (Invoices). Write a formula for <b>E2</b> (copied down to E7) that returns <code>"Deficiency"</code> if <code>B2-C2 &gt; 200</code> <b>and</b> <code>D2 = "No"</code>, else <code>"Not Deficiency"</code>. <b>Constraint:</b> No <code>AND/OR</code>, at most <b>2 <code>IF</code></b>.</p><input class="ans" id="in23" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="sol" id="sol22"><div>Answer:</div><b>-128</b><div>8-bit signed taşma: <code>10000000</code> = <b>−128</b>.</div></div></div>
+<div class="q" id="q23"><p class="qt"><span class="num">4.</span>Table 4. Write a formula for <b>E2</b> (copied down to E6) that returns <code>"OK"</code> if <b>all three</b> scores in <code>B2:D2</code> are strictly greater than 50, else <code>"No"</code>. <b>Constraint:</b> <code>AND</code>, <code>OR</code>, <code>COUNTIF</code>, and <code>COUNTIFS</code> are <b>forbidden</b>; at most <b>2 functions</b>, no arithmetic operators.</p><input class="ans" id="in23" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn23" onclick="check(23)">Check</button><button onclick="sol(23)">Show solution</button></div>
-<div id="res23"></div><div class="sol" id="sol23"><div>Model answer:</div><pre>=IF(B2-C2&gt;200,IF(D2=&quot;No&quot;,&quot;Deficiency&quot;,&quot;Not Deficiency&quot;),&quot;Not Deficiency&quot;)</pre><div>İki iç içe <code>IF</code> ile VE koşulu.</div></div></div>
-<div class="q" id="q24"><p class="qt"><span class="num">5.</span><span class="badge">Excel</span>Table 1 (Items). Write a formula for <b>E2</b> (copied down to E7) that returns <code>"OK"</code> if <b>(Size is <code>"large"</code> AND Price &gt;= 100) OR Color is <code>"green"</code></b>, else <code>""</code>. <b>Constraint:</b> No <code>AND/OR</code>, at most <b>3 <code>IF</code></b>.</p><input class="ans" id="in24" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div id="res23"></div><div class="sol" id="sol23"><div>Model answer:</div><pre>=IF(MIN(B2:D2)&gt;50,&quot;OK&quot;,&quot;No&quot;)</pre><div>En küçük not &gt; 50 ise üçü de &gt; 50'dir: <code>=IF(MIN(B2:D2)&gt;50,"OK","No")</code>.</div></div></div>
+<div class="q" id="q24"><p class="qt"><span class="num">5.</span>Table 2. Return the total revenue of <b>all transactions except <code>"Phone"</code></b>. <b>Constraint:</b> <b>No operators</b> and <b>at most 1 function</b>.</p><input class="ans" id="in24" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn24" onclick="check(24)">Check</button><button onclick="sol(24)">Show solution</button></div>
-<div id="res24"></div><div class="sol" id="sol24"><div>Model answer:</div><pre>=IF(B2=&quot;green&quot;,&quot;OK&quot;,IF(C2=&quot;large&quot;,IF(D2&gt;=100,&quot;OK&quot;,&quot;&quot;),&quot;&quot;))</pre><div>VEYA dalı <code>B2="green"</code> dış IF'e alınır.</div></div></div>
-<div class="q" id="q25"><p class="qt"><span class="num">6.</span><span class="badge">Excel</span>Table 2 (Transactions). Write a formula that returns the <b>arithmetic mean of these two values</b>: the number of <code>"Phone"</code> transactions in <code>"North"</code> and their total revenue. <b>Constraint:</b> At most <b>3 functions</b> and <b>no operators</b>.</p><input class="ans" id="in25" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div id="res24"></div><div class="sol" id="sol24"><div>Model answer:</div><pre>=SUMIF(C2:C14,&quot;&lt;&gt;Phone&quot;,D2:D14)</pre><div><code>=SUMIF(C2:C14,"&lt;&gt;Phone",D2:D14)</code>.</div></div></div>
+<div class="q" id="q25"><p class="qt"><span class="num">6.</span>Table 1. Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if <b>(Color is <code>"green"</code> OR Color is <code>"blue"</code>) AND Price &gt;= 100</b>, else <code>""</code>. <b>Constraint:</b> No <code>AND/OR</code>, at most <b>3 <code>IF</code></b>.</p><input class="ans" id="in25" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn25" onclick="check(25)">Check</button><button onclick="sol(25)">Show solution</button></div>
-<div id="res25"></div><div class="sol" id="sol25"><div>Model answer:</div><pre>=AVERAGE(SUMIFS(D2:D14,C2:C14,&quot;Phone&quot;,B2:B14,&quot;North&quot;),COUNTIFS(C2:C14,&quot;Phone&quot;,B2:B14,&quot;North&quot;))</pre><div>Çoklu ölçütte <code>SUMIFS</code> (toplanan aralık başta) ve <code>COUNTIFS</code>, dışta <code>AVERAGE</code>.</div></div></div>
-<div class="q" id="q26"><p class="qt"><span class="num">7.</span><span class="badge">MATLAB — Çıktı</span>What is the output?</p><pre>A = [18 24 31 42;
-     27 13 48 36];
-B = round([A(1,1), A(1,3); A(2,2), A(2,4)]./5);
-C = ones(4,2)*2;
-C([2,4],[1,2]) = B;
-D = mean(C(:));
-disp(D)</pre><input class="ans" id="in26" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div id="res25"></div><div class="sol" id="sol25"><div>Model answer:</div><pre>=IF(D2&gt;=100,IF(B2=&quot;green&quot;,&quot;x&quot;,IF(B2=&quot;blue&quot;,&quot;x&quot;,&quot;&quot;)),&quot;&quot;)</pre><div>Zorunlu koşul <code>D2&gt;=100</code> en dış <code>IF</code>'e alınır.</div></div></div>
+<div class="q" id="q26"><p class="qt"><span class="num">7.</span>What is displayed?</p><pre>M = [1 4 7;
+     2 5 8];
+for v = M
+    fprintf(&#x27;%d &#x27;, sum(v));
+end</pre><input class="ans" id="in26" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn26" onclick="check(26)">Check</button><button onclick="sol(26)">Show solution</button></div>
 <div id="res26"></div>
-<div class="sol" id="sol26"><div>Answer:</div><b>3.5000</b><div>B = [4 6; 3 7] (toplam 20) + 4 tane 2 (8) = 28 → 28 / 8 = <b>3.5</b>.</div></div></div>
-<div class="q" id="q27"><p class="qt"><span class="num">8.</span><span class="badge">MATLAB — Boşluk Doldurma</span>Fill in the single missing line so that the output is <b>20</b> (select elements satisfying: <code>even AND strictly greater than 6</code>).</p><pre>mat = [ceil(-1.5:3:8);
-       floor(5.9:2:12.5);
-       ones(1,4).*(3:3:12)];
+<div class="sol" id="sol26"><div>Answer:</div><b>3 9 15</b><div>MATLAB'da <code>for v = M</code> sütun sütun ilerler → <b>3 9 15</b>.</div></div></div>
+<div class="q" id="q27"><p class="qt"><span class="num">8.</span>Fill in the single missing line to select all elements strictly greater than the <b>overall average of all elements in <code>mat</code></b> (output: <b>24</b>).</p><pre>mat = [2 10 4;
+       6 14 2];
 ..........................
 sumselected = sum(mat(selected));
-fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in27" spellcheck="false" placeholder="Write the single missing line here (Ctrl+Enter to test)"></textarea>
+fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in27" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
 <div class="row"><button class="main" id="btn27" onclick="check(27)">Check</button><button onclick="sol(27)">Show solution</button></div>
-<div id="res27"></div><div class="sol" id="sol27"><div>Model solution:</div><pre>selected = find(mod(mat, 2) == 0 &amp; mat &gt; 6);</pre><div>Doğru satır: <code>selected = find(mod(mat, 2) == 0 & mat > 6);</code> → toplam <b>20</b>.</div></div></div>
-<div class="q" id="q28"><p class="qt"><span class="num">9.</span><span class="badge">Algoritma</span>What is the output?</p><pre>start
-for m = 4 to 1 step -1 do
-    s = 0
+<div id="res27"></div><div class="sol" id="sol27"><div>Model solution:</div><pre>selected = find(mat &gt; mean(mat(:)));</pre><div>Tüm elemanların ortalaması için <code>mean(mat(:))</code> kullanılır.</div></div></div>
+<div class="q" id="q28"><p class="qt"><span class="num">9.</span>What is the output?</p><pre>1. START
+2. row ← 3, col ← 5
+3. FOR i ← 1 TO row STEP 1 DO
+       FOR j ← col TO 1 STEP -1 DO
+           IF (i == (j % 4)) OR (j == (col + 2) - i) THEN
+               PRINT &quot;1&quot;
+           ELSE
+               PRINT &quot;0&quot;
+           ENDIF
+       ENDFOR
+       PRINT &quot;\n&quot;
+   ENDFOR
+4. STOP</pre><textarea class="ans" id="in28" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" id="btn28" onclick="check(28)">Check</button><button onclick="sol(28)">Show solution</button></div>
+<div id="res28"></div>
+<div class="sol" id="sol28"><div>Answer:</div><pre>10001
+10010
+01100</pre><div>j, 5'ten 1'e iner (j%4: 1,0,3,2,1; 7−i). i=1 → 10001, i=2 → 10010, i=3 → 01100.</div></div></div>
+<div class="q" id="q29"><p class="qt"><span class="num">10.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int i, s = 0;
+    for (i = 1; i &lt;= 4; i++) {
+        switch (i % 3) {
+            case 1: s += 2;
+            case 2: s += 3; break;
+            default: s -= 1;
+        }
+    }
+    printf(&quot;%d&quot;, s);
+    return 0;
+}</pre><input class="ans" id="in29" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn29" onclick="check(29)">Check</button><button onclick="sol(29)">Show solution</button></div>
+<div id="res29"></div>
+<div class="sol" id="sol29"><div>Answer:</div><b>12</b><div><code>case 1</code>'de <code>break</code> olmadığı için <code>case 2</code>'ye düşer (fall-through): 5 + 3 − 1 + 5 = <b>12</b>.</div></div></div></div>
+<div class="exam-pane" id="exam4"><h2 class="part">Deneme 4 (10 soru)</h2><div class="q" id="q30"><p class="qt"><span class="num">1.</span>Find the base <b>b</b> that satisfies <b>(23.4)<sub>b</sub> = (19.5)<sub>10</sub></b>.</p><input class="ans" id="in30" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn30" onclick="check(30)">Check</button><button onclick="sol(30)">Show solution</button></div>
+<div id="res30"></div>
+<div class="sol" id="sol30"><div>Answer:</div><b>8</b><div>2b + 3 + 4/b = 19.5 → b = <b>8</b>.</div></div></div>
+<div class="q" id="q31"><p class="qt"><span class="num">2.</span>Convert <b>(10110.1)<sub>2</sub></b> to <b>hexadecimal</b>.</p><input class="ans" id="in31" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn31" onclick="check(31)">Check</button><button onclick="sol(31)">Show solution</button></div>
+<div id="res31"></div>
+<div class="sol" id="sol31"><div>Answer:</div><b>16.8</b><div>Tam kısım 1|0110 → 16; kesir sağa 4 bite tamamlanır (.1000 → .8) → <b>16.8</b>.</div></div></div>
+<div class="q" id="q32"><p class="qt"><span class="num">3.</span>In ASCII (<code>'A'</code> = 65, <code>'a'</code> = 97), what decimal integer does <code>'f' - 'A'</code> evaluate to?</p><input class="ans" id="in32" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn32" onclick="check(32)">Check</button><button onclick="sol(32)">Show solution</button></div>
+<div id="res32"></div>
+<div class="sol" id="sol32"><div>Answer:</div><b>37</b><div><code>'f'</code> = 102 → 102 − 65 = <b>37</b>.</div></div></div>
+<div class="q" id="q33"><p class="qt"><span class="num">4.</span>Table 4. Write a formula for <b>E2</b> (copied down to E6) that computes the <b>average of the student's two highest scores</b> in <code>B2:D2</code>. <b>Constraint:</b> <b>No operators</b>, <code>MIN</code> is <b>forbidden</b>, and at most <b>3 functions</b>.</p><input class="ans" id="in33" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn33" onclick="check(33)">Check</button><button onclick="sol(33)">Show solution</button></div>
+<div id="res33"></div><div class="sol" id="sol33"><div>Model answer:</div><pre>=AVERAGE(LARGE(B2:D2,1),LARGE(B2:D2,2))</pre><div><code>=AVERAGE(LARGE(B2:D2,1),LARGE(B2:D2,2))</code>.</div></div></div>
+<div class="q" id="q34"><p class="qt"><span class="num">5.</span>Table 4. Count how many students in <code>B2:B6</code> have Score 1 strictly greater than <b>Ece's Score 1 (<code>B6</code>)</b>. <b>Constraint:</b> <b>No number literals</b> and at most <b>1 function</b>.</p><input class="ans" id="in34" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="row"><button class="main" id="btn34" onclick="check(34)">Check</button><button onclick="sol(34)">Show solution</button></div>
+<div id="res34"></div><div class="sol" id="sol34"><div>Model answer:</div><pre>=COUNTIF(B2:B6,&quot;&gt;&quot;&amp;B6)</pre><div><code>=COUNTIF(B2:B6,"&gt;"&amp;B6)</code>.</div></div></div>
+<div class="q" id="q35"><p class="qt"><span class="num">6.</span>Table 5. What is the value of <code>=SUM(SUMIFS(E2:E9,B2:B9,{"Carnations","South"},A2:A9,{"South","Carnations"}))</code>?</p><input class="ans" id="in35" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn35" onclick="check(35)">Check</button><button onclick="sol(35)">Show solution</button></div>
+<div id="res35"></div>
+<div class="sol" id="sol35"><div>Answer:</div><b>250</b><div>Eşlenik 2. çiftten (B=South, A=Carnations) <b>250</b> gelir.</div></div></div>
+<div class="q" id="q36"><p class="qt"><span class="num">7.</span>What is displayed?</p><pre>A = [3 1 5;
+     2 6 4];
+disp(A(A(1, :)))</pre><input class="ans" id="in36" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn36" onclick="check(36)">Check</button><button onclick="sol(36)">Show solution</button></div>
+<div id="res36"></div>
+<div class="sol" id="sol36"><div>Answer:</div><b>1   3   5</b><div><code>A(:) = [3;2;1;6;5;4]</code> sütun sırasından 3., 1. ve 5. elemanlar seçilir: <b>1 3 5</b>.</div></div></div>
+<div class="q" id="q37"><p class="qt"><span class="num">8.</span>Fill in the single missing line to replace <b>all negative elements</b> of <code>A</code> with <code>0</code> (no loops), so that <code>sum(A(:))</code> prints <b>26</b>.</p><pre>A = [4 -3 7;
+    -2  5 -6;
+     1 -8 9];
+..........................
+fprintf(&#x27;%d&#x27;, sum(A(:)))</pre><textarea class="code blank" id="in37" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" id="btn37" onclick="check(37)">Check</button><button onclick="sol(37)">Show solution</button></div>
+<div id="res37"></div><div class="sol" id="sol37"><div>Model solution:</div><pre>A(A &lt; 0) = 0;</pre><div><code>A(A &lt; 0) = 0;</code>.</div></div></div>
+<div class="q" id="q38"><p class="qt"><span class="num">9.</span>What is the output?</p><pre>start
+s = 0
+for m = 1 to 4 step 1 do
     for k = m to 1 step -1 do
         if (m + k) % 2 == 0 then
             print k
             s = s + k
         else
-            print &quot;-&quot;
-        endif
-    endfor
-    print &quot;=&quot;, s
-    print &quot;\n&quot;
-endfor
-end</pre><textarea class="ans" id="in28" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
-<div class="row"><button class="main" id="btn28" onclick="check(28)">Check</button><button onclick="sol(28)">Show solution</button></div>
-<div id="res28"></div>
-<div class="sol" id="sol28"><div>Answer:</div><pre>4-2-=6
-3-1=4
-2-=2
-1=1</pre><div>Dış döngü 4'ten 1'e geriye sayar.</div></div></div>
-<div class="q" id="q29"><p class="qt"><span class="num">10.</span><span class="badge">C Programlama</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
-int main() {
-    int i, j;
-    int N = 5;
-    for (i = N; i &gt; 0; i--) {
-        j = i;
-        for (; j &gt;= 1; i -= 1, j -= 2) {
-            printf(&quot;%d&quot;, j * i % N);
-        }
-        if (N % 2 == 0) { N -= 1; i += N; }
-        else { N -= 2; i = i + j + 1; }
-        printf(&quot;\n&quot;);
-    }
-    return 0;
-}</pre><textarea class="ans" id="in29" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
-<div class="row"><button class="main" id="btn29" onclick="check(29)">Check</button><button onclick="sol(29)">Show solution</button></div>
-<div id="res29"></div>
-<div class="sol" id="sol29"><div>Answer:</div><pre>023
-1</pre><div>N=5: 1. satır 023 (i=2, j=-1 → else: N=3, i=2 → dış i-- ile i=1). 2. satır 1 (i=0, j=-1 → biter).</div></div></div></div>
-<div class="exam-pane" id="exam4"><h2 class="part">Deneme 4 — Alternatif Varyant — Quiz Karışımlı & Negatif floor/fix (10 soru)</h2><div class="q" id="q30"><p class="qt"><span class="num">1.</span><span class="badge">Taban Çevirme</span>Convert <b>(19.3)<sub>10</sub></b> to <b>base 16</b> (use parentheses for repeating part).</p><input class="ans" id="in30" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
-<div class="row"><button class="main" id="btn30" onclick="check(30)">Check</button><button onclick="sol(30)">Show solution</button></div>
-<div id="res30"></div>
-<div class="sol" id="sol30"><div>Answer:</div><b>13.4(C)</b><div>16 ile çarpma adımları: 0.3×16=4.8→<b>4</b>; 0.8×16=12.8→<b>C</b>. Sonuç: <b>13.4(C)</b>.</div></div></div>
-<div class="q" id="q31"><p class="qt"><span class="num">2.</span><span class="badge">Taban Çevirme</span>Convert <b>(19.3)<sub>10</sub></b> to <b>base 8</b> (use parentheses for repeating part).</p><input class="ans" id="in31" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
-<div class="row"><button class="main" id="btn31" onclick="check(31)">Check</button><button onclick="sol(31)">Show solution</button></div>
-<div id="res31"></div>
-<div class="sol" id="sol31"><div>Answer:</div><b>23.2(3146)</b><div>8 ile çarpma adımları: 0.3×8=2.4→<b>2</b>; 0.4×8=3.2→<b>3</b>; 0.2×8=1.6→<b>1</b>; 0.6×8=4.8→<b>4</b>; 0.8×8=6.4→<b>6</b>. Sonuç: <b>23.2(3146)</b>.</div></div></div>
-<div class="q" id="q32"><p class="qt"><span class="num">3.</span><span class="badge">Taban Çevirme</span>Convert <b>(53.6)<sub>8</sub></b> to <b>binary</b>.</p><input class="ans" id="in32" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
-<div class="row"><button class="main" id="btn32" onclick="check(32)">Check</button><button onclick="sol(32)">Show solution</button></div>
-<div id="res32"></div>
-<div class="sol" id="sol32"><div>Answer:</div><b>101011.11</b><div>Her rakam 3 bit açılır → <b>101011.11</b>.</div></div></div>
-<div class="q" id="q33"><p class="qt"><span class="num">4.</span><span class="badge">Excel</span>Table 1 (Items). Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if Color is <code>"red"</code> <b>and</b> Size is <code>"medium"</code> <b>and</b> Price &gt; 100, else <code>""</code>. <b>Constraint:</b> No <code>AND/OR</code>, at most <b>3 <code>IF</code></b>.</p><input class="ans" id="in33" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
-<div class="row"><button class="main" id="btn33" onclick="check(33)">Check</button><button onclick="sol(33)">Show solution</button></div>
-<div id="res33"></div><div class="sol" id="sol33"><div>Model answer:</div><pre>=IF(B2=&quot;red&quot;,IF(C2=&quot;medium&quot;,IF(D2&gt;100,&quot;x&quot;,&quot;&quot;),&quot;&quot;),&quot;&quot;)</pre><div>Üçlü VE koşulu 3 iç içe <code>IF</code> ile kurulur.</div></div></div>
-<div class="q" id="q34"><p class="qt"><span class="num">5.</span><span class="badge">Excel</span>Table 4 (Scores). Write a formula for <b>E2</b> (copied down to E6) that returns <code>"Bonus"</code> if <b>(Score 1 &gt;= 70 OR Score 2 &gt;= 85) AND Score 3 &gt;= 76</b>, else <code>""</code>. <b>Constraint:</b> No <code>AND/OR</code>, at most <b>3 <code>IF</code></b>.</p><input class="ans" id="in34" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
-<div class="row"><button class="main" id="btn34" onclick="check(34)">Check</button><button onclick="sol(34)">Show solution</button></div>
-<div id="res34"></div><div class="sol" id="sol34"><div>Model answer:</div><pre>=IF(D2&gt;=76,IF(B2&gt;=70,&quot;Bonus&quot;,IF(C2&gt;=85,&quot;Bonus&quot;,&quot;&quot;)),&quot;&quot;)</pre><div>Ortak zorunlu koşul <code>D2&gt;=76</code> dış IF'e yazılır.</div></div></div>
-<div class="q" id="q35"><p class="qt"><span class="num">6.</span><span class="badge">Excel</span>Table 5 (Stock). Write a formula that returns the <b>arithmetic mean of these two values</b>: the number of <code>"Lime"</code> rows and the total <b>In Stock</b> (<code>C2:C9</code>) of <code>"Lime"</code> rows. <b>Constraint:</b> At most <b>3 functions</b> and <b>no operators</b>.</p><input class="ans" id="in35" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
-<div class="row"><button class="main" id="btn35" onclick="check(35)">Check</button><button onclick="sol(35)">Show solution</button></div>
-<div id="res35"></div><div class="sol" id="sol35"><div>Model answer:</div><pre>=AVERAGE(SUMIF(A2:A9,&quot;Lime&quot;,C2:C9),COUNTIF(A2:A9,&quot;Lime&quot;))</pre><div><code>=AVERAGE(SUMIF(A2:A9,"Lime",C2:C9),COUNTIF(A2:A9,"Lime"))</code>.</div></div></div>
-<div class="q" id="q36"><p class="qt"><span class="num">7.</span><span class="badge">MATLAB — Çıktı</span>What is the output?</p><pre>A = [11 22 33 44;
-     55 66 77 88;
-     19 28 37 46];
-B = ceil([A(end,1), A(end,2); A(1,end-1), A(1,end)]./10);
-C = ones(2,3)*2;
-C([1,2],[1,3]) = B;
-disp(mean(C(:)))</pre><input class="ans" id="in36" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
-<div class="row"><button class="main" id="btn36" onclick="check(36)">Check</button><button onclick="sol(36)">Show solution</button></div>
-<div id="res36"></div>
-<div class="sol" id="sol36"><div>Answer:</div><b>3</b><div>B = [2 3; 4 5] (14) + orta sütun [2;2] (4) = 18 → 18 / 6 = <b>3</b>.</div></div></div>
-<div class="q" id="q37"><p class="qt"><span class="num">8.</span><span class="badge">MATLAB — Boşluk Doldurma</span>Fill in the single missing line so that the output is <b>46</b> (select elements satisfying: <code>remainder 1 modulo 3 (mod(mat, 3) == 1)</code>).</p><pre>mat = [ceil(0.2:3:10);
-       floor(2.8:2:9.1);
-       ones(1,4).*(4:4:16)];
-..........................
-sumselected = sum(mat(selected));
-fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in37" spellcheck="false" placeholder="Write the single missing line here (Ctrl+Enter to test)"></textarea>
-<div class="row"><button class="main" id="btn37" onclick="check(37)">Check</button><button onclick="sol(37)">Show solution</button></div>
-<div id="res37"></div><div class="sol" id="sol37"><div>Model solution:</div><pre>selected = find(mod(mat, 3) == 1);</pre><div>Doğru satır: <code>selected = find(mod(mat, 3) == 1);</code> → toplam <b>46</b>.</div></div></div>
-<div class="q" id="q38"><p class="qt"><span class="num">9.</span><span class="badge">Algoritma</span>What is the output?</p><pre>start
-for m = 1 to 4 step 1 do
-    s = 0
-    for k = m to 1 step -1 do
-        if (m * k) % 2 == 0 then
-            print k
-            s = s + k
-        else
             print &quot;*&quot;
         endif
     endfor
     print &quot;=&quot;, s
     print &quot;\n&quot;
 endfor
-end</pre><textarea class="ans" id="in38" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+end</pre><textarea class="ans" id="in38" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
 <div class="row"><button class="main" id="btn38" onclick="check(38)">Check</button><button onclick="sol(38)">Show solution</button></div>
 <div id="res38"></div>
-<div class="sol" id="sol38"><div>Answer:</div><pre>*=0
-21=3
-*2*=2
-4321=10</pre><div><code>(m * k) % 2 == 0</code>: m çiftse her k yazılır, m tekse sadece çift k'lar.</div></div></div>
-<div class="q" id="q39"><p class="qt"><span class="num">10.</span><span class="badge">C Programlama</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+<div class="sol" id="sol38"><div>Answer:</div><pre>1=1
+2*=3
+3*1=7
+4*2*=13</pre><div><code>s = 0</code> dış döngünün dışında olduğu için satırlar arasında sıfırlanmaz.</div></div></div>
+<div class="q" id="q39"><p class="qt"><span class="num">10.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
 int main() {
-    int i, j;
-    int N = 4;
-    for (i = N; i &gt; 0; i--) {
-        j = i;
-        for (; j &gt;= 1; i -= 1, j -= 2) {
-            printf(&quot;%d&quot;, (i + j) % N);
-        }
-        if (N % 2 == 0) { N -= 1; i += 2; }
-        else { N -= 2; i = i + j + 1; }
-        printf(&quot;\n&quot;);
-    }
+    int a[5] = {3, 4, 0, 2, 1};
+    int k = 0, steps = 0;
+    do {
+        k = a[k];
+        steps++;
+        printf(&quot;%d&quot;, k);
+    } while (k != 0);
+    printf(&quot;-%d&quot;, steps);
     return 0;
-}</pre><textarea class="ans" id="in39" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+}</pre><input class="ans" id="in39" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn39" onclick="check(39)">Check</button><button onclick="sol(39)">Show solution</button></div>
 <div id="res39"></div>
-<div class="sol" id="sol39"><div>Answer:</div><pre>01
-00</pre><div>1. satır (4,4)→0, (3,2)→1; çıkış i=2, j=0; if: N=3, i=4 → dış i-- ile i=3. 2. satır (3,3)→0, (2,1)→0; çıkış i=1, j=-1 → else: N=1, i=1 → dış i-- ile i=0, biter.</div></div></div></div>
-<div class="exam-pane" id="exam5"><h2 class="part">Deneme 5 — Alternatif Varyant — İki Basamaklı Kesir & Quiz 3 + Taslak (10 soru)</h2><div class="q" id="q40"><p class="qt"><span class="num">1.</span><span class="badge">Taban Çevirme</span>Convert <b>(31.08)<sub>10</sub></b> to <b>base 16</b> (use parentheses for repeating part).</p><input class="ans" id="in40" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="sol" id="sol39"><div>Answer:</div><b>320-3</b><div>0 → 3 → 2 → 0 döngüsü 3 adımda kapanır: <b>320-3</b>.</div></div></div></div>
+<div class="exam-pane" id="exam5"><h2 class="part">Deneme 5 (10 soru)</h2><div class="q" id="q40"><p class="qt"><span class="num">1.</span>Convert <b>(31.08)<sub>10</sub></b> to <b>base 16</b> (use parentheses for repeating part).</p><input class="ans" id="in40" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn40" onclick="check(40)">Check</button><button onclick="sol(40)">Show solution</button></div>
 <div id="res40"></div>
-<div class="sol" id="sol40"><div>Answer:</div><b>1F.(147AE)</b><div>16 ile çarpma adımları: 0.08×16=1.28→<b>1</b>; 0.28×16=4.48→<b>4</b>; 0.48×16=7.68→<b>7</b>; 0.68×16=10.88→<b>A</b>; 0.88×16=14.08→<b>E</b>. Sonuç: <b>1F.(147AE)</b>.</div></div></div>
-<div class="q" id="q41"><p class="qt"><span class="num">2.</span><span class="badge">Taban Çevirme</span>Convert <b>(31.08)<sub>10</sub></b> to <b>base 8</b> (write the first <b>4</b> digits after the point).</p><input class="ans" id="in41" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="sol" id="sol40"><div>Answer:</div><b>1F.(147AE)</b><div>0.08×16=1.28→<b>1</b>; 0.28×16=4.48→<b>4</b>; 0.48×16=7.68→<b>7</b>; 0.68×16=10.88→<b>A</b>; 0.88×16=14.08→<b>E</b> → <b>1F.(147AE)</b>.</div></div></div>
+<div class="q" id="q41"><p class="qt"><span class="num">2.</span>Convert <b>(3E.A)<sub>16</sub></b> to <b>octal</b>.</p><input class="ans" id="in41" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn41" onclick="check(41)">Check</button><button onclick="sol(41)">Show solution</button></div>
 <div id="res41"></div>
-<div class="sol" id="sol41"><div>Answer:</div><b>37.0507</b><div>8 ile çarpma adımları: 0.08×8=0.64→<b>0</b>; 0.64×8=5.12→<b>5</b>; 0.12×8=0.96→<b>0</b>; 0.96×8=7.68→<b>7</b>; 0.68×8=5.44→<b>5</b>; 0.44×8=3.52→<b>3</b>; 0.52×8=4.16→<b>4</b>; 0.16×8=1.28→<b>1</b> .... İlk 4 basamak: <b>37.0507</b>.</div></div></div>
-<div class="q" id="q42"><p class="qt"><span class="num">3.</span><span class="badge">Taban Çevirme</span>Convert <b>(1C.C)<sub>16</sub></b> to <b>decimal</b>.</p><input class="ans" id="in42" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="sol" id="sol41"><div>Answer:</div><b>76.5</b><div>0011 1110.1010<sub>2</sub> → 111|110.101 → <b>76.5</b>.</div></div></div>
+<div class="q" id="q42"><p class="qt"><span class="num">3.</span>Write the IEEE-754 single precision representation of <b>−6.25</b> in hexadecimal.</p><input class="ans" id="in42" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn42" onclick="check(42)">Check</button><button onclick="sol(42)">Show solution</button></div>
 <div id="res42"></div>
-<div class="sol" id="sol42"><div>Answer:</div><b>28.75</b><div>Kesir kısmı 16<sup>−1</sup>, 16<sup>−2</sup> ağırlıklarıyla toplanır → <b>28.75</b>.</div></div></div>
-<div class="q" id="q43"><p class="qt"><span class="num">4.</span><span class="badge">Excel</span>Table 3 (Invoices). Write a formula for <b>E2</b> (copied down to E7) that shows <code>"Same"</code> if Amount Received equals Amount Invoice, else <code>"Different"</code>. <b>Constraint:</b> At most <b>1 function</b> and <b>no arithmetic operators</b>.</p><input class="ans" id="in43" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div class="sol" id="sol42"><div>Answer:</div><b>C0C80000</b><div>İşaret 1, üs 129, 1.1001 → <b>C0C80000</b>.</div></div></div>
+<div class="q" id="q43"><p class="qt"><span class="num">4.</span>Table 4. Write a formula for <b>E2</b> (copied down to E6) that returns the <b>middle score</b> of <code>B2:D2</code>. <b>Constraint:</b> <code>MEDIAN</code> and <code>IF</code> are <b>forbidden</b>; at most <b>1 function</b> and <b>no operators</b>.</p><input class="ans" id="in43" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn43" onclick="check(43)">Check</button><button onclick="sol(43)">Show solution</button></div>
-<div id="res43"></div><div class="sol" id="sol43"><div>Model answer:</div><pre>=IF(B2=C2,&quot;Same&quot;,&quot;Different&quot;)</pre><div><code>=IF(B2=C2,"Same","Different")</code>.</div></div></div>
-<div class="q" id="q44"><p class="qt"><span class="num">5.</span><span class="badge">Excel</span>Table 1 (Items). Write a formula for <b>E2</b> (copied down to E7) that puts <code>"x"</code> if <b>(Color is <code>"green"</code> AND Price &gt;= 100) OR Size is <code>"small"</code></b>, else <code>""</code>. <b>Constraint:</b> No <code>AND/OR</code>, at most <b>3 <code>IF</code></b>.</p><input class="ans" id="in44" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div id="res43"></div><div class="sol" id="sol43"><div>Model answer:</div><pre>=LARGE(B2:D2,2)</pre><div><code>=LARGE(B2:D2,2)</code> veya <code>=SMALL(B2:D2,2)</code>.</div></div></div>
+<div class="q" id="q44"><p class="qt"><span class="num">5.</span>Table 1. Write a formula for <b>E2</b> (copied down to E7) that returns <code>"Yes"</code> if Price (<code>D2</code>) is divisible by <code>30</code>, else <code>"No"</code>. <b>Constraint:</b> <code>MOD</code> is <b>forbidden</b>; at most <b>2 functions</b>.</p><input class="ans" id="in44" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn44" onclick="check(44)">Check</button><button onclick="sol(44)">Show solution</button></div>
-<div id="res44"></div><div class="sol" id="sol44"><div>Model answer:</div><pre>=IF(C2=&quot;small&quot;,&quot;x&quot;,IF(B2=&quot;green&quot;,IF(D2&gt;=100,&quot;x&quot;,&quot;&quot;),&quot;&quot;))</pre><div><code>C2="small"</code> en dış IF'e yazılır → 3 IF.</div></div></div>
-<div class="q" id="q45"><p class="qt"><span class="num">6.</span><span class="badge">Excel</span>Table 2 (Transactions). Write a formula that returns the <b>sum of these two values</b>: total <code>"Tablet"</code> revenue and the count of all transactions with revenue &gt; 500. <b>Constraint:</b> At most <b>3 functions</b> and <b>no operators</b>.</p><input class="ans" id="in45" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
+<div id="res44"></div><div class="sol" id="sol44"><div>Model answer:</div><pre>=IF(INT(D2/30)=D2/30,&quot;Yes&quot;,&quot;No&quot;)</pre><div><code>=IF(INT(D2/30)=D2/30,"Yes","No")</code>.</div></div></div>
+<div class="q" id="q45"><p class="qt"><span class="num">6.</span>Table 2. Return the sum of the <b>two largest</b> revenues in <code>D2:D14</code>. <b>Constraint:</b> <b>No operators</b> and at most <b>3 functions</b>.</p><input class="ans" id="in45" autocomplete="off" spellcheck="false" placeholder="=... (Enter to check)">
 <div class="row"><button class="main" id="btn45" onclick="check(45)">Check</button><button onclick="sol(45)">Show solution</button></div>
-<div id="res45"></div><div class="sol" id="sol45"><div>Model answer:</div><pre>=SUM(SUMIF(C2:C14,&quot;Tablet&quot;,D2:D14),COUNTIF(D2:D14,&quot;&gt;500&quot;))</pre><div>Operatörsüz toplam için <code>SUM(SUMIF(...), COUNTIF(...))</code>.</div></div></div>
-<div class="q" id="q46"><p class="qt"><span class="num">7.</span><span class="badge">MATLAB — Çıktı</span>What is the output?</p><pre>A = [37 64 25 81;
-     49 16 73 52];
-B = mod(floor(A./10), 4);
-C = ones(2,4);
-C(:, [2,4]) = B(:, [1,3]);
-disp(sum(C(:)))</pre><input class="ans" id="in46" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div id="res45"></div><div class="sol" id="sol45"><div>Model answer:</div><pre>=SUM(LARGE(D2:D14,1),LARGE(D2:D14,2))</pre><div><code>=SUM(LARGE(D2:D14,1),LARGE(D2:D14,2))</code>.</div></div></div>
+<div class="q" id="q46"><p class="qt"><span class="num">7.</span>What is displayed?</p><pre>A = [1 2 3;
+     4 5 6;
+     7 8 9];
+A([1 3], :) = A([3 1], end:-1:1);
+disp(A(1, :))</pre><input class="ans" id="in46" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn46" onclick="check(46)">Check</button><button onclick="sol(46)">Show solution</button></div>
 <div id="res46"></div>
-<div class="sol" id="sol46"><div>Answer:</div><b>12</b><div>B'nin 1. ve 3. sütunları <code>[3 2; 0 3]</code> (toplam 8) + 4 tane 1 = <b>12</b>.</div></div></div>
-<div class="q" id="q47"><p class="qt"><span class="num">8.</span><span class="badge">MATLAB — Boşluk Doldurma</span>Fill in the single missing line so that the output is <b>35</b> (select elements satisfying: <code>strictly less than 3 OR greater than 14</code>).</p><pre>mat = [ceil(-0.5:3:9);
-       floor(4.7:3:14);
-       ones(1,4).*(5:5:20)];
+<div class="sol" id="sol46"><div>Answer:</div><b>9   8   7</b><div>1. satıra 3. satırın ters çevrilmiş hâli yerleşir: <b>9 8 7</b>.</div></div></div>
+<div class="q" id="q47"><p class="qt"><span class="num">8.</span>Fill in the single missing line to <b>swap the first and last columns</b> of matrix <code>A</code> (no loops, no temporary variables).</p><pre>A = [1 2 3 4;
+     5 6 7 8];
 ..........................
-sumselected = sum(mat(selected));
-fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in47" spellcheck="false" placeholder="Write the single missing line here (Ctrl+Enter to test)"></textarea>
+disp(A)</pre><textarea class="code blank" id="in47" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
 <div class="row"><button class="main" id="btn47" onclick="check(47)">Check</button><button onclick="sol(47)">Show solution</button></div>
-<div id="res47"></div><div class="sol" id="sol47"><div>Model solution:</div><pre>selected = find(mat &lt; 3 | mat &gt; 14);</pre><div>Doğru satır: <code>selected = find(mat < 3 | mat > 14);</code> → toplam <b>35</b>.</div></div></div>
-<div class="q" id="q48"><p class="qt"><span class="num">9.</span><span class="badge">Algoritma</span>What is the output?</p><pre>start
-for m = 2 to 6 step 2 do
-    s = 0
-    for k = m to 1 step -1 do
-        if k % 2 == 0 then
-            print k
-            s = s + k
-        else
-            print &quot;*&quot;
-        endif
-    endfor
-    print &quot;=&quot;, s
-    print &quot;\n&quot;
-endfor
-end</pre><textarea class="ans" id="in48" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+<div id="res47"></div><div class="sol" id="sol47"><div>Model solution:</div><pre>A(:, [1 end]) = A(:, [end 1]);</pre><div><code>A(:, [1 end]) = A(:, [end 1]);</code>.</div></div></div>
+<div class="q" id="q48"><p class="qt"><span class="num">9.</span>What is the output?</p><pre>START
+c ← 0
+FOR x ← 1 TO 6 DO
+    IF NOT ((x &gt; 2) AND (x &lt; 5)) THEN
+        c ← c + x
+    ENDIF
+ENDFOR
+PRINT c
+STOP</pre><input class="ans" id="in48" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn48" onclick="check(48)">Check</button><button onclick="sol(48)">Show solution</button></div>
 <div id="res48"></div>
-<div class="sol" id="sol48"><div>Answer:</div><pre>2*=2
-4*2*=6
-6*4*2*=12</pre><div>Dış döngü m = 2, 4, 6; her satırda çift k'lar basılıp toplanır.</div></div></div>
-<div class="q" id="q49"><p class="qt"><span class="num">10.</span><span class="badge">C Programlama</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+<div class="sol" id="sol48"><div>Answer:</div><b>14</b><div><code>NOT(x &gt; 2 AND x &lt; 5)</code> sınır değerleri 2 ve 5'i de kapsar: 1 + 2 + 5 + 6 = <b>14</b>.</div></div></div>
+<div class="q" id="q49"><p class="qt"><span class="num">10.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
 int main() {
-    int i, j;
-    int N = 3;
-    for (i = N; i &gt; 0; i--) {
-        j = i;
-        for (; j &gt;= 1; i -= 1, j -= 2) {
-            printf(&quot;%d&quot;, j * i % N);
-        }
-        if (N % 2 == 0) { N -= 1; i += N; }
-        else { N -= 1; i = i + j + 2; }
-        printf(&quot;\n&quot;);
+    int n = 53, b = 2;
+    while (n &gt; 0) {
+        printf(&quot;%d&quot;, n % b);
+        n /= b;
+        b++;
     }
     return 0;
-}</pre><textarea class="ans" id="in49" spellcheck="false" placeholder="Type the output exactly (Ctrl+Enter to check)"></textarea>
+}</pre><input class="ans" id="in49" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
 <div class="row"><button class="main" id="btn49" onclick="check(49)">Check</button><button onclick="sol(49)">Show solution</button></div>
 <div id="res49"></div>
-<div class="sol" id="sol49"><div>Answer:</div><pre>02
-1</pre><div>1. satır 02; çıkış i=1, j=-1; else: N=2, i=1+(-1)+2=2 → dış <code>i--</code> ile i=1 kalır ve 2. satırda <code>1*1%2 = 1</code> basılır!</div></div></div></div>
-<button id="tbtn" class="main" onclick="toggleTables()">Excel Tables</button><div id="tpanel"><div class="tcap">Table 1 — Items (Exam template: Color, Size, Price; rows 2–7)</div><table class="t"><tr><th></th><th>A: Item</th><th>B: Color</th><th>C: Size</th><th>D: Price</th></tr><tr><td class="rn">2</td><td>IT-1</td><td>green</td><td>medium</td><td>80</td></tr><tr><td class="rn">3</td><td>IT-2</td><td>red</td><td>small</td><td>90</td></tr><tr><td class="rn">4</td><td>IT-3</td><td>blue</td><td>large</td><td>120</td></tr><tr><td class="rn">5</td><td>IT-4</td><td>red</td><td>medium</td><td>150</td></tr><tr><td class="rn">6</td><td>IT-5</td><td>green</td><td>medium</td><td>200</td></tr><tr><td class="rn">7</td><td>IT-6</td><td>red</td><td>large</td><td>100</td></tr></table><div class="tcap">Table 2 — Transactions (Exam template: C2:C14 Product, D2:D14 Revenue)</div><table class="t"><tr><th></th><th>A: Tx</th><th>B: Region</th><th>C: Product</th><th>D: Revenue</th></tr><tr><td class="rn">2</td><td>T01</td><td>North</td><td>Phone</td><td>600</td></tr><tr><td class="rn">3</td><td>T02</td><td>South</td><td>Laptop</td><td>1200</td></tr><tr><td class="rn">4</td><td>T03</td><td>North</td><td>Tablet</td><td>400</td></tr><tr><td class="rn">5</td><td>T04</td><td>South</td><td>Phone</td><td>800</td></tr><tr><td class="rn">6</td><td>T05</td><td>East</td><td>Phone</td><td>500</td></tr><tr><td class="rn">7</td><td>T06</td><td>North</td><td>Laptop</td><td>1100</td></tr><tr><td class="rn">8</td><td>T07</td><td>North</td><td>Phone</td><td>700</td></tr><tr><td class="rn">9</td><td>T08</td><td>South</td><td>Tablet</td><td>350</td></tr><tr><td class="rn">10</td><td>T09</td><td>East</td><td>Laptop</td><td>950</td></tr><tr><td class="rn">11</td><td>T10</td><td>North</td><td>Phone</td><td>400</td></tr><tr><td class="rn">12</td><td>T11</td><td>South</td><td>Phone</td><td>650</td></tr><tr><td class="rn">13</td><td>T12</td><td>East</td><td>Tablet</td><td>450</td></tr><tr><td class="rn">14</td><td>T13</td><td>North</td><td>Laptop</td><td>1300</td></tr></table><div class="tcap">Table 3 — Invoices (Lecture slides s. 243–244)</div><table class="t"><tr><th></th><th>A: Invoice</th><th>B: Amount Invoice</th><th>C: Amount Received</th><th>D: Test?</th></tr><tr><td class="rn">2</td><td>INV-1</td><td>450</td><td>450</td><td>Yes</td></tr><tr><td class="rn">3</td><td>INV-2</td><td>380</td><td>100</td><td>No</td></tr><tr><td class="rn">4</td><td>INV-3</td><td>210</td><td>210</td><td>Yes</td></tr><tr><td class="rn">5</td><td>INV-4</td><td>620</td><td>300</td><td>No</td></tr><tr><td class="rn">6</td><td>INV-5</td><td>200</td><td>0</td><td>No</td></tr><tr><td class="rn">7</td><td>INV-6</td><td>400</td><td>395</td><td>Yes</td></tr></table><div class="tcap">Table 4 — Scores (Lecture slides s. 245–248)</div><table class="t"><tr><th></th><th>A: Student</th><th>B: Score 1</th><th>C: Score 2</th><th>D: Score 3</th></tr><tr><td class="rn">2</td><td>Ali</td><td>55</td><td>60</td><td>80</td></tr><tr><td class="rn">3</td><td>Bora</td><td>49</td><td>90</td><td>95</td></tr><tr><td class="rn">4</td><td>Cem</td><td>70</td><td>59</td><td>76</td></tr><tr><td class="rn">5</td><td>Dila</td><td>85</td><td>85</td><td>75</td></tr><tr><td class="rn">6</td><td>Ece</td><td>50</td><td>60</td><td>76</td></tr></table><div class="tcap">Table 5 — Stock &amp; Flowers (Quiz 2–3: qz2, qz3, qz6, 133305)</div><table class="t"><tr><th></th><th>A: Product</th><th>B: Region</th><th>C: In Stock</th><th>D: Sold</th><th>E: Price</th></tr><tr><td class="rn">2</td><td>Cheese</td><td>North</td><td>25</td><td>5</td><td>120</td></tr><tr><td class="rn">3</td><td>Lime</td><td>South</td><td>30</td><td>0</td><td>15</td></tr><tr><td class="rn">4</td><td>Rose</td><td>South</td><td>25</td><td>10</td><td>300</td></tr><tr><td class="rn">5</td><td>Lime</td><td>North</td><td>20</td><td>5</td><td>18</td></tr><tr><td class="rn">6</td><td>Carnations</td><td>South</td><td>30</td><td>15</td><td>250</td></tr><tr><td class="rn">7</td><td>Rose</td><td>West</td><td>40</td><td>20</td><td>300</td></tr><tr><td class="rn">8</td><td>Lime</td><td>South</td><td>12</td><td>5</td><td>21</td></tr><tr><td class="rn">9</td><td>Milk</td><td>North</td><td>19</td><td>5</td><td>30</td></tr></table></div>
+<div class="sol" id="sol49"><div>Answer:</div><b>1202</b><div>Her turda bölen taban 1 artar (2, 3, 4, 5): 53%2=1, 26%3=2, 8%4=0, 2%5=2 → <b>1202</b>.</div></div></div></div>
+<button id="tbtn" class="main" onclick="toggleTables()">Excel Tables</button><div id="tpanel"><div class="tcap">Table 1 — Items (rows 2–7)</div><table class="t"><tr><th></th><th>A: Item</th><th>B: Color</th><th>C: Size</th><th>D: Price</th></tr><tr><td class="rn">2</td><td>IT-1</td><td>green</td><td>medium</td><td>80</td></tr><tr><td class="rn">3</td><td>IT-2</td><td>red</td><td>small</td><td>90</td></tr><tr><td class="rn">4</td><td>IT-3</td><td>blue</td><td>large</td><td>120</td></tr><tr><td class="rn">5</td><td>IT-4</td><td>red</td><td>medium</td><td>150</td></tr><tr><td class="rn">6</td><td>IT-5</td><td>green</td><td>medium</td><td>200</td></tr><tr><td class="rn">7</td><td>IT-6</td><td>red</td><td>large</td><td>100</td></tr></table><div class="tcap">Table 2 — Transactions (rows 2–14)</div><table class="t"><tr><th></th><th>A: Tx</th><th>B: Region</th><th>C: Product</th><th>D: Revenue</th></tr><tr><td class="rn">2</td><td>T01</td><td>North</td><td>Phone</td><td>600</td></tr><tr><td class="rn">3</td><td>T02</td><td>South</td><td>Laptop</td><td>1200</td></tr><tr><td class="rn">4</td><td>T03</td><td>North</td><td>Tablet</td><td>400</td></tr><tr><td class="rn">5</td><td>T04</td><td>South</td><td>Phone</td><td>800</td></tr><tr><td class="rn">6</td><td>T05</td><td>East</td><td>Phone</td><td>500</td></tr><tr><td class="rn">7</td><td>T06</td><td>North</td><td>Laptop</td><td>1100</td></tr><tr><td class="rn">8</td><td>T07</td><td>North</td><td>Phone</td><td>700</td></tr><tr><td class="rn">9</td><td>T08</td><td>South</td><td>Tablet</td><td>350</td></tr><tr><td class="rn">10</td><td>T09</td><td>East</td><td>Laptop</td><td>950</td></tr><tr><td class="rn">11</td><td>T10</td><td>North</td><td>Phone</td><td>400</td></tr><tr><td class="rn">12</td><td>T11</td><td>South</td><td>Phone</td><td>650</td></tr><tr><td class="rn">13</td><td>T12</td><td>East</td><td>Tablet</td><td>450</td></tr><tr><td class="rn">14</td><td>T13</td><td>North</td><td>Laptop</td><td>1300</td></tr></table><div class="tcap">Table 3 — Invoices (rows 2–7)</div><table class="t"><tr><th></th><th>A: Invoice</th><th>B: Amount Invoice</th><th>C: Amount Received</th><th>D: Test?</th></tr><tr><td class="rn">2</td><td>INV-1</td><td>450</td><td>450</td><td>Yes</td></tr><tr><td class="rn">3</td><td>INV-2</td><td>380</td><td>100</td><td>No</td></tr><tr><td class="rn">4</td><td>INV-3</td><td>210</td><td>210</td><td>Yes</td></tr><tr><td class="rn">5</td><td>INV-4</td><td>620</td><td>300</td><td>No</td></tr><tr><td class="rn">6</td><td>INV-5</td><td>200</td><td>0</td><td>No</td></tr><tr><td class="rn">7</td><td>INV-6</td><td>400</td><td>395</td><td>Yes</td></tr></table><div class="tcap">Table 4 — Scores (rows 2–6)</div><table class="t"><tr><th></th><th>A: Student</th><th>B: Score 1</th><th>C: Score 2</th><th>D: Score 3</th></tr><tr><td class="rn">2</td><td>Ali</td><td>55</td><td>60</td><td>80</td></tr><tr><td class="rn">3</td><td>Bora</td><td>49</td><td>90</td><td>95</td></tr><tr><td class="rn">4</td><td>Cem</td><td>70</td><td>59</td><td>76</td></tr><tr><td class="rn">5</td><td>Dila</td><td>85</td><td>85</td><td>75</td></tr><tr><td class="rn">6</td><td>Ece</td><td>50</td><td>60</td><td>76</td></tr></table><div class="tcap">Table 5 — Stock &amp; Flowers (rows 2–9)</div><table class="t"><tr><th></th><th>A: Product</th><th>B: Region</th><th>C: In Stock</th><th>D: Sold</th><th>E: Price</th></tr><tr><td class="rn">2</td><td>Cheese</td><td>North</td><td>25</td><td>5</td><td>120</td></tr><tr><td class="rn">3</td><td>Lime</td><td>South</td><td>30</td><td>0</td><td>15</td></tr><tr><td class="rn">4</td><td>Rose</td><td>South</td><td>25</td><td>10</td><td>300</td></tr><tr><td class="rn">5</td><td>Lime</td><td>North</td><td>20</td><td>5</td><td>18</td></tr><tr><td class="rn">6</td><td>Carnations</td><td>South</td><td>30</td><td>15</td><td>250</td></tr><tr><td class="rn">7</td><td>Rose</td><td>West</td><td>40</td><td>20</td><td>300</td></tr><tr><td class="rn">8</td><td>Lime</td><td>South</td><td>12</td><td>5</td><td>21</td></tr><tr><td class="rn">9</td><td>Milk</td><td>North</td><td>19</td><td>5</td><td>30</td></tr></table></div>
 <script>
 var XL = (function () {
   function E(e) { return { err: e }; }
@@ -898,8 +844,8 @@ function gradeExcel(q, formula, T, V) {
 }
 if (typeof module !== "undefined") module.exports = gradeExcel;
 
-var XT = [{"title": "Table 1 — Items (Exam template: Color, Size, Price; rows 2–7)", "head": ["", "A: Item", "B: Color", "C: Size", "D: Price"], "rows": [["IT-1", "green", "medium", 80], ["IT-2", "red", "small", 90], ["IT-3", "blue", "large", 120], ["IT-4", "red", "medium", 150], ["IT-5", "green", "medium", 200], ["IT-6", "red", "large", 100]]}, {"title": "Table 2 — Transactions (Exam template: C2:C14 Product, D2:D14 Revenue)", "head": ["", "A: Tx", "B: Region", "C: Product", "D: Revenue"], "rows": [["T01", "North", "Phone", 600], ["T02", "South", "Laptop", 1200], ["T03", "North", "Tablet", 400], ["T04", "South", "Phone", 800], ["T05", "East", "Phone", 500], ["T06", "North", "Laptop", 1100], ["T07", "North", "Phone", 700], ["T08", "South", "Tablet", 350], ["T09", "East", "Laptop", 950], ["T10", "North", "Phone", 400], ["T11", "South", "Phone", 650], ["T12", "East", "Tablet", 450], ["T13", "North", "Laptop", 1300]]}, {"title": "Table 3 — Invoices (Lecture slides s. 243–244)", "head": ["", "A: Invoice", "B: Amount Invoice", "C: Amount Received", "D: Test?"], "rows": [["INV-1", 450, 450, "Yes"], ["INV-2", 380, 100, "No"], ["INV-3", 210, 210, "Yes"], ["INV-4", 620, 300, "No"], ["INV-5", 200, 0, "No"], ["INV-6", 400, 395, "Yes"]]}, {"title": "Table 4 — Scores (Lecture slides s. 245–248)", "head": ["", "A: Student", "B: Score 1", "C: Score 2", "D: Score 3"], "rows": [["Ali", 55, 60, 80], ["Bora", 49, 90, 95], ["Cem", 70, 59, 76], ["Dila", 85, 85, 75], ["Ece", 50, 60, 76]]}, {"title": "Table 5 — Stock & Flowers (Quiz 2–3: qz2, qz3, qz6, 133305)", "head": ["", "A: Product", "B: Region", "C: In Stock", "D: Sold", "E: Price"], "rows": [["Cheese", "North", 25, 5, 120], ["Lime", "South", 30, 0, 15], ["Rose", "South", 25, 10, 300], ["Lime", "North", 20, 5, 18], ["Carnations", "South", 30, 15, 250], ["Rose", "West", 40, 20, 300], ["Lime", "South", 12, 5, 21], ["Milk", "North", 19, 5, 30]]}];
-var XV = [[[["I1", "green", "small", 100], ["I2", "red", "large", 101], ["I3", "red", "medium", 100], ["I4", "blue", "small", 50], ["I5", "green", "large", 99], ["I6", "red", "small", 200]], [["I1", "blue", "medium", 100], ["I2", "green", "medium", 99], ["I3", "red", "large", 150], ["I4", "green", "large", 100], ["I5", "red", "medium", 101], ["I6", "yellow", "small", 10]]], [[["T01", "North", "Phone", 500], ["T02", "South", "Laptop", 900], ["T03", "North", "Phone", 501], ["T04", "East", "Tablet", 300], ["T05", "North", "Tablet", 600], ["T06", "South", "Phone", 400], ["T07", "North", "Laptop", 1000], ["T08", "East", "Phone", 700], ["T09", "South", "Tablet", 200], ["T10", "North", "Phone", 300], ["T11", "East", "Laptop", 800], ["T12", "South", "Phone", 100], ["T13", "North", "Laptop", 1500]], [["T01", "South", "Phone", 250], ["T02", "North", "Laptop", 750], ["T03", "North", "Phone", 850], ["T04", "North", "Tablet", 500], ["T05", "East", "Tablet", 550], ["T06", "North", "Phone", 350], ["T07", "South", "Laptop", 1250], ["T08", "South", "Phone", 450], ["T09", "East", "Phone", 650], ["T10", "North", "Laptop", 950], ["T11", "East", "Tablet", 150], ["T12", "North", "Phone", 900], ["T13", "South", "Tablet", 300]]], [[["INV-1", 400, 200, "No"], ["INV-2", 201, 0, "Yes"], ["INV-3", 399, 399, "No"], ["INV-4", 200, 200, "No"], ["INV-5", 999, 798, "No"], ["INV-6", 350, 100, "Yes"]], [["INV-1", 150, 220, "Yes"], ["INV-2", 500, 299, "No"], ["INV-3", 250, 0, "Yes"], ["INV-4", 300, 300, "Yes"], ["INV-5", 205, 5, "No"], ["INV-6", 600, 100, "No"]]], [[["A", 90, 60, 76], ["B", 89, 59, 75], ["C", 80, 100, 90], ["D", 79, 61, 76], ["E", 59, 50, 100]], [["A", 60, 60, 75], ["B", 70, 70, 70], ["C", 69, 90, 80], ["D", 100, 60, 76], ["E", 50, 49, 99]]], [[["Lime", "South", 20, 5, 10], ["Rose", "South", 20, 4, 250], ["Lime", "North", 19, 5, 30], ["Carnations", "South", 21, 5, 140], ["Cheese", "North", 50, 6, 90], ["Rose", "North", 30, 5, 500], ["Onion", "South", 20, 5, 7], ["Lime", "South", 40, 0, 11]], [["Rose", "South", 22, 5, 180], ["Lime", "North", 18, 2, 16], ["Carnations", "South", 20, 5, 140], ["Lime", "South", 25, 5, 20], ["Carrot", "West", 5, 20, 3], ["Lime", "South", 60, 5, 24], ["Milk", "North", 19, 5, 40], ["Rose", "West", 20, 1, 130]]]];
+var XT = [{"title": "Table 1 — Items (rows 2–7)", "head": ["", "A: Item", "B: Color", "C: Size", "D: Price"], "rows": [["IT-1", "green", "medium", 80], ["IT-2", "red", "small", 90], ["IT-3", "blue", "large", 120], ["IT-4", "red", "medium", 150], ["IT-5", "green", "medium", 200], ["IT-6", "red", "large", 100]]}, {"title": "Table 2 — Transactions (rows 2–14)", "head": ["", "A: Tx", "B: Region", "C: Product", "D: Revenue"], "rows": [["T01", "North", "Phone", 600], ["T02", "South", "Laptop", 1200], ["T03", "North", "Tablet", 400], ["T04", "South", "Phone", 800], ["T05", "East", "Phone", 500], ["T06", "North", "Laptop", 1100], ["T07", "North", "Phone", 700], ["T08", "South", "Tablet", 350], ["T09", "East", "Laptop", 950], ["T10", "North", "Phone", 400], ["T11", "South", "Phone", 650], ["T12", "East", "Tablet", 450], ["T13", "North", "Laptop", 1300]]}, {"title": "Table 3 — Invoices (rows 2–7)", "head": ["", "A: Invoice", "B: Amount Invoice", "C: Amount Received", "D: Test?"], "rows": [["INV-1", 450, 450, "Yes"], ["INV-2", 380, 100, "No"], ["INV-3", 210, 210, "Yes"], ["INV-4", 620, 300, "No"], ["INV-5", 200, 0, "No"], ["INV-6", 400, 395, "Yes"]]}, {"title": "Table 4 — Scores (rows 2–6)", "head": ["", "A: Student", "B: Score 1", "C: Score 2", "D: Score 3"], "rows": [["Ali", 55, 60, 80], ["Bora", 49, 90, 95], ["Cem", 70, 59, 76], ["Dila", 85, 85, 75], ["Ece", 50, 60, 76]]}, {"title": "Table 5 — Stock & Flowers (rows 2–9)", "head": ["", "A: Product", "B: Region", "C: In Stock", "D: Sold", "E: Price"], "rows": [["Cheese", "North", 25, 5, 120], ["Lime", "South", 30, 0, 15], ["Rose", "South", 25, 10, 300], ["Lime", "North", 20, 5, 18], ["Carnations", "South", 30, 15, 250], ["Rose", "West", 40, 20, 300], ["Lime", "South", 12, 5, 21], ["Milk", "North", 19, 5, 30]]}];
+var XV = [[[["I1", "green", "small", 100], ["I2", "red", "large", 101], ["I3", "red", "medium", 100], ["I4", "blue", "small", 60], ["I5", "green", "large", 90], ["I6", "red", "small", 200]], [["I1", "blue", "medium", 120], ["I2", "green", "medium", 99], ["I3", "red", "large", 150], ["I4", "green", "large", 100], ["I5", "red", "medium", 101], ["I6", "yellow", "small", 30]]], [[["T01", "North", "Phone", 500], ["T02", "South", "Laptop", 900], ["T03", "North", "Phone", 501], ["T04", "East", "Tablet", 300], ["T05", "North", "Tablet", 600], ["T06", "South", "Phone", 400], ["T07", "North", "Laptop", 1000], ["T08", "East", "Phone", 700], ["T09", "South", "Tablet", 200], ["T10", "North", "Phone", 300], ["T11", "East", "Laptop", 800], ["T12", "South", "Phone", 100], ["T13", "North", "Laptop", 1500]], [["T01", "South", "Phone", 250], ["T02", "North", "Laptop", 750], ["T03", "North", "Phone", 850], ["T04", "North", "Tablet", 500], ["T05", "East", "Tablet", 550], ["T06", "North", "Phone", 350], ["T07", "South", "Laptop", 1250], ["T08", "South", "Phone", 450], ["T09", "East", "Phone", 650], ["T10", "North", "Laptop", 950], ["T11", "East", "Tablet", 150], ["T12", "North", "Phone", 900], ["T13", "South", "Tablet", 300]]], [[["INV-1", 400, 200, "No"], ["INV-2", 201, 0, "Yes"], ["INV-3", 399, 399, "No"], ["INV-4", 200, 200, "No"], ["INV-5", 999, 798, "No"], ["INV-6", 350, 100, "Yes"]], [["INV-1", 150, 220, "Yes"], ["INV-2", 500, 299, "No"], ["INV-3", 250, 0, "Yes"], ["INV-4", 300, 300, "Yes"], ["INV-5", 205, 5, "No"], ["INV-6", 600, 100, "No"]]], [[["A", 90, 60, 76], ["B", 89, 59, 75], ["C", 80, 100, 90], ["D", 79, 61, 76], ["E", 59, 50, 100]], [["A", 60, 60, 75], ["B", 70, 70, 70], ["C", 69, 90, 80], ["D", 100, 60, 76], ["E", 51, 51, 51]]], [[["Lime", "South", 20, 5, 10], ["Rose", "South", 20, 4, 250], ["Lime", "North", 19, 5, 30], ["Carnations", "South", 21, 5, 140], ["Cheese", "North", 50, 6, 90], ["Rose", "North", 30, 5, 500], ["Orange", "South", 20, 5, 7], ["Lime", "South", 40, 0, 11]], [["Rose", "South", 22, 5, 180], ["Lime", "North", 18, 2, 16], ["Carnations", "South", 20, 5, 140], ["Lime", "South", 25, 5, 20], ["Carrot", "West", 5, 20, 3], ["Lime", "South", 60, 5, 24], ["Milk", "North", 19, 5, 40], ["Apple", "West", 20, 1, 130]]]];
 function showExam(k) {
   for (var i = 1; i <= 5; i++) {
     var p = document.getElementById("exam" + i);
@@ -910,7 +856,7 @@ function showExam(k) {
   var b0 = document.getElementById("tab0");
   if (b0) b0.classList.toggle("active", k === 0);
 }
-var QS = [{"kind": "ans", "ans": ["1B.2(E147A)"], "norm": "rep"}, {"kind": "ans", "ans": ["33.1341"], "norm": "bits_frac"}, {"kind": "ans", "ans": ["46.25"], "norm": "num"}, {"kind": "xw", "ref": "=IF(B2=\"green\",IF(C2=\"medium\",\"x\",\"\"),\"\")", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 2}}, {"kind": "xw", "ref": "=IF(C2=\"small\",\"x\",IF(B2=\"red\",IF(D2>100,\"x\",\"\"),\"\"))", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=AVERAGE(SUMIF(C2:C14,\"Phone\",D2:D14),COUNTIF(C2:C14,\"Phone\"))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "ans", "ans": ["3"], "norm": "ws"}, {"kind": "ans", "ans": ["selected=find(mod(mat,8)==7)", "selected=find(7==mod(mat,8))", "selected=mod(mat,8)==7", "selected=7==mod(mat,8)"], "norm": "code"}, {"kind": "ans", "ans": ["1=1\n2*=2\n3*1=4\n4*2*=6\n5*3*1=9"], "norm": "out"}, {"kind": "ans", "ans": ["02"], "norm": "out"}, {"kind": "ans", "ans": ["22.(1EB85)"], "norm": "rep"}, {"kind": "ans", "ans": ["42.0753"], "norm": "bits_frac"}, {"kind": "ans", "ans": ["39.3125"], "norm": "num"}, {"kind": "xw", "ref": "=IF(B2=\"red\",\"x\",IF(C2=\"small\",\"x\",\"\"))", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 2}}, {"kind": "xw", "ref": "=IF(D2>=100,IF(B2=\"green\",\"x\",IF(B2=\"blue\",\"x\",\"\")),\"\")", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=AVERAGE(SUMIF(C2:C14,\"Laptop\",D2:D14),COUNTIF(C2:C14,\"Laptop\"))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "ans", "ans": ["30"], "norm": "ws"}, {"kind": "ans", "ans": ["selected=find(mod(mat,5)==0)", "selected=find(0==mod(mat,5))", "selected=mod(mat,5)==0", "selected=0==mod(mat,5)"], "norm": "code"}, {"kind": "ans", "ans": ["*=0\n*1=1\n*2*=2\n*3*1=4\n*4*2*=6"], "norm": "out"}, {"kind": "ans", "ans": ["02\n10\n0\n0"], "norm": "out"}, {"kind": "ans", "ans": ["2A.(9)"], "norm": "rep"}, {"kind": "ans", "ans": ["52.(4631)"], "norm": "rep"}, {"kind": "ans", "ans": ["111011.1"], "norm": "bits"}, {"kind": "xw", "ref": "=IF(B2-C2>200,IF(D2=\"No\",\"Deficiency\",\"Not Deficiency\"),\"Not Deficiency\")", "table": 2, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 2}}, {"kind": "xw", "ref": "=IF(B2=\"green\",\"OK\",IF(C2=\"large\",IF(D2>=100,\"OK\",\"\"),\"\"))", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=AVERAGE(SUMIFS(D2:D14,C2:C14,\"Phone\",B2:B14,\"North\"),COUNTIFS(C2:C14,\"Phone\",B2:B14,\"North\"))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "ans", "ans": ["3.5000"], "norm": "ws"}, {"kind": "ans", "ans": ["selected=find(mod(mat,2)==0&mat>6)", "selected=find(mat>6&mod(mat,2)==0)", "selected=find((mod(mat,2)==0)&(mat>6))", "selected=find((mat>6)&(mod(mat,2)==0))", "selected=mod(mat,2)==0&mat>6", "selected=mat>6&mod(mat,2)==0"], "norm": "code"}, {"kind": "ans", "ans": ["4-2-=6\n3-1=4\n2-=2\n1=1"], "norm": "out"}, {"kind": "ans", "ans": ["023\n1"], "norm": "out"}, {"kind": "ans", "ans": ["13.4(C)"], "norm": "rep"}, {"kind": "ans", "ans": ["23.2(3146)"], "norm": "rep"}, {"kind": "ans", "ans": ["101011.11"], "norm": "bits"}, {"kind": "xw", "ref": "=IF(B2=\"red\",IF(C2=\"medium\",IF(D2>100,\"x\",\"\"),\"\"),\"\")", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=IF(D2>=76,IF(B2>=70,\"Bonus\",IF(C2>=85,\"Bonus\",\"\")),\"\")", "table": 3, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=AVERAGE(SUMIF(A2:A9,\"Lime\",C2:C9),COUNTIF(A2:A9,\"Lime\"))", "table": 4, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "ans", "ans": ["3"], "norm": "ws"}, {"kind": "ans", "ans": ["selected=find(mod(mat,3)==1)", "selected=find(1==mod(mat,3))", "selected=mod(mat,3)==1", "selected=1==mod(mat,3)"], "norm": "code"}, {"kind": "ans", "ans": ["*=0\n21=3\n*2*=2\n4321=10"], "norm": "out"}, {"kind": "ans", "ans": ["01\n00"], "norm": "out"}, {"kind": "ans", "ans": ["1F.(147AE)"], "norm": "rep"}, {"kind": "ans", "ans": ["37.0507"], "norm": "bits_frac"}, {"kind": "ans", "ans": ["28.75"], "norm": "num"}, {"kind": "xw", "ref": "=IF(B2=C2,\"Same\",\"Different\")", "table": 2, "each": true, "maxFuncs": 1, "forbidOps": ["+", "-", "*", "/", "^"]}, {"kind": "xw", "ref": "=IF(C2=\"small\",\"x\",IF(B2=\"green\",IF(D2>=100,\"x\",\"\"),\"\"))", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=SUM(SUMIF(C2:C14,\"Tablet\",D2:D14),COUNTIF(D2:D14,\">500\"))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "ans", "ans": ["12"], "norm": "ws"}, {"kind": "ans", "ans": ["selected=find(mat<3|mat>14)", "selected=find(mat>14|mat<3)", "selected=find((mat<3)|(mat>14))", "selected=find((mat>14)|(mat<3))", "selected=mat<3|mat>14", "selected=mat>14|mat<3"], "norm": "code"}, {"kind": "ans", "ans": ["2*=2\n4*2*=6\n6*4*2*=12"], "norm": "out"}, {"kind": "ans", "ans": ["02\n1"], "norm": "out"}];
+var QS = [{"kind": "ans", "ans": ["1B.2(E147A)"], "norm": "rep"}, {"kind": "ans", "ans": ["33.1341"], "norm": "bits_frac"}, {"kind": "ans", "ans": ["46.25"], "norm": "num"}, {"kind": "xw", "ref": "=IF(B2=\"green\",IF(C2=\"medium\",\"x\",\"\"),\"\")", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 2}}, {"kind": "xw", "ref": "=IF(C2=\"small\",\"x\",IF(B2=\"red\",IF(D2>100,\"x\",\"\"),\"\"))", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=AVERAGE(SUMIF(C2:C14,\"Phone\",D2:D14),COUNTIF(C2:C14,\"Phone\"))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "ans", "ans": ["3"], "norm": "ws"}, {"kind": "ans", "ans": ["selected=find(mod(mat,8)==7)", "selected=find(7==mod(mat,8))", "selected=mod(mat,8)==7", "selected=7==mod(mat,8)"], "norm": "code"}, {"kind": "ans", "ans": ["1=1\n2*=2\n3*1=4\n4*2*=6\n5*3*1=9"], "norm": "out"}, {"kind": "ans", "ans": ["02"], "norm": "out"}, {"kind": "ans", "ans": ["0.2"], "norm": "num"}, {"kind": "ans", "ans": ["39.3125"], "norm": "num"}, {"kind": "ans", "ans": ["-21"], "norm": "num"}, {"kind": "xw", "ref": "=IF(COUNTIF(B2:D2,\">=70\")>=2,\"Pass\",\"Fail\")", "table": 3, "each": true, "forbid": ["AND", "OR", "NOT"], "maxFuncs": 2}, {"kind": "xw", "ref": "=SUMIF(A2:A9,\"Lime\",E2:E9)/COUNTIF(A2:A9,\"Lime\")", "table": 4, "each": false, "forbid": ["AVERAGE", "AVERAGEIF", "AVERAGEIFS"], "maxFuncs": 2}, {"kind": "ans", "ans": ["70"], "norm": "num"}, {"kind": "ans", "ans": ["1    1    2   26"], "norm": "ws"}, {"kind": "ans", "ans": ["forj=i-1:-1:1", "for(j=i-1:-1:1)"], "norm": "code"}, {"kind": "ans", "ans": ["4 4 3"], "norm": "ws"}, {"kind": "ans", "ans": ["0 3 25"], "norm": "out"}, {"kind": "ans", "ans": ["2A.(9)"], "norm": "rep"}, {"kind": "ans", "ans": ["E94"], "norm": "bits"}, {"kind": "ans", "ans": ["-128"], "norm": "num"}, {"kind": "xw", "ref": "=IF(MIN(B2:D2)>50,\"OK\",\"No\")", "table": 3, "each": true, "forbid": ["AND", "OR", "NOT", "COUNTIF", "COUNTIFS"], "maxFuncs": 2, "forbidOps": ["+", "-", "*", "/", "^"]}, {"kind": "xw", "ref": "=SUMIF(C2:C14,\"<>Phone\",D2:D14)", "table": 1, "each": false, "maxFuncs": 1, "noops": true}, {"kind": "xw", "ref": "=IF(D2>=100,IF(B2=\"green\",\"x\",IF(B2=\"blue\",\"x\",\"\")),\"\")", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "ans", "ans": ["3 9 15"], "norm": "ws"}, {"kind": "ans", "ans": ["selected=find(mat>mean(mat(:)))", "selected=find(mean(mat(:))<mat)", "selected=mat>mean(mat(:))", "selected=mean(mat(:))<mat"], "norm": "code"}, {"kind": "ans", "ans": ["10001\n10010\n01100"], "norm": "out"}, {"kind": "ans", "ans": ["12"], "norm": "out"}, {"kind": "ans", "ans": ["8"], "norm": "num"}, {"kind": "ans", "ans": ["16.8"], "norm": "bits"}, {"kind": "ans", "ans": ["37"], "norm": "num"}, {"kind": "xw", "ref": "=AVERAGE(LARGE(B2:D2,1),LARGE(B2:D2,2))", "table": 3, "each": true, "forbid": ["MIN"], "maxFuncs": 3, "noops": true}, {"kind": "xw", "ref": "=COUNTIF(B2:B6,\">\"&B6)", "table": 3, "each": false, "noNumbers": true, "maxFuncs": 1}, {"kind": "ans", "ans": ["250"], "norm": "num"}, {"kind": "ans", "ans": ["1   3   5"], "norm": "ws"}, {"kind": "ans", "ans": ["a(a<0)=0", "a(find(a<0))=0", "a=max(a,0)", "a=a.*(a>0)", "a=a.*(a>=0)"], "norm": "code"}, {"kind": "ans", "ans": ["1=1\n2*=3\n3*1=7\n4*2*=13"], "norm": "out"}, {"kind": "ans", "ans": ["320-3"], "norm": "out"}, {"kind": "ans", "ans": ["1F.(147AE)"], "norm": "rep"}, {"kind": "ans", "ans": ["76.5"], "norm": "bits"}, {"kind": "ans", "ans": ["C0C80000"], "norm": "bits_width"}, {"kind": "xw", "ref": "=LARGE(B2:D2,2)", "table": 3, "each": true, "forbid": ["MEDIAN", "IF"], "maxFuncs": 1, "noops": true}, {"kind": "xw", "ref": "=IF(INT(D2/30)=D2/30,\"Yes\",\"No\")", "table": 0, "each": true, "forbid": ["MOD"], "maxFuncs": 2}, {"kind": "xw", "ref": "=SUM(LARGE(D2:D14,1),LARGE(D2:D14,2))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "ans", "ans": ["9   8   7"], "norm": "ws"}, {"kind": "ans", "ans": ["a(:,[1,end])=a(:,[end,1])", "a(:,[1end])=a(:,[end1])", "a(:,[end,1])=a(:,[1,end])", "a(:,[end1])=a(:,[1end])"], "norm": "code"}, {"kind": "ans", "ans": ["14"], "norm": "num"}, {"kind": "ans", "ans": ["1202"], "norm": "out"}];
 function norm(s, mode) {
   s = String(s).replace(/\r/g, "").replace(/[−–]/g, "-").replace(/[“”„]/g, '"').replace(/[‘’]/g, "'");
   if (mode === "out") {
@@ -982,7 +928,6 @@ function same(a, b, mode) {
     return Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(y));
   return x === y;
 }
-var SERVER = location.protocol.indexOf("http") === 0 ? "" : "http://127.0.0.1:8765";
 var N = QS.length;
 function score() {
   var ok = document.querySelectorAll(".q.ok").length, bad = document.querySelectorAll(".q.bad").length;
@@ -997,7 +942,7 @@ function check(i) {
   if (q.kind === "xw") {
     var r = gradeExcel(q, v, XT, XV);
     res.innerHTML = '<div class="out"><span class="msg">' + (r.ok ? "Correct: " : "Wrong: ") + E(r.msg) + "</span>" +
-      (r.val !== undefined && r.val !== null ? '<div class="small">Your formula on the visible table: <code>' + E(r.val) + "</code></div>" : "") + "</div>";
+      (r.val !== undefined && r.val !== null ? '<div class="small">Result: <code>' + E(r.val) + "</code></div>" : "") + "</div>";
     return mark(i, r.ok);
   }
   if (q.kind === "code") return runCode(i, v);
@@ -1009,8 +954,8 @@ function runCode(i, code) {
   var res = document.getElementById("res" + i);
   document.getElementById("sol" + i).classList.add("open");
   res.innerHTML = '<div class="out">' +
-    '<div class="row"><button class="main" onclick="mark(' + i + ', true); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Correct</span>\'">Doğru Yaptım</button>' +
-    '<button onclick="mark(' + i + ', false); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Tekrar Bakacağım</span>\'">Tekrar Bakacağım</button></div></div>';
+    '<div class="row"><button class="main" onclick="mark(' + i + ', true); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Correct</span>\'">Doğru</button>' +
+    '<button onclick="mark(' + i + ', false); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Wrong</span>\'">Yanlış</button></div></div>';
 }
 function sol(i) { document.getElementById("sol" + i).classList.toggle("open"); }
 document.addEventListener("keydown", function (e) {
@@ -1025,7 +970,6 @@ function toggleTables() { var p = document.getElementById("tpanel"); if (p) p.cl
 score();
 </script>
 <script id="pcq-persist">
-/* İlerleme kaydı: cevaplar ve doğru/yanlış durumu tarayıcıda (localStorage) saklanır. */
 (function () {
   var KEY = "pcq:" + (location.pathname.split("/").pop() || "set");
   function qkey(box) {
@@ -1062,7 +1006,7 @@ score();
     if (d.s) {
       box.classList.add(d.s);
       if (res) {
-        var txt = d.s === "ok" ? "Correct (saved)" : "Wrong (saved)";
+        var txt = d.s === "ok" ? "Correct" : "Wrong";
         if (res.tagName === "SPAN") res.textContent = txt;
         else res.innerHTML = '<span class="res">' + txt + "</span>";
       }
@@ -1078,7 +1022,7 @@ score();
   window.addEventListener("beforeunload", saveAll);
 
   window.resetAll = function () {
-    if (!confirm("Bu setteki TÜM cevaplar ve ilerleme silinsin mi?\nClear all answers and saved progress for this set?")) return;
+    if (!confirm("Bu setteki tüm cevaplar ve ilerleme silinsin mi?")) return;
     saving = true;
     for (var i = 0; i < N; i++) {
       var q = (typeof QS !== "undefined") ? QS[i] : {};
