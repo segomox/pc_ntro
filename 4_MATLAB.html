@@ -468,7 +468,7 @@ disp(A)</pre><textarea class="ans" id="in26" spellcheck="false" placeholder="Typ
 <div class="q" id="q27"><p class="qt"><span class="num">28.</span>A matrix <code>mat</code> is given. Sort the elements on its <b>main diagonal in ascending order</b> (other elements unchanged) <b>without using <code>sort</code></b>, then <code>disp(mat)</code>.</p><div class="ex">Example — with <code>mat = [5 1 2; 3 9 4; 6 7 1];</code> output:<pre>   1   1   2
    3   5   4
    6   7   9</pre></div><textarea class="code" id="in27" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn27" onclick="check(27)">Run tests</button><button onclick="sol(27)">Show solution</button></div>
+<div class="row"><button class="main" id="btn27" onclick="check(27)">Çözümü Göster</button><button onclick="sol(27)">Show solution</button></div>
 <div id="res27"></div><div class="sol" id="sol27"><div>Model solution:</div><pre>x = [];
 for r = 1:min(size(mat)), x(r) = mat(r,r); end
 for m = 1:length(x)
@@ -481,7 +481,7 @@ end
 for r = 1:length(x), mat(r,r) = x(r); end
 disp(mat)</pre><div>Köşegen elemanları vektöre alınıp takasla sıralanır ve geri yazılır.</div></div></div>
 <div class="q" id="q28"><p class="qt"><span class="num">29.</span>A row vector <code>X</code> is given. For each distinct value, in order of first appearance, print how many times it occurs: <code>8 occurs 2 times</code>.</p><div class="ex">Example — <code>X = [5 5 5];</code> → <code>5 occurs 3 times</code></div><textarea class="code" id="in28" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn28" onclick="check(28)">Run tests</button><button onclick="sol(28)">Show solution</button></div>
+<div class="row"><button class="main" id="btn28" onclick="check(28)">Çözümü Göster</button><button onclick="sol(28)">Show solution</button></div>
 <div id="res28"></div><div class="sol" id="sol28"><div>Model solution:</div><pre>done = zeros(1, length(X));
 for i = 1:length(X)
     if done(i) == 0
@@ -493,7 +493,7 @@ for i = 1:length(X)
     end
 end</pre><div>Sayılan indeksler işaretlenerek tekrar yazdırılması önlenir.</div></div></div>
 <div class="q" id="q29"><p class="qt"><span class="num">30.</span>A matrix <code>A</code> is given. Interchange its <b>first and last rows</b> using <b>only nested <code>while</code> loops</b> (no <code>for</code>, no <code>:</code>), then <code>disp(A)</code>.</p><textarea class="code" id="in29" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn29" onclick="check(29)">Run tests</button><button onclick="sol(29)">Show solution</button></div>
+<div class="row"><button class="main" id="btn29" onclick="check(29)">Çözümü Göster</button><button onclick="sol(29)">Show solution</button></div>
 <div id="res29"></div><div class="sol" id="sol29"><div>Model solution:</div><pre>i = 1; j = 1;
 r = size(A, 1); c = size(A, 2);
 while (j &lt;= c)
@@ -505,7 +505,7 @@ end
 disp(A)</pre><div>Her sütundan sonra <code>i = 1</code> sıfırlanmalıdır.</div></div></div>
 <h2 class="part">Part D — Fonksiyonlar, Grafik ve Final Soruları (10)</h2>
 <div class="q" id="q30"><p class="qt"><span class="num">31.</span>Write function <code>maxnum</code> taking 4 numbers and returning the maximum using <b>only one <code>if</code></b> statement (<code>elseif</code> allowed) and <b>no <code>max</code></b>. Start with <code>function mx = maxnum(n1, n2, n3, n4)</code>.</p><textarea class="code" id="in30" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn30" onclick="check(30)">Run tests</button><button onclick="sol(30)">Show solution</button></div>
+<div class="row"><button class="main" id="btn30" onclick="check(30)">Çözümü Göster</button><button onclick="sol(30)">Show solution</button></div>
 <div id="res30"></div><div class="sol" id="sol30"><div>Model solution:</div><pre>function mx = maxnum(n1, n2, n3, n4)
 if (n1 &gt;= n2 &amp;&amp; n1 &gt;= n3 &amp;&amp; n1 &gt;= n4)
     mx = n1;
@@ -518,20 +518,20 @@ else
 end
 end</pre><div>Eşitlik durumları için <code>&gt;=</code> kullanılır.</div></div></div>
 <div class="q" id="q31"><p class="qt"><span class="num">32.</span>Write function <code>quadratic</code> returning the two roots of a·x²+b·x+c=0 using <code>x1</code>, <code>x2</code>, and <code>dc</code>. Start with <code>function [x1, x2] = quadratic(a, b, c)</code>.</p><textarea class="code" id="in31" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn31" onclick="check(31)">Run tests</button><button onclick="sol(31)">Show solution</button></div>
+<div class="row"><button class="main" id="btn31" onclick="check(31)">Çözümü Göster</button><button onclick="sol(31)">Show solution</button></div>
 <div id="res31"></div><div class="sol" id="sol31"><div>Model solution:</div><pre>function [x1, x2] = quadratic(a, b, c)
 dc = sqrt(b^2 - 4*a*c);
 x1 = (-b + dc) / (2*a);
 x2 = (-b - dc) / (2*a);
 end</pre><div>Paydada <code>(2*a)</code> parantezi zorunludur.</div></div></div>
 <div class="q" id="q32"><p class="qt"><span class="num">33.</span>Write function <code>Fact</code> returning <code>numx!</code> using only a <code>for</code> loop (no <code>factorial</code> or <code>prod</code>). Start with <code>function prd = Fact(numx)</code>.</p><textarea class="code" id="in32" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn32" onclick="check(32)">Run tests</button><button onclick="sol(32)">Show solution</button></div>
+<div class="row"><button class="main" id="btn32" onclick="check(32)">Çözümü Göster</button><button onclick="sol(32)">Show solution</button></div>
 <div id="res32"></div><div class="sol" id="sol32"><div>Model solution:</div><pre>function prd = Fact(numx)
 prd = 1;
 for i = 1:numx, prd = prd * i; end
 end</pre><div><code>prd = 1</code> ile başlar; 0! = 1 doğru çıkar.</div></div></div>
 <div class="q" id="q33"><p class="qt"><span class="num">34.</span>Given <code>T</code>, sum a<sub>i</sub> = √(2i−1), i=1,2,… until the sum exceeds <code>T</code> using a <code>while</code> loop (no <code>sum</code>). Print <code>The Sum of The Elements is %.2f</code>.</p><textarea class="code" id="in33" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn33" onclick="check(33)">Run tests</button><button onclick="sol(33)">Show solution</button></div>
+<div class="row"><button class="main" id="btn33" onclick="check(33)">Çözümü Göster</button><button onclick="sol(33)">Show solution</button></div>
 <div id="res33"></div><div class="sol" id="sol33"><div>Model solution:</div><pre>S = 0; i = 1;
 while S &lt;= T
     S = S + sqrt(2*i - 1);
@@ -539,12 +539,12 @@ while S &lt;= T
 end
 fprintf(&#x27;The Sum of The Elements is %.2f\n&#x27;, S);</pre><div>Toplam eşiği aşınca döngü durur.</div></div></div>
 <div class="q" id="q34"><p class="qt"><span class="num">35.</span>Plot sin(θ) for θ = 0° to 360° in steps of 30° with dashed line, circle markers, blue color (<code>'--ob'</code>), and x-ticks <code>0:30:360</code> using <code>set(gca, ...)</code>.</p><textarea class="code" id="in34" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn34" onclick="check(34)">Run tests</button><button onclick="sol(34)">Show solution</button></div>
+<div class="row"><button class="main" id="btn34" onclick="check(34)">Çözümü Göster</button><button onclick="sol(34)">Show solution</button></div>
 <div id="res34"></div><div class="sol" id="sol34"><div>Model solution:</div><pre>theta = 0:30:360;
 plot(theta, sin(theta*pi/180), &#x27;--ob&#x27;);
 set(gca, &#x27;XTick&#x27;, 0:30:360);</pre><div><code>sin</code> radyan beklediği için <code>*pi/180</code> ile çevrilir.</div></div></div>
 <div class="q" id="q35"><p class="qt"><span class="num">36.</span>Using <code>subplot</code>, draw sin(x) on top and cos(x) on bottom for x = 0 to 2π with 50 points (<code>linspace</code>) and <code>xticks([0 pi/2 pi 3*pi/2 2*pi])</code> on both.</p><textarea class="code" id="in35" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn35" onclick="check(35)">Run tests</button><button onclick="sol(35)">Show solution</button></div>
+<div class="row"><button class="main" id="btn35" onclick="check(35)">Çözümü Göster</button><button onclick="sol(35)">Show solution</button></div>
 <div id="res35"></div><div class="sol" id="sol35"><div>Model solution:</div><pre>x = linspace(0, 2*pi, 50);
 subplot(2,1,1); plot(x, sin(x)); xticks([0 pi/2 pi 3*pi/2 2*pi]);
 subplot(2,1,2); plot(x, cos(x)); xticks([0 pi/2 pi 3*pi/2 2*pi]);</pre><div>Alt alta iki grafik için <code>subplot(2,1,1)</code> ve <code>subplot(2,1,2)</code>.</div></div></div>
@@ -656,7 +656,6 @@ function same(a, b, mode) {
     return Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(y));
   return x === y;
 }
-var SERVER = location.protocol.indexOf("http") === 0 ? "" : "http://127.0.0.1:8765";
 var N = QS.length;
 function score() {
   var ok = document.querySelectorAll(".q.ok").length, bad = document.querySelectorAll(".q.bad").length;
@@ -687,31 +686,11 @@ function check(i) {
   mark(i, good);
 }
 function runCode(i, code) {
-  var q = QS[i], res = document.getElementById("res" + i), btn = document.getElementById("btn" + i);
-  btn.disabled = true; res.innerHTML = '<div class="out small">Running tests...</div>';
-  fetch(SERVER + "/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ qid: q.qid, code: code }) })
-    .then(function (r) { return r.json(); })
-    .then(function (r) {
-      btn.disabled = false;
-      if (r.error) { res.innerHTML = '<div class="out warn">' + E(r.error) + "</div>"; return; }
-      var h = '<div class="out">';
-      var passed = (r.results || []).filter(function (t) { return t.passed; }).length, total = (r.results || []).length;
-      if (r.compile_error) h += '<div class="msg">Compile error</div><pre>' + E(r.compile_error) + "</pre>";
-      else h += '<div class="msg">' + (r.ok ? "All " + total + " tests passed" : passed + " / " + total + " tests passed") + "</div>";
-      if (r.violations && r.violations.length) h += '<div class="warn">Rule check: ' + E(r.violations.join("; ")) + "</div>";
-      (r.results || []).forEach(function (t, k) {
-        h += '<div class="tr ' + (t.passed ? "p" : "f") + '"><b>Test ' + (k + 1) + (t.passed ? " (OK)" : " (Fail)") + "</b>" +
-          (t.input ? ' <span class="small">input: <code>' + E(t.input) + "</code></span>" : "") +
-          (t.passed ? "" : '<div class="cols"><div><div class="small">expected</div><pre>' + E(t.expected) +
-            '</pre></div><div><div class="small">your output</div><pre>' + E(t.got || "(nothing)") + "</pre></div></div>") + "</div>";
-      });
-      res.innerHTML = h + "</div>";
-      mark(i, !!r.ok);
-    })
-    .catch(function () {
-      btn.disabled = false;
-      res.innerHTML = '<div class="out warn">Local test server is not running.</div>';
-    });
+  var res = document.getElementById("res" + i);
+  document.getElementById("sol" + i).classList.add("open");
+  res.innerHTML = '<div class="out">' +
+    '<div class="row"><button class="main" onclick="mark(' + i + ', true); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Correct</span>\'">Doğru</button>' +
+    '<button onclick="mark(' + i + ', false); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Wrong</span>\'">Yanlış</button></div></div>';
 }
 function sol(i) { document.getElementById("sol" + i).classList.toggle("open"); }
 document.addEventListener("keydown", function (e) {

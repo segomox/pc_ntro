@@ -974,7 +974,7 @@ score();
   var KEY = "pcq:" + (location.pathname.split("/").pop() || "set");
   function qkey(box) {
     var qt = box.querySelector(".qt");
-    return qt ? qt.textContent.replace(/\s+/g, " ").trim().slice(0, 120) : box.id;
+    return box.id + ":" + (qt ? qt.textContent.replace(/\s+/g, " ").trim().slice(0, 100) : "");
   }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   var saving = false;
