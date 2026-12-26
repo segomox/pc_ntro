@@ -1,34 +1,27 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PC Intro</title><style>
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>PC Intro — Soru Setleri</title><style>
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;max-width:860px;margin:0 auto;padding:0 18px 80px;color:#1d1d1f;background:#fff;line-height:1.5}
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:12px 0 10px;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 h1{font-size:20px;margin:0;flex:1}
-h2{font-size:16px;margin:24px 0 8px;color:#1f4e79;border-bottom:2px solid #1f4e79;padding-bottom:3px}
 button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid #bbb;background:#f6f6f6;border-radius:5px;cursor:pointer}
 button:hover{background:#ececec}
 a.set{display:block;border:1px solid #ddd;border-radius:6px;padding:12px 16px;margin:10px 0;text-decoration:none;color:#1d1d1f}
 a.set:hover{background:#f4f8fc}
 a.set.featured{border-left:5px solid #1f4e79;background:#f7fbff}
-a.set.pdf{border-left:5px solid #2e8b57;background:#f8fcf9}
 .small{font-size:12.5px;color:#666}
-</style></head><body>
-<header><h1>PC Intro</h1><button onclick="resetEverything()">Sıfırla</button></header>
-<h2>Soru Setleri</h2>
+#srv{margin-top:18px}</style></head><body>
+<header><h1>PC Intro — Soru Setleri</h1><button onclick="resetEverything()">Sıfırla</button></header>
 <a class="set featured" href="Sinav_Provasi.html"><b>Tam Sınav Provası (5 Deneme Seti)</b> <span class="small">— 50 soru</span></a>
 <a class="set" href="1_Binary.html"><b>1. Taban Çevirme ve Binary</b> <span class="small">— 44 soru</span></a>
 <a class="set" href="3_Excel.html"><b>2. Excel</b> <span class="small">— 38 soru</span></a>
-<a class="set" href="4_MATLAB.html"><b>3. MATLAB</b> <span class="small">— 36 soru</span></a>
+<a class="set" href="4_MATLAB.html"><b>3. MATLAB</b> <span class="small">— 40 soru</span></a>
 <a class="set" href="2_Algoritma.html"><b>4. Algoritma ve Sözde Kod</b> <span class="small">— 32 soru</span></a>
 <a class="set" href="5_C.html"><b>5. C Programlama</b> <span class="small">— 36 soru</span></a>
-<h2>Konu Anlatımı</h2>
-<a class="set pdf" href="konu/1_Binary_ve_Veri_Gosterimi.pdf" target="_blank"><b>1. Binary ve Veri Gösterimi</b> <span class="small">— PDF</span></a>
-<a class="set pdf" href="konu/2_Excel.pdf" target="_blank"><b>2. Microsoft Excel</b> <span class="small">— PDF</span></a>
-<a class="set pdf" href="konu/3_Algoritma_ve_Akis_Semasi.pdf" target="_blank"><b>3. Algoritma ve Akış Şeması</b> <span class="small">— PDF</span></a>
-<a class="set pdf" href="konu/4_MATLAB.pdf" target="_blank"><b>4. MATLAB</b> <span class="small">— PDF</span></a>
-<a class="set pdf" href="konu/5_C_Programlama.pdf" target="_blank"><b>5. C Programlama</b> <span class="small">— PDF</span></a>
+<p id="srv" class="small"></p>
+<script>fetch((location.protocol.indexOf("http")===0?"":"http://127.0.0.1:8765")+"/ping").then(function(){document.getElementById("srv").innerHTML="Sunucu: <b style='color:#2e8b57'>çalışıyor</b>"}).catch(function(){document.getElementById("srv").innerHTML="Sunucu: <b style='color:#c0392b'>kapalı</b> (<code>baslat.sh</code>)"});</script>
 <script id="pcq-index">
 (function () {
-  document.querySelectorAll("a.set:not(.pdf)").forEach(function (a) {
+  document.querySelectorAll("a.set").forEach(function (a) {
     var key = "pcq:" + a.getAttribute("href"), sum = null;
     try { sum = JSON.parse(localStorage.getItem(key + ":sum")); } catch (e) {}
     var sp = document.createElement("span"); sp.className = "small"; sp.style.float = "right";

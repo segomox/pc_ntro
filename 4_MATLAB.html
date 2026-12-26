@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PC Intro — MATLAB (17 write + 19 output)</title><style>
+<title>PC Intro — MATLAB (12 MC + 19 output + 9 write)</title><style>
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;max-width:860px;margin:0 auto;padding:0 18px 80px;color:#1d1d1f;background:#fff;line-height:1.5}
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:12px 0 10px;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -52,8 +52,17 @@ textarea.code.blank{min-height:48px}
 .tabs button.active{background:#1f4e79;color:#fff;border-color:#1f4e79}
 .exam-pane{display:none}
 .exam-pane.active{display:block}
+
+.opts{display:flex;flex-direction:column;gap:6px;margin:8px 0 10px}
+label.opt{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;border:1px solid #dcdcdc;border-radius:5px;cursor:pointer;background:#fafafa}
+label.opt:hover{background:#f0f5fa;border-color:#9bb7d4}
+label.opt:has(input:checked){background:#e8f1fb;border-color:#1f4e79}
+label.opt input[type=radio]{margin-top:4px;flex-shrink:0}
+label.opt .okey{font-weight:700;color:#1f4e79;min-width:18px;flex-shrink:0}
+label.opt code{background:transparent;padding:0;font-size:13.5px}
+label.opt pre{margin:0;padding:0;border:none;background:transparent;font-size:12.8px;line-height:1.38;white-space:pre-wrap}
 </style></head><body>
-<header><h1>PC Intro — MATLAB (17 write + 19 output)</h1><a href="index.html" style="font-size:14px">Ana Sayfa</a><span id="score"></span><button onclick="resetAll()">Sıfırla</button></header>
+<header><h1>PC Intro — MATLAB (12 MC + 19 output + 9 write)</h1><a href="index.html" style="font-size:14px">Ana Sayfa</a><span id="score"></span><button onclick="resetAll()">Sıfırla</button></header>
 <h2 class="part">Part A — Matris Dilimleme, İndeksleme ve Şaşırtmalı Çıktılar (10)</h2>
 <div class="q" id="q0"><p class="qt"><span class="num">1.</span>What is displayed?</p><pre>A = [49 23 18 64 52;
      14 87 35 41 29;
@@ -132,56 +141,57 @@ disp(A(A(1, :)))</pre><input class="ans" id="in9" autocomplete="off" spellcheck=
 <div class="row"><button class="main" id="btn9" onclick="check(9)">Check</button><button onclick="sol(9)">Show solution</button></div>
 <div id="res9"></div>
 <div class="sol" id="sol9"><div>Answer:</div><b>1   3   5</b><div><code>A(:)</code> sütun sırasıyla <code>[3; 2; 1; 6; 5; 4]</code>'tür. <code>A(1,:) = [3 1 5]</code> doğrusal indeks olarak kullanılınca 3., 1. ve 5. elemanlar seçilir: <b>1 3 5</b>.</div></div></div>
-<h2 class="part">Part B — Tek Satır Boşluk Doldurma (8)</h2>
-<div class="q" id="q10"><p class="qt"><span class="num">11.</span>Fill in the single missing line so that the output is <b>29</b> (select elements whose remainder modulo 8 is 7 using <code>find</code> and <code>mod</code>).</p><pre>mat = [ceil(-2.5:3:8);
+<h2 class="part">Part B — Çoktan Seçmeli: Boşluk Doldurma ve Hata Avı (12)</h2>
+<div class="q" id="q10"><p class="qt"><span class="num">11.</span>Which of the following lines should replace <code>..........................</code> so that the program selects elements whose remainder when divided by 8 is 7 and displays <b>29</b>?</p><pre>mat = [ceil(-2.5:3:8);
        floor(3.7:2:10.2);
        ones(1,4).*(5:5:20)];
 ..........................
 sumselected = sum(mat(selected));
-fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in10" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+fprintf(&#x27;%d&#x27;, sumselected)</pre><div class="opts" id="opts10"><label class="opt"><input type="radio" name="mc10" value="a"><span class="okey">a)</span><code>selected = find(mod(8, mat) == 7);</code></label><label class="opt"><input type="radio" name="mc10" value="b"><span class="okey">b)</span><code>selected = mat(mod(mat, 8) == 7);</code></label><label class="opt"><input type="radio" name="mc10" value="c"><span class="okey">c)</span><code>selected = find(mod(mat, 8) == 7);</code></label><label class="opt"><input type="radio" name="mc10" value="d"><span class="okey">d)</span><code>selected = find(mod(mat, 7) == 8);</code></label><label class="opt"><input type="radio" name="mc10" value="e"><span class="okey">e)</span><code>selected = sum(find(mod(mat, 8) == 7));</code></label></div>
 <div class="row"><button class="main" id="btn10" onclick="check(10)">Check</button><button onclick="sol(10)">Show solution</button></div>
-<div id="res10"></div><div class="sol" id="sol10"><div>Model solution:</div><pre>selected = find(mod(mat, 8) == 7);</pre><div><code>mat = [-2 1 4 7; 3 5 7 9; 5 10 15 20]</code>. 8'e bölümünden kalanı 7 olanlar <code>7, 7, 15</code> → toplam <b>29</b>.</div></div></div>
-<div class="q" id="q11"><p class="qt"><span class="num">12.</span>Fill in the single missing line so that the output is <b>20</b> (select <b>even</b> elements strictly <b>greater than 6</b>).</p><pre>mat = [ceil(-1.5:3:8);
+<div id="res10"></div><div class="sol" id="sol10"><div>Answer: c) <code>selected = find(mod(mat, 8) == 7);</code></div><div><code>mat = [-2 1 4 7; 3 5 7 9; 5 10 15 20]</code>. (a) argüman sırası ters; (b) indeks yerine değerleri döndürdüğü için <code>mat([7 7 15])</code> sınır dışı hatası verir; (d) bölen ve kalan yer değiştirmiş (0); (e) indeksleri toplayıp tek indeks (27) yapar. Doğru: <b>c</b> (7 + 7 + 15 = <b>29</b>).</div></div></div>
+<div class="q" id="q11"><p class="qt"><span class="num">12.</span>Which of the following lines should replace <code>..........................</code> so that the program selects <b>even</b> elements strictly <b>greater than 6</b> and displays <b>20</b>?</p><pre>mat = [ceil(-1.5:3:8);
        floor(5.9:2:12.5);
        ones(1,4).*(3:3:12)];
 ..........................
 sumselected = sum(mat(selected));
-fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in11" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+fprintf(&#x27;%d&#x27;, sumselected)</pre><div class="opts" id="opts11"><label class="opt"><input type="radio" name="mc11" value="a"><span class="okey">a)</span><code>selected = find(mod(mat, 2) == 0 &amp;&amp; mat &gt; 6);</code></label><label class="opt"><input type="radio" name="mc11" value="b"><span class="okey">b)</span><code>selected = find(mod(mat, 2) == 0 &amp; mat &gt;= 6);</code></label><label class="opt"><input type="radio" name="mc11" value="c"><span class="okey">c)</span><code>selected = find(mod(mat, 2) == 0 | mat &gt; 6);</code></label><label class="opt"><input type="radio" name="mc11" value="d"><span class="okey">d)</span><code>selected = mat(mod(mat, 2) == 0 &amp; mat &gt; 6);</code></label><label class="opt"><input type="radio" name="mc11" value="e"><span class="okey">e)</span><code>selected = find(mod(mat, 2) == 0 &amp; mat &gt; 6);</code></label></div>
 <div class="row"><button class="main" id="btn11" onclick="check(11)">Check</button><button onclick="sol(11)">Show solution</button></div>
-<div id="res11"></div><div class="sol" id="sol11"><div>Model solution:</div><pre>selected = find(mod(mat, 2) == 0 &amp; mat &gt; 6);</pre><div>Matris koşullarında eleman-eleman VE için tek <code>&amp;</code> kullanılır: <code>selected = find(mod(mat, 2) == 0 &amp; mat &gt; 6);</code> → <b>20</b>.</div></div></div>
-<div class="q" id="q12"><p class="qt"><span class="num">13.</span>Fill in the single missing line to select all elements strictly greater than the <b>overall average of all elements in <code>mat</code></b> (output: <b>24</b>).</p><pre>mat = [2 10 4;
-       6 14 2];
+<div id="res11"></div><div class="sol" id="sol11"><div>Answer: e) <code>selected = find(mod(mat, 2) == 0 &amp; mat &gt; 6);</code></div><div>(a) matrislerde <code>&amp;&amp;</code> yerine eleman-eleman <code>&amp;</code> gerekir; (b) <code>&gt;= 6</code> olduğu için 6'yı da alır (26); (c) <code>|</code> VEYA yapar (64); (d) değerleri indeks gibi kullanır (21). Doğru: <b>e</b> (8 + 12 = <b>20</b>).</div></div></div>
+<div class="q" id="q12"><p class="qt"><span class="num">13.</span>Which of the following lines should replace <code>..........................</code> to select all elements strictly greater than the <b>overall average of all elements in <code>mat</code></b> so that the output is <b>24</b>?</p><pre>mat = [2 10 7;
+       7 14 2];
 ..........................
 sumselected = sum(mat(selected));
-fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in12" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+fprintf(&#x27;%d&#x27;, sumselected)</pre><div class="opts" id="opts12"><label class="opt"><input type="radio" name="mc12" value="a"><span class="okey">a)</span><code>selected = find(mat &gt; mean(mat));</code></label><label class="opt"><input type="radio" name="mc12" value="b"><span class="okey">b)</span><code>selected = find(mat &gt; mean(mat(:)));</code></label><label class="opt"><input type="radio" name="mc12" value="c"><span class="okey">c)</span><code>selected = find(mat &gt;= mean(mat(:)));</code></label><label class="opt"><input type="radio" name="mc12" value="d"><span class="okey">d)</span><code>selected = find(mat &gt; mean(mat, 2));</code></label><label class="opt"><input type="radio" name="mc12" value="e"><span class="okey">e)</span><code>selected = mat(mat &gt; mean(mat(:)));</code></label></div>
 <div class="row"><button class="main" id="btn12" onclick="check(12)">Check</button><button onclick="sol(12)">Show solution</button></div>
-<div id="res12"></div><div class="sol" id="sol12"><div>Model solution:</div><pre>selected = find(mat &gt; mean(mat(:)));</pre><div>Tuzak: <code>mean(mat)</code> sütun ortalamalarını verir! Tüm matrisin ortalaması için <code>mean(mat(:))</code> yazılmalıdır → 10 + 14 = <b>24</b>.</div></div></div>
-<div class="q" id="q13"><p class="qt"><span class="num">14.</span>Fill in the single missing line to replace <b>all negative elements</b> of <code>A</code> with <code>0</code> (without loops), so that <code>sum(A(:))</code> prints <b>26</b>.</p><pre>A = [4 -3 7;
+<div id="res12"></div><div class="sol" id="sol12"><div>Answer: b) <code>selected = find(mat &gt; mean(mat(:)));</code></div><div>Genel ortalama <code>42/6 = 7</code>. (a) <code>mean(mat)</code> sütun ortalamalarını (<code>[4.5 12 4.5]</code>) alır → 28; (c) <code>&gt;=</code> iki tane 7'yi de ekler → 38; (d) satır ortalamaları → 31; (e) değerleri (10, 14) indeks olarak kullanıp hata verir. Doğru: <b>b</b> (10 + 14 = <b>24</b>).</div></div></div>
+<div class="q" id="q13"><p class="qt"><span class="num">14.</span>Which of the following lines replaces <b>all negative elements</b> of <code>A</code> with <code>0</code> (preserving the 3×3 matrix shape) so that the output is <b>3 3 26</b>?</p><pre>A = [4 -3 7;
     -2  5 -6;
      1 -8 9];
 ..........................
-fprintf(&#x27;%d&#x27;, sum(A(:)))</pre><textarea class="code blank" id="in13" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+fprintf(&#x27;%d %d %d&#x27;, size(A,1), size(A,2), sum(A(:)))</pre><div class="opts" id="opts13"><label class="opt"><input type="radio" name="mc13" value="a"><span class="okey">a)</span><code>A(find(A) &lt; 0) = 0;</code></label><label class="opt"><input type="radio" name="mc13" value="b"><span class="okey">b)</span><code>A(A &lt; 0) == 0;</code></label><label class="opt"><input type="radio" name="mc13" value="c"><span class="okey">c)</span><code>A(A &lt; 0) = [];</code></label><label class="opt"><input type="radio" name="mc13" value="d"><span class="okey">d)</span><code>A(A &lt; 0) = 0;</code></label><label class="opt"><input type="radio" name="mc13" value="e"><span class="okey">e)</span><code>A = (A &lt; 0) * 0;</code></label></div>
 <div class="row"><button class="main" id="btn13" onclick="check(13)">Check</button><button onclick="sol(13)">Show solution</button></div>
-<div id="res13"></div><div class="sol" id="sol13"><div>Model solution:</div><pre>A(A &lt; 0) = 0;</pre><div>Mantıksal indeksleme ile tek satırda negatif elemanlar sıfırlanır: <code>A(A &lt; 0) = 0;</code>.</div></div></div>
-<div class="q" id="q14"><p class="qt"><span class="num">15.</span>Fill in the single missing line to <b>swap the first and last columns</b> of matrix <code>A</code> (for any size of <code>A</code>, without loops or temporary variables).</p><pre>A = [1 2 3 4;
+<div id="res13"></div><div class="sol" id="sol13"><div>Answer: d) <code>A(A &lt; 0) = 0;</code></div><div>(a) <code>find(A)</code> 1..9 indekslerini döndürür, hiçbiri &lt; 0 değildir (çıktı 3 3 7); (b) atama <code>=</code> yerine karşılaştırma <code>==</code> yapıldığı için <code>A</code> değişmez; (c) negatifleri silip matrisi 1×5 vektöre düzleştirir (boyut bozulur!); (e) tüm matrisi sıfırlar. Doğru: <b>d</b>.</div></div></div>
+<div class="q" id="q14"><p class="qt"><span class="num">15.</span>Which of the following lines swaps the <b>first and last columns</b> of matrix <code>A</code> (for any size of <code>A</code>) so that <code>disp(A)</code> prints <code>[4 2 3 1; 8 6 7 5]</code>?</p><pre>A = [1 2 3 4;
      5 6 7 8];
 ..........................
-disp(A)</pre><textarea class="code blank" id="in14" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+disp(A)</pre><div class="opts" id="opts14"><label class="opt"><input type="radio" name="mc14" value="a"><span class="okey">a)</span><code>A(:, [1 end]) = A(:, [end 1]);</code></label><label class="opt"><input type="radio" name="mc14" value="b"><span class="okey">b)</span><code>A([1 end], :) = A([end 1], :);</code></label><label class="opt"><input type="radio" name="mc14" value="c"><span class="okey">c)</span><code>A(:, 1) = A(:, end); A(:, end) = A(:, 1);</code></label><label class="opt"><input type="radio" name="mc14" value="d"><span class="okey">d)</span><code>A(:, 1:end) = A(:, end:-1:1);</code></label><label class="opt"><input type="radio" name="mc14" value="e"><span class="okey">e)</span><code>A([1 end]) = A([end 1]);</code></label></div>
 <div class="row"><button class="main" id="btn14" onclick="check(14)">Check</button><button onclick="sol(14)">Show solution</button></div>
-<div id="res14"></div><div class="sol" id="sol14"><div>Model solution:</div><pre>A(:, [1 end]) = A(:, [end 1]);</pre><div>MATLAB sağ tarafı önce bütünüyle hesapladığı için geçici değişkensiz tek satırda takas yapılır: <code>A(:, [1 end]) = A(:, [end 1]);</code>.</div></div></div>
-<div class="q" id="q15"><p class="qt"><span class="num">16.</span>Fill in the single missing line so that the output is <b>35</b> (select elements strictly <b>less than 3 OR greater than 14</b>).</p><pre>mat = [ceil(-0.5:3:9);
+<div id="res14"></div><div class="sol" id="sol14"><div>Answer: a) <code>A(:, [1 end]) = A(:, [end 1]);</code></div><div>(b) ilk ve son <b>satırları</b> değiştirir; (c) geçici değişken olmadığı için 1. sütun kaybolur (<code>[4 2 3 4; 8 6 7 8]</code>); (d) tüm sütunları ters çevirir (<code>[4 3 2 1; 8 7 6 5]</code>); (e) doğrusal indeksle sadece <code>A(1,1)</code> ve <code>A(2,4)</code> elemanlarını değiştirir. Doğru: <b>a</b>.</div></div></div>
+<div class="q" id="q15"><p class="qt"><span class="num">16.</span>Which of the following lines should replace <code>..........................</code> to select elements strictly <b>less than 3 OR greater than 14</b> so that the output is <b>35</b>?</p><pre>mat = [ceil(-0.5:3:9);
        floor(4.7:3:14);
        ones(1,4).*(5:5:20)];
 ..........................
 sumselected = sum(mat(selected));
-fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in15" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+fprintf(&#x27;%d&#x27;, sumselected)</pre><div class="opts" id="opts15"><label class="opt"><input type="radio" name="mc15" value="a"><span class="okey">a)</span><code>selected = find(mat &lt; 3 || mat &gt; 14);</code></label><label class="opt"><input type="radio" name="mc15" value="b"><span class="okey">b)</span><code>selected = find(mat &lt; 3 &amp; mat &gt; 14);</code></label><label class="opt"><input type="radio" name="mc15" value="c"><span class="okey">c)</span><code>selected = find(mat &lt; 3 | mat &gt; 14);</code></label><label class="opt"><input type="radio" name="mc15" value="d"><span class="okey">d)</span><code>selected = find(mat &lt;= 3 | mat &gt;= 14);</code></label><label class="opt"><input type="radio" name="mc15" value="e"><span class="okey">e)</span><code>selected = mat(mat &lt; 3 | mat &gt; 14);</code></label></div>
 <div class="row"><button class="main" id="btn15" onclick="check(15)">Check</button><button onclick="sol(15)">Show solution</button></div>
-<div id="res15"></div><div class="sol" id="sol15"><div>Model solution:</div><pre>selected = find(mat &lt; 3 | mat &gt; 14);</pre><div>Matris VEYA operatörü tek <code>|</code> ile yazılır: <code>selected = find(mat &lt; 3 | mat &gt; 14);</code> → <b>35</b>.</div></div></div>
-<div class="q" id="q16"><p class="qt"><span class="num">17.</span>Fill in the single missing <code>for</code> loop header so that for <code>N = 5</code> the program prints:<pre>1
+<div id="res15"></div><div class="sol" id="sol15"><div>Answer: c) <code>selected = find(mat &lt; 3 | mat &gt; 14);</code></div><div><code>mat = [0 3 6 9; 4 7 10 13; 5 10 15 20]</code>. (a) matrislerde <code>||</code> değil tek <code>|</code> kullanılır; (b) <code>&amp;</code> ile koşul asla sağlanmaz (0); (d) <code>&lt;= 3</code> olduğu için 3'ü de ekler (38); (e) değerler <code>[0;15;20]</code> indeks gibi verilince <code>mat(0)</code> hatası verir. Doğru: <b>c</b> (0 + 15 + 20 = <b>35</b>).</div></div></div>
+<div class="q" id="q16"><p class="qt"><span class="num">17.</span>The MATLAB code below prints the number pattern shown. Which option identifies the missing <code>for</code> line?<pre>1
 121
 12321
 1234321
-123454321</pre></p><pre>for i = 1:N
+123454321</pre></p><pre>N = 5;
+for i = 1:N
     for j = 1:i
         fprintf(&#x27;%.0f&#x27;, j);
     end
@@ -189,10 +199,10 @@ fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in15"
         fprintf(&#x27;%.0f&#x27;, j);
     end
     fprintf(&#x27;\n&#x27;);
-end</pre><textarea class="code blank" id="in16" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+end</pre><div class="opts" id="opts16"><label class="opt"><input type="radio" name="mc16" value="a"><span class="okey">a)</span><code>for j = i-1:1:-1</code></label><label class="opt"><input type="radio" name="mc16" value="b"><span class="okey">b)</span><code>for j = i-1:-1:1</code></label><label class="opt"><input type="radio" name="mc16" value="c"><span class="okey">c)</span><code>for j = i:-1:1</code></label><label class="opt"><input type="radio" name="mc16" value="d"><span class="okey">d)</span><code>for j = 1:-1:i-1</code></label><label class="opt"><input type="radio" name="mc16" value="e"><span class="okey">e)</span><code>for j = i-1:1:1</code></label></div>
 <div class="row"><button class="main" id="btn16" onclick="check(16)">Check</button><button onclick="sol(16)">Show solution</button></div>
-<div id="res16"></div><div class="sol" id="sol16"><div>Model solution:</div><pre>for j = i-1:-1:1</pre><div>İkinci yarı <code>i-1</code>'den <code>1</code>'e <code>-1</code> adımla inmelidir: <code>for j = i-1:-1:1</code>.</div></div></div>
-<div class="q" id="q17"><p class="qt"><span class="num">18.</span>Fill in the single missing statement so that the inner loop swaps the first and last row <b>once per column</b> and exits the inner <code>while</code> loop.</p><pre>i = 1; j = 1;
+<div id="res16"></div><div class="sol" id="sol16"><div>Answer: b) <code>for j = i-1:-1:1</code></div><div>MATLAB aralık sözdizimi <code>başlangıç:adım:bitiş</code> şeklindedir. (a) adım ile bitiş yer değiştirmiş (boş döngü); (c) tepe rakamını iki kez basar (<code>1221</code>); (d) 1'den aşağı iner; (e) +1 adımla <code>i&gt;2</code> için boş kalır. Doğru: <b>b</b>.</div></div></div>
+<div class="q" id="q17"><p class="qt"><span class="num">18.</span>Which statement should replace <code>..........................</code> so that the inner loop swaps the first and last row <b>once per column</b> and exits the inner <code>while</code> loop?</p><pre>i = 1; j = 1;
 while (j &lt;= size(A,2))
     while (i &lt;= size(A,1))
         temp = A(i,j); A(i,j) = A(end,j); A(end,j) = temp;
@@ -200,26 +210,218 @@ while (j &lt;= size(A,2))
     end
     j = j + 1; i = 1;
 end
-disp(A)</pre><textarea class="code blank" id="in17" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+disp(A)</pre><div class="opts" id="opts17"><label class="opt"><input type="radio" name="mc17" value="a"><span class="okey">a)</span><code>i = i + 1;</code></label><label class="opt"><input type="radio" name="mc17" value="b"><span class="okey">b)</span><code>j = size(A,2) + 1;</code></label><label class="opt"><input type="radio" name="mc17" value="c"><span class="okey">c)</span><code>i = size(A,1);</code></label><label class="opt"><input type="radio" name="mc17" value="d"><span class="okey">d)</span><code>i = size(A,1) - 1;</code></label><label class="opt"><input type="radio" name="mc17" value="e"><span class="okey">e)</span><code>i = size(A,1) + 1;</code></label></div>
 <div class="row"><button class="main" id="btn17" onclick="check(17)">Check</button><button onclick="sol(17)">Show solution</button></div>
-<div id="res17"></div><div class="sol" id="sol17"><div>Model solution:</div><pre>i = size(A,1) + 1;</pre><div>İç döngünün her sütunda tek kez çalışması için <code>i = size(A,1) + 1;</code> veya <code>break;</code> yazılır.</div></div></div>
-<h2 class="part">Part C — İleri İndeksleme, Döngü Tuzakları ve Kodlama (8)</h2>
-<div class="q" id="q18"><p class="qt"><span class="num">19.</span>What is displayed?</p><pre>x = [1 2 3; 26 5 9; 11 5 15; 10 12 14];
-disp(sum(x([find(x&gt;15)&#x27; find(x&lt;3)&#x27;; x(find(x&lt;3))&#x27; fix(x(find(x&gt;25))/10)&#x27;])))</pre><input class="ans" id="in18" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div id="res17"></div><div class="sol" id="sol17"><div>Answer: e) <code>i = size(A,1) + 1;</code></div><div>(a) her satırı son satırla değiştirerek tüm satırları kaydırır; (b) <code>i</code> değişmediği için sonsuz döngüye girer; (c) ve (d) <code>i &lt;= size(A,1)</code> koşulu hâlâ doğru kaldığından sonsuz döngüye girer. Doğru: <b>e</b> (koşulu kırıp iç döngüden tek seferde çıkar).</div></div></div>
+<div class="q" id="q18"><p class="qt"><span class="num">19.</span>Which of the following MATLAB functions sorts the elements on the <b>main diagonal</b> of a matrix <code>mat</code> in <b>ascending</b> order?</p><div class="opts" id="opts18"><label class="opt"><input type="radio" name="mc18" value="a"><span class="okey">a)</span><pre>function y = SortDiag(mat)
+r = 1; x = [];
+while (r &lt;= min(size(mat))), x(r) = mat(r,r); r = r + 1; end
+for m = 1:length(x)
+    for n = m+1:length(x)
+        if (x(m) &lt; x(n)), t = x(m); x(m) = x(n); x(n) = t; end
+    end
+end
+for r = 1:length(x), mat(r,r) = x(r); end
+y = mat;
+end</pre></label><label class="opt"><input type="radio" name="mc18" value="b"><span class="okey">b)</span><pre>function y = SortDiag(mat)
+r = 1; x = [];
+while (r &lt;= min(size(mat))), x(r) = mat(1,r); r = r + 1; end
+for m = 1:length(x)
+    for n = m+1:length(x)
+        if (x(m) &gt; x(n)), t = x(m); x(m) = x(n); x(n) = t; end
+    end
+end
+for r = 1:length(x), mat(1,r) = x(r); end
+y = mat;
+end</pre></label><label class="opt"><input type="radio" name="mc18" value="c"><span class="okey">c)</span><pre>function y = SortDiag(mat)
+r = 1; x = [];
+while (r &lt;= min(size(mat))), x(r) = mat(r,r); r = r + 1; end
+for m = 1:length(x)
+    for n = m+1:length(x)
+        if (x(m) &gt; x(n)), t = x(m); x(m) = x(n); x(n) = x(m); end
+    end
+end
+for r = 1:length(x), mat(r,r) = x(r); end
+y = mat;
+end</pre></label><label class="opt"><input type="radio" name="mc18" value="d"><span class="okey">d)</span><pre>function y = SortDiag(mat)
+r = 1; x = [];
+while (r &lt;= min(size(mat))), x(r) = mat(r,r); r = r + 1; end
+for m = 1:length(x)
+    for n = m+1:length(x)
+        if (x(m) &gt; x(n)), t = x(m); x(m) = x(n); x(n) = t; end
+    end
+end
+for r = 1:length(x), mat(r,r) = x(r); end
+y = mat;
+end</pre></label><label class="opt"><input type="radio" name="mc18" value="e"><span class="okey">e)</span><pre>function y = SortDiag(mat)
+r = 1; x = [];
+while (r &lt;= min(size(mat))), x(r) = mat(r,size(mat,2)-r+1); r = r + 1; end
+for m = 1:length(x)
+    for n = m+1:length(x)
+        if (x(m) &gt; x(n)), t = x(m); x(m) = x(n); x(n) = t; end
+    end
+end
+for r = 1:length(x), mat(r,size(mat,2)-r+1) = x(r); end
+y = mat;
+end</pre></label></div>
 <div class="row"><button class="main" id="btn18" onclick="check(18)">Check</button><button onclick="sol(18)">Show solution</button></div>
-<div id="res18"></div>
-<div class="sol" id="sol18"><div>Answer:</div><b>27   27   28</b><div><code>x(:)</code> sütun sütun okunur! İndeks matrisi <code>[2 1 5; 1 2 2]</code> → <code>[26 1 2; 1 26 26]</code> → sütun toplamları: <code>27 27 28</code>.</div></div></div>
-<div class="q" id="q19"><p class="qt"><span class="num">20.</span>What is displayed?</p><pre>num = 4718; bnum = 0;
+<div id="res18"></div><div class="sol" id="sol18"><div>Answer: <b>d</b></div><div>(a) <code>x(m) &lt; x(n)</code> ile azalan (descending) sıralar; (b) <code>mat(1,r)</code> ile ana köşegeni değil 1. satırı sıralar; (c) <code>x(n) = x(m)</code> hatalı takastır (en küçük elemanı her yere kopyalar); (e) <code>mat(r, size(mat,2)-r+1)</code> ters köşegeni (anti-diagonal) sıralar. Doğru: <b>d</b>.</div></div></div>
+<div class="q" id="q19"><p class="qt"><span class="num">20.</span>Which of the following MATLAB functions correctly counts and displays the frequency of each distinct element in a <b>row vector</b> <code>X</code> (such as <code>[8 6 6 4 8 4 4 6 1 2]</code>)?</p><div class="opts" id="opts19"><label class="opt"><input type="radio" name="mc19" value="a"><span class="okey">a)</span><pre>function FreqArray(X)
+freq = ones(1, length(X)) * (-1);
+for i = 1:size(X,2)
+    count = 1;
+    for j = i+1:size(X,2)
+        if (X(i) == X(j)), count = count + 1; freq(j) = 0; end
+    end
+    if (freq(i) ~= 0), freq(i) = count; end
+end
+for i = 1:size(X,2)
+    if (freq(i) ~= 0), fprintf(&#x27;%d occurs %d times\n&#x27;, X(i), freq(i)); end
+end
+end</pre></label><label class="opt"><input type="radio" name="mc19" value="b"><span class="okey">b)</span><pre>function FreqArray(X)
+freq = ones(1, length(X)) * (-1);
+for i = 1:size(X,1)
+    count = 1;
+    for j = i+1:size(X,1)
+        if (X(i) == X(j)), count = count + 1; freq(j) = 0; end
+    end
+    if (freq(i) ~= 0), freq(i) = count; end
+end
+for i = 1:size(X,2)
+    if (freq(i) ~= 0), fprintf(&#x27;%d occurs %d times\n&#x27;, X(i), freq(i)); end
+end
+end</pre></label><label class="opt"><input type="radio" name="mc19" value="c"><span class="okey">c)</span><pre>function FreqArray(X)
+freq = ones(1, length(X)) * (-1);
+for i = 1:size(X,2)
+    count = 1;
+    for j = i+1:size(X,2)
+        if (X(i) ~= X(j)), count = count + 1; freq(j) = 0; end
+    end
+    if (freq(i) ~= 0), freq(i) = count; end
+end
+for i = 1:size(X,2)
+    if (freq(i) ~= 0), fprintf(&#x27;%d occurs %d times\n&#x27;, X(i), freq(i)); end
+end
+end</pre></label><label class="opt"><input type="radio" name="mc19" value="d"><span class="okey">d)</span><pre>function FreqArray(X)
+freq = zeros(1, length(X));
+for i = 1:size(X,2)
+    count = 1;
+    for j = i+1:size(X,2)
+        if (X(i) == X(j)), count = count + 1; freq(j) = 0; end
+    end
+    if (freq(i) ~= 0), freq(i) = count; end
+end
+for i = 1:size(X,2)
+    if (freq(i) ~= 0), fprintf(&#x27;%d occurs %d times\n&#x27;, X(i), freq(i)); end
+end
+end</pre></label><label class="opt"><input type="radio" name="mc19" value="e"><span class="okey">e)</span><pre>function FreqArray(X)
+freq = ones(1, length(X)) * (-1);
+for i = 1:size(X,2)
+    count = 1;
+    for j = i:size(X,2)
+        if (X(i) == X(j)), count = count + 1; freq(j) = 0; end
+    end
+    if (freq(i) ~= 0), freq(i) = count; end
+end
+for i = 1:size(X,2)
+    if (freq(i) ~= 0), fprintf(&#x27;%d occurs %d times\n&#x27;, X(i), freq(i)); end
+end
+end</pre></label></div>
+<div class="row"><button class="main" id="btn19" onclick="check(19)">Check</button><button onclick="sol(19)">Show solution</button></div>
+<div id="res19"></div><div class="sol" id="sol19"><div>Answer: <b>a</b></div><div>(b) satır vektöründe <code>size(X,1) = 1</code> olduğundan döngü sadece 1 kez çalışır; (c) <code>~=</code> farklı elemanları sayıp sıfırlar; (d) <code>zeros</code> ile başladığı için <code>freq(i) ~= 0</code> hiç sağlanmaz ve çıktı üretmez; (e) <code>j = i</code> ile başlayınca eleman kendi <code>freq(i)</code> değerini 0 yapar ve hiçbir şey yazdırılmaz. Doğru: <b>a</b>.</div></div></div>
+<div class="q" id="q20"><p class="qt"><span class="num">21.</span>Which of the following MATLAB functions interchanges the elements of the <b>first and last rows</b> of a matrix <code>A</code> with <b>4 rows and 5 columns</b>?</p><div class="opts" id="opts20"><label class="opt"><input type="radio" name="mc20" value="a"><span class="okey">a)</span><pre>function y = InterChange(A)
+i = 1; j = 1;
+while (i &lt; 5)
+    while (j &lt; 6)
+        temp = A(i,j); A(i,j) = A(i,j+4); A(i,j+4) = temp; j = 7;
+    end
+    i = i + 1; j = 1;
+end
+y = A;
+end</pre></label><label class="opt"><input type="radio" name="mc20" value="b"><span class="okey">b)</span><pre>function y = InterChange(A)
+i = 1; j = 1;
+while (j &lt; 6)
+    while (i &lt; 5)
+        temp = A(i,j); A(i,j) = A(i+3,j); A(i+3,j) = temp; i = 6;
+    end
+    j = j + 1; i = 1;
+end
+y = A;
+end</pre></label><label class="opt"><input type="radio" name="mc20" value="c"><span class="okey">c)</span><pre>function y = InterChange(A)
+i = 1; j = 1;
+while (j &lt; 6)
+    while (i &lt; 5)
+        temp = A(i,j); A(i,j) = A(i+3,j); A(i+3,j) = temp; i = 6;
+    end
+    j = j + 1;
+end
+y = A;
+end</pre></label><label class="opt"><input type="radio" name="mc20" value="d"><span class="okey">d)</span><pre>function y = InterChange(A)
+i = 1; j = 1;
+while (j &lt; 6)
+    while (i &lt; 5)
+        temp = A(i,j); A(i+3,j) = A(i,j); A(i,j) = temp; i = 6;
+    end
+    j = j + 1; i = 1;
+end
+y = A;
+end</pre></label><label class="opt"><input type="radio" name="mc20" value="e"><span class="okey">e)</span><pre>function y = InterChange(A)
+i = 1; j = 1;
+while (j &lt; 6)
+    while (i &lt; 5)
+        temp = A(i,j); A(i,j) = A(i+3,j); A(i+3,j) = temp; i = i + 1;
+    end
+    j = j + 1; i = 1;
+end
+y = A;
+end</pre></label></div>
+<div class="row"><button class="main" id="btn20" onclick="check(20)">Check</button><button onclick="sol(20)">Show solution</button></div>
+<div id="res20"></div><div class="sol" id="sol20"><div>Answer: <b>b</b></div><div>(a) <code>A(i,j+4)</code> ile ilk ve son <b>sütunları</b> değiştirir; (c) <code>i = 1</code> sıfırlaması olmadığı için sadece 1. sütunu değiştirir; (d) <code>A(i+3,j) = A(i,j); A(i,j) = temp</code> hatalı takastır (4. satır kaybolur); (e) <code>i = i + 1</code> ile <code>i=2</code> olunca <code>A(5,j)</code> sınır dışı hatası verir. Doğru: <b>b</b>.</div></div></div>
+<div class="q" id="q21"><p class="qt"><span class="num">22.</span>Which of the following MATLAB functions returns the <b>scalar sum</b> of all elements strictly between <code>5</code> and <code>15</code> in any 2D matrix <code>A</code>?</p><div class="opts" id="opts21"><label class="opt"><input type="radio" name="mc21" value="a"><span class="okey">a)</span><pre>function s = SumRange(A)
+s = 0;
+for k = find(A(:) &gt; 5 &amp; A(:) &lt; 15)
+    s = s + A(k);
+end
+end</pre></label><label class="opt"><input type="radio" name="mc21" value="b"><span class="okey">b)</span><pre>function s = SumRange(A)
+s = 0;
+for k = find(A(:) &gt; 5 &amp;&amp; A(:) &lt; 15)&#x27;
+    s = s + A(k);
+end
+end</pre></label><label class="opt"><input type="radio" name="mc21" value="c"><span class="okey">c)</span><pre>function s = SumRange(A)
+s = 0;
+for k = find(A(:) &gt; 5 &amp; A(:) &lt; 15)&#x27;
+    s = s + A(k);
+end
+end</pre></label><label class="opt"><input type="radio" name="mc21" value="d"><span class="okey">d)</span><pre>function s = SumRange(A)
+s = 0;
+for k = find(A(:) &gt; 5 &amp; A(:) &lt; 15)&#x27;
+    s = s + k;
+end
+end</pre></label><label class="opt"><input type="radio" name="mc21" value="e"><span class="okey">e)</span><pre>function s = SumRange(A)
+s = 0;
+for k = 1:size(A, 2)
+    if (A(k) &gt; 5 &amp;&amp; A(k) &lt; 15), s = s + A(k); end
+end
+end</pre></label></div>
+<div class="row"><button class="main" id="btn21" onclick="check(21)">Check</button><button onclick="sol(21)">Show solution</button></div>
+<div id="res21"></div><div class="sol" id="sol21"><div>Answer: <b>c</b></div><div>(a) <code>find(A(:)... )</code> sütun vektörüdür; transpoz (<code>'</code>) olmayınca <code>for</code> tek tur döner ve <code>s</code> skaler değil vektör olur! (b) vektörde <code>&amp;&amp;</code> yerine <code>&amp;</code> gerekir; (d) değerleri (<code>A(k)</code>) değil doğrusal indeksleri (<code>k</code>) toplar; (e) <code>1:size(A,2)</code> yalnızca ilk <code>sütun sayısı</code> kadar elemana bakar, matrisin kalanını atlar. Doğru: <b>c</b>.</div></div></div>
+<h2 class="part">Part C — İleri İndeksleme, Döngü Tuzakları ve Kodlama (8)</h2>
+<div class="q" id="q22"><p class="qt"><span class="num">23.</span>What is displayed?</p><pre>x = [1 2 3; 26 5 9; 11 5 15; 10 12 14];
+disp(sum(x([find(x&gt;15)&#x27; find(x&lt;3)&#x27;; x(find(x&lt;3))&#x27; fix(x(find(x&gt;25))/10)&#x27;])))</pre><input class="ans" id="in22" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn22" onclick="check(22)">Check</button><button onclick="sol(22)">Show solution</button></div>
+<div id="res22"></div>
+<div class="sol" id="sol22"><div>Answer:</div><b>27   27   28</b><div><code>x(:)</code> sütun sütun okunur! İndeks matrisi <code>[2 1 5; 1 2 2]</code> → <code>[26 1 2; 1 26 26]</code> → sütun toplamları: <code>27 27 28</code>.</div></div></div>
+<div class="q" id="q23"><p class="qt"><span class="num">24.</span>What is displayed?</p><pre>num = 4718; bnum = 0;
 sD = mod(num,10); fD = num;
 while (num &gt;= 10)
     num = mod(num,10);
     bnum = fD + num;
 end
-fprintf(&#x27;%d&#x27;, bnum);</pre><input class="ans" id="in19" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
-<div class="row"><button class="main" id="btn19" onclick="check(19)">Check</button><button onclick="sol(19)">Show solution</button></div>
-<div id="res19"></div>
-<div class="sol" id="sol19"><div>Answer:</div><b>4726</b><div><code>fix(num/10)</code> yerine <code>mod(num,10)</code> yazıldığı için ilk turda <code>num = 8</code> olur ve döngü tek turda biter: <b>4726</b>.</div></div></div>
-<div class="q" id="q20"><p class="qt"><span class="num">21.</span>What is displayed?</p><pre>X = [3 5 3 7 5 3];
+fprintf(&#x27;%d&#x27;, bnum);</pre><input class="ans" id="in23" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn23" onclick="check(23)">Check</button><button onclick="sol(23)">Show solution</button></div>
+<div id="res23"></div>
+<div class="sol" id="sol23"><div>Answer:</div><b>4726</b><div><code>fix(num/10)</code> yerine <code>mod(num,10)</code> yazıldığı için ilk turda <code>num = 8</code> olur ve döngü tek turda biter: <b>4726</b>.</div></div></div>
+<div class="q" id="q24"><p class="qt"><span class="num">25.</span>What is displayed?</p><pre>X = [3 5 3 7 5 3];
 freq = ones(1,100)*(-1);
 for i = 1:size(X,1)
     count = 1;
@@ -230,26 +432,26 @@ for i = 1:size(X,1)
 end
 for i = 1:size(X,2)
     if freq(i) ~= 0, fprintf(&#x27;%d occurs %d times\n&#x27;, X(i), freq(i)); end
-end</pre><textarea class="ans" id="in20" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
-<div class="row"><button class="main" id="btn20" onclick="check(20)">Check</button><button onclick="sol(20)">Show solution</button></div>
-<div id="res20"></div>
-<div class="sol" id="sol20"><div>Answer:</div><pre>3 occurs 1 times
+end</pre><textarea class="ans" id="in24" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" id="btn24" onclick="check(24)">Check</button><button onclick="sol(24)">Show solution</button></div>
+<div id="res24"></div>
+<div class="sol" id="sol24"><div>Answer:</div><pre>3 occurs 1 times
 5 occurs -1 times
 3 occurs -1 times
 7 occurs -1 times
 5 occurs -1 times
 3 occurs -1 times</pre><div>Satır vektöründe <code>size(X,1) = 1</code>'dir! Döngü sadece 1 tur çalışır, tüm elemanlar <code>-1</code> kalır.</div></div></div>
-<div class="q" id="q21"><p class="qt"><span class="num">22.</span>What is displayed?</p><pre>x = [8 3 5 1];
+<div class="q" id="q25"><p class="qt"><span class="num">26.</span>What is displayed?</p><pre>x = [8 3 5 1];
 for m = 1:length(x)
     for n = m+1:length(x)
         if (x(m) &gt; x(n)), t = x(m); x(m) = x(n); x(n) = x(m); end
     end
 end
-disp(x)</pre><input class="ans" id="in21" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
-<div class="row"><button class="main" id="btn21" onclick="check(21)">Check</button><button onclick="sol(21)">Show solution</button></div>
-<div id="res21"></div>
-<div class="sol" id="sol21"><div>Answer:</div><b>1   1   1   1</b><div>Hatalı takas (<code>x(n) = x(m)</code>) yüzünden en küçük eleman tüm vektöre yayılır: <b>1 1 1 1</b>.</div></div></div>
-<div class="q" id="q22"><p class="qt"><span class="num">23.</span>What is displayed?</p><pre>A = [1 2 3; 4 5 6; 7 8 9];
+disp(x)</pre><input class="ans" id="in25" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn25" onclick="check(25)">Check</button><button onclick="sol(25)">Show solution</button></div>
+<div id="res25"></div>
+<div class="sol" id="sol25"><div>Answer:</div><b>1   1   1   1</b><div>Hatalı takas (<code>x(n) = x(m)</code>) yüzünden en küçük eleman tüm vektöre yayılır: <b>1 1 1 1</b>.</div></div></div>
+<div class="q" id="q26"><p class="qt"><span class="num">27.</span>What is displayed?</p><pre>A = [1 2 3; 4 5 6; 7 8 9];
 i = 1; j = 1;
 while (j &lt; 4)
     while (i &lt; 3)
@@ -257,17 +459,17 @@ while (j &lt; 4)
     end
     j = j + 1;
 end
-disp(A)</pre><textarea class="ans" id="in22" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
-<div class="row"><button class="main" id="btn22" onclick="check(22)">Check</button><button onclick="sol(22)">Show solution</button></div>
-<div id="res22"></div>
-<div class="sol" id="sol22"><div>Answer:</div><pre>7   2   3
+disp(A)</pre><textarea class="ans" id="in26" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" id="btn26" onclick="check(26)">Check</button><button onclick="sol(26)">Show solution</button></div>
+<div id="res26"></div>
+<div class="sol" id="sol26"><div>Answer:</div><pre>7   2   3
    4   5   6
    1   8   9</pre><div><code>i = 1</code> sıfırlaması unutulduğu için yalnızca 1. sütun yer değiştirir!</div></div></div>
-<div class="q" id="q23"><p class="qt"><span class="num">24.</span>A matrix <code>mat</code> is given. Sort the elements on its <b>main diagonal in ascending order</b> (other elements unchanged) <b>without using <code>sort</code></b>, then <code>disp(mat)</code>.</p><div class="ex">Example — with <code>mat = [5 1 2; 3 9 4; 6 7 1];</code> output:<pre>   1   1   2
+<div class="q" id="q27"><p class="qt"><span class="num">28.</span>A matrix <code>mat</code> is given. Sort the elements on its <b>main diagonal in ascending order</b> (other elements unchanged) <b>without using <code>sort</code></b>, then <code>disp(mat)</code>.</p><div class="ex">Example — with <code>mat = [5 1 2; 3 9 4; 6 7 1];</code> output:<pre>   1   1   2
    3   5   4
-   6   7   9</pre></div><textarea class="code" id="in23" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn23" onclick="check(23)">Çözümü Göster</button><button onclick="sol(23)">Show solution</button></div>
-<div id="res23"></div><div class="sol" id="sol23"><div>Model solution:</div><pre>x = [];
+   6   7   9</pre></div><textarea class="code" id="in27" spellcheck="false"></textarea>
+<div class="row"><button class="main" id="btn27" onclick="check(27)">Run tests</button><button onclick="sol(27)">Show solution</button></div>
+<div id="res27"></div><div class="sol" id="sol27"><div>Model solution:</div><pre>x = [];
 for r = 1:min(size(mat)), x(r) = mat(r,r); end
 for m = 1:length(x)
     for n = m+1:length(x)
@@ -278,9 +480,9 @@ for m = 1:length(x)
 end
 for r = 1:length(x), mat(r,r) = x(r); end
 disp(mat)</pre><div>Köşegen elemanları vektöre alınıp takasla sıralanır ve geri yazılır.</div></div></div>
-<div class="q" id="q24"><p class="qt"><span class="num">25.</span>A row vector <code>X</code> is given. For each distinct value, in order of first appearance, print how many times it occurs: <code>8 occurs 2 times</code>.</p><div class="ex">Example — <code>X = [5 5 5];</code> → <code>5 occurs 3 times</code></div><textarea class="code" id="in24" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn24" onclick="check(24)">Çözümü Göster</button><button onclick="sol(24)">Show solution</button></div>
-<div id="res24"></div><div class="sol" id="sol24"><div>Model solution:</div><pre>done = zeros(1, length(X));
+<div class="q" id="q28"><p class="qt"><span class="num">29.</span>A row vector <code>X</code> is given. For each distinct value, in order of first appearance, print how many times it occurs: <code>8 occurs 2 times</code>.</p><div class="ex">Example — <code>X = [5 5 5];</code> → <code>5 occurs 3 times</code></div><textarea class="code" id="in28" spellcheck="false"></textarea>
+<div class="row"><button class="main" id="btn28" onclick="check(28)">Run tests</button><button onclick="sol(28)">Show solution</button></div>
+<div id="res28"></div><div class="sol" id="sol28"><div>Model solution:</div><pre>done = zeros(1, length(X));
 for i = 1:length(X)
     if done(i) == 0
         count = 0;
@@ -290,9 +492,9 @@ for i = 1:length(X)
         fprintf(&#x27;%d occurs %d times\n&#x27;, X(i), count);
     end
 end</pre><div>Sayılan indeksler işaretlenerek tekrar yazdırılması önlenir.</div></div></div>
-<div class="q" id="q25"><p class="qt"><span class="num">26.</span>A matrix <code>A</code> is given. Interchange its <b>first and last rows</b> using <b>only nested <code>while</code> loops</b> (no <code>for</code>, no <code>:</code>), then <code>disp(A)</code>.</p><textarea class="code" id="in25" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn25" onclick="check(25)">Çözümü Göster</button><button onclick="sol(25)">Show solution</button></div>
-<div id="res25"></div><div class="sol" id="sol25"><div>Model solution:</div><pre>i = 1; j = 1;
+<div class="q" id="q29"><p class="qt"><span class="num">30.</span>A matrix <code>A</code> is given. Interchange its <b>first and last rows</b> using <b>only nested <code>while</code> loops</b> (no <code>for</code>, no <code>:</code>), then <code>disp(A)</code>.</p><textarea class="code" id="in29" spellcheck="false"></textarea>
+<div class="row"><button class="main" id="btn29" onclick="check(29)">Run tests</button><button onclick="sol(29)">Show solution</button></div>
+<div id="res29"></div><div class="sol" id="sol29"><div>Model solution:</div><pre>i = 1; j = 1;
 r = size(A, 1); c = size(A, 2);
 while (j &lt;= c)
     while (i &lt;= 1)
@@ -302,9 +504,9 @@ while (j &lt;= c)
 end
 disp(A)</pre><div>Her sütundan sonra <code>i = 1</code> sıfırlanmalıdır.</div></div></div>
 <h2 class="part">Part D — Fonksiyonlar, Grafik ve Final Soruları (10)</h2>
-<div class="q" id="q26"><p class="qt"><span class="num">27.</span>Write function <code>maxnum</code> taking 4 numbers and returning the maximum using <b>only one <code>if</code></b> statement (<code>elseif</code> allowed) and <b>no <code>max</code></b>. Start with <code>function mx = maxnum(n1, n2, n3, n4)</code>.</p><textarea class="code" id="in26" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn26" onclick="check(26)">Çözümü Göster</button><button onclick="sol(26)">Show solution</button></div>
-<div id="res26"></div><div class="sol" id="sol26"><div>Model solution:</div><pre>function mx = maxnum(n1, n2, n3, n4)
+<div class="q" id="q30"><p class="qt"><span class="num">31.</span>Write function <code>maxnum</code> taking 4 numbers and returning the maximum using <b>only one <code>if</code></b> statement (<code>elseif</code> allowed) and <b>no <code>max</code></b>. Start with <code>function mx = maxnum(n1, n2, n3, n4)</code>.</p><textarea class="code" id="in30" spellcheck="false"></textarea>
+<div class="row"><button class="main" id="btn30" onclick="check(30)">Run tests</button><button onclick="sol(30)">Show solution</button></div>
+<div id="res30"></div><div class="sol" id="sol30"><div>Model solution:</div><pre>function mx = maxnum(n1, n2, n3, n4)
 if (n1 &gt;= n2 &amp;&amp; n1 &gt;= n3 &amp;&amp; n1 &gt;= n4)
     mx = n1;
 elseif (n2 &gt;= n3 &amp;&amp; n2 &gt;= n4)
@@ -315,38 +517,38 @@ else
     mx = n4;
 end
 end</pre><div>Eşitlik durumları için <code>&gt;=</code> kullanılır.</div></div></div>
-<div class="q" id="q27"><p class="qt"><span class="num">28.</span>Write function <code>quadratic</code> returning the two roots of a·x²+b·x+c=0 using <code>x1</code>, <code>x2</code>, and <code>dc</code>. Start with <code>function [x1, x2] = quadratic(a, b, c)</code>.</p><textarea class="code" id="in27" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn27" onclick="check(27)">Çözümü Göster</button><button onclick="sol(27)">Show solution</button></div>
-<div id="res27"></div><div class="sol" id="sol27"><div>Model solution:</div><pre>function [x1, x2] = quadratic(a, b, c)
+<div class="q" id="q31"><p class="qt"><span class="num">32.</span>Write function <code>quadratic</code> returning the two roots of a·x²+b·x+c=0 using <code>x1</code>, <code>x2</code>, and <code>dc</code>. Start with <code>function [x1, x2] = quadratic(a, b, c)</code>.</p><textarea class="code" id="in31" spellcheck="false"></textarea>
+<div class="row"><button class="main" id="btn31" onclick="check(31)">Run tests</button><button onclick="sol(31)">Show solution</button></div>
+<div id="res31"></div><div class="sol" id="sol31"><div>Model solution:</div><pre>function [x1, x2] = quadratic(a, b, c)
 dc = sqrt(b^2 - 4*a*c);
 x1 = (-b + dc) / (2*a);
 x2 = (-b - dc) / (2*a);
 end</pre><div>Paydada <code>(2*a)</code> parantezi zorunludur.</div></div></div>
-<div class="q" id="q28"><p class="qt"><span class="num">29.</span>Write function <code>Fact</code> returning <code>numx!</code> using only a <code>for</code> loop (no <code>factorial</code> or <code>prod</code>). Start with <code>function prd = Fact(numx)</code>.</p><textarea class="code" id="in28" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn28" onclick="check(28)">Çözümü Göster</button><button onclick="sol(28)">Show solution</button></div>
-<div id="res28"></div><div class="sol" id="sol28"><div>Model solution:</div><pre>function prd = Fact(numx)
+<div class="q" id="q32"><p class="qt"><span class="num">33.</span>Write function <code>Fact</code> returning <code>numx!</code> using only a <code>for</code> loop (no <code>factorial</code> or <code>prod</code>). Start with <code>function prd = Fact(numx)</code>.</p><textarea class="code" id="in32" spellcheck="false"></textarea>
+<div class="row"><button class="main" id="btn32" onclick="check(32)">Run tests</button><button onclick="sol(32)">Show solution</button></div>
+<div id="res32"></div><div class="sol" id="sol32"><div>Model solution:</div><pre>function prd = Fact(numx)
 prd = 1;
 for i = 1:numx, prd = prd * i; end
 end</pre><div><code>prd = 1</code> ile başlar; 0! = 1 doğru çıkar.</div></div></div>
-<div class="q" id="q29"><p class="qt"><span class="num">30.</span>Given <code>T</code>, sum a<sub>i</sub> = √(2i−1), i=1,2,… until the sum exceeds <code>T</code> using a <code>while</code> loop (no <code>sum</code>). Print <code>The Sum of The Elements is %.2f</code>.</p><textarea class="code" id="in29" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn29" onclick="check(29)">Çözümü Göster</button><button onclick="sol(29)">Show solution</button></div>
-<div id="res29"></div><div class="sol" id="sol29"><div>Model solution:</div><pre>S = 0; i = 1;
+<div class="q" id="q33"><p class="qt"><span class="num">34.</span>Given <code>T</code>, sum a<sub>i</sub> = √(2i−1), i=1,2,… until the sum exceeds <code>T</code> using a <code>while</code> loop (no <code>sum</code>). Print <code>The Sum of The Elements is %.2f</code>.</p><textarea class="code" id="in33" spellcheck="false"></textarea>
+<div class="row"><button class="main" id="btn33" onclick="check(33)">Run tests</button><button onclick="sol(33)">Show solution</button></div>
+<div id="res33"></div><div class="sol" id="sol33"><div>Model solution:</div><pre>S = 0; i = 1;
 while S &lt;= T
     S = S + sqrt(2*i - 1);
     i = i + 1;
 end
 fprintf(&#x27;The Sum of The Elements is %.2f\n&#x27;, S);</pre><div>Toplam eşiği aşınca döngü durur.</div></div></div>
-<div class="q" id="q30"><p class="qt"><span class="num">31.</span>Plot sin(θ) for θ = 0° to 360° in steps of 30° with dashed line, circle markers, blue color (<code>'--ob'</code>), and x-ticks <code>0:30:360</code> using <code>set(gca, ...)</code>.</p><textarea class="code" id="in30" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn30" onclick="check(30)">Çözümü Göster</button><button onclick="sol(30)">Show solution</button></div>
-<div id="res30"></div><div class="sol" id="sol30"><div>Model solution:</div><pre>theta = 0:30:360;
+<div class="q" id="q34"><p class="qt"><span class="num">35.</span>Plot sin(θ) for θ = 0° to 360° in steps of 30° with dashed line, circle markers, blue color (<code>'--ob'</code>), and x-ticks <code>0:30:360</code> using <code>set(gca, ...)</code>.</p><textarea class="code" id="in34" spellcheck="false"></textarea>
+<div class="row"><button class="main" id="btn34" onclick="check(34)">Run tests</button><button onclick="sol(34)">Show solution</button></div>
+<div id="res34"></div><div class="sol" id="sol34"><div>Model solution:</div><pre>theta = 0:30:360;
 plot(theta, sin(theta*pi/180), &#x27;--ob&#x27;);
 set(gca, &#x27;XTick&#x27;, 0:30:360);</pre><div><code>sin</code> radyan beklediği için <code>*pi/180</code> ile çevrilir.</div></div></div>
-<div class="q" id="q31"><p class="qt"><span class="num">32.</span>Using <code>subplot</code>, draw sin(x) on top and cos(x) on bottom for x = 0 to 2π with 50 points (<code>linspace</code>) and <code>xticks([0 pi/2 pi 3*pi/2 2*pi])</code> on both.</p><textarea class="code" id="in31" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="btn31" onclick="check(31)">Çözümü Göster</button><button onclick="sol(31)">Show solution</button></div>
-<div id="res31"></div><div class="sol" id="sol31"><div>Model solution:</div><pre>x = linspace(0, 2*pi, 50);
+<div class="q" id="q35"><p class="qt"><span class="num">36.</span>Using <code>subplot</code>, draw sin(x) on top and cos(x) on bottom for x = 0 to 2π with 50 points (<code>linspace</code>) and <code>xticks([0 pi/2 pi 3*pi/2 2*pi])</code> on both.</p><textarea class="code" id="in35" spellcheck="false"></textarea>
+<div class="row"><button class="main" id="btn35" onclick="check(35)">Run tests</button><button onclick="sol(35)">Show solution</button></div>
+<div id="res35"></div><div class="sol" id="sol35"><div>Model solution:</div><pre>x = linspace(0, 2*pi, 50);
 subplot(2,1,1); plot(x, sin(x)); xticks([0 pi/2 pi 3*pi/2 2*pi]);
 subplot(2,1,2); plot(x, cos(x)); xticks([0 pi/2 pi 3*pi/2 2*pi]);</pre><div>Alt alta iki grafik için <code>subplot(2,1,1)</code> ve <code>subplot(2,1,2)</code>.</div></div></div>
-<div class="q" id="q32"><p class="qt"><span class="num">33.</span>What is displayed?</p><pre>allNumbers = [10 9 11; 20 12 6; 9 10 11];
+<div class="q" id="q36"><p class="qt"><span class="num">37.</span>What is displayed?</p><pre>allNumbers = [10 9 11; 20 12 6; 9 10 11];
 [m, n] = size(allNumbers);
 count = 0;
 for index = 1:1:n
@@ -354,35 +556,35 @@ for index = 1:1:n
         count = count + 1;
     end
 end
-disp(count)</pre><input class="ans" id="in32" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
-<div class="row"><button class="main" id="btn32" onclick="check(32)">Check</button><button onclick="sol(32)">Show solution</button></div>
-<div id="res32"></div>
-<div class="sol" id="sol32"><div>Answer:</div><b>2</b><div><code>n = 3</code> sütun sayısıdır ve <code>allNumbers(1..3)</code> ilk sütunu (10, 20, 9) okur → <b>2</b>.</div></div></div>
-<div class="q" id="q33"><p class="qt"><span class="num">34.</span>What is displayed?</p><pre>A = [2 9 4; 7 1 8];
+disp(count)</pre><input class="ans" id="in36" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn36" onclick="check(36)">Check</button><button onclick="sol(36)">Show solution</button></div>
+<div id="res36"></div>
+<div class="sol" id="sol36"><div>Answer:</div><b>2</b><div><code>n = 3</code> sütun sayısıdır ve <code>allNumbers(1..3)</code> ilk sütunu (10, 20, 9) okur → <b>2</b>.</div></div></div>
+<div class="q" id="q37"><p class="qt"><span class="num">38.</span>What is displayed?</p><pre>A = [2 9 4; 7 1 8];
 s = 0; c = 0;
 for k = find(A &gt; 6)
     s = s + A(k);
     c = c + 1;
 end
-fprintf(&#x27;%d %d\n&#x27;, c, sum(s));</pre><input class="ans" id="in33" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
-<div class="row"><button class="main" id="btn33" onclick="check(33)">Check</button><button onclick="sol(33)">Show solution</button></div>
-<div id="res33"></div>
-<div class="sol" id="sol33"><div>Answer:</div><b>1 24</b><div><code>find(A&gt;6)</code> 3×1 sütun vektörüdür; <code>for</code> yalnızca <b>1 sütun</b> görür (<code>c = 1</code>) → <b>1 24</b>.</div></div></div>
-<div class="q" id="q34"><p class="qt"><span class="num">35.</span>What is displayed?</p><pre>x = -7.5;
-fprintf(&#x27;%d %d %d %d\n&#x27;, floor(x), ceil(x), round(x), fix(x));</pre><input class="ans" id="in34" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
-<div class="row"><button class="main" id="btn34" onclick="check(34)">Check</button><button onclick="sol(34)">Show solution</button></div>
-<div id="res34"></div>
-<div class="sol" id="sol34"><div>Answer:</div><b>-8 -7 -8 -7</b><div><code>floor(-7.5) = -8</code>, <code>ceil = -7</code>, <code>round = -8</code>, <code>fix = -7</code>.</div></div></div>
-<div class="q" id="q35"><p class="qt"><span class="num">36.</span>What is displayed?</p><pre>A = [3 8 1; 6 2 9];
+fprintf(&#x27;%d %d\n&#x27;, c, sum(s));</pre><input class="ans" id="in37" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn37" onclick="check(37)">Check</button><button onclick="sol(37)">Show solution</button></div>
+<div id="res37"></div>
+<div class="sol" id="sol37"><div>Answer:</div><b>1 24</b><div><code>find(A&gt;6)</code> 3×1 sütun vektörüdür; <code>for</code> yalnızca <b>1 sütun</b> görür (<code>c = 1</code>) → <b>1 24</b>.</div></div></div>
+<div class="q" id="q38"><p class="qt"><span class="num">39.</span>What is displayed?</p><pre>x = -7.5;
+fprintf(&#x27;%d %d %d %d\n&#x27;, floor(x), ceil(x), round(x), fix(x));</pre><input class="ans" id="in38" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn38" onclick="check(38)">Check</button><button onclick="sol(38)">Show solution</button></div>
+<div id="res38"></div>
+<div class="sol" id="sol38"><div>Answer:</div><b>-8 -7 -8 -7</b><div><code>floor(-7.5) = -8</code>, <code>ceil = -7</code>, <code>round = -8</code>, <code>fix = -7</code>.</div></div></div>
+<div class="q" id="q39"><p class="qt"><span class="num">40.</span>What is displayed?</p><pre>A = [3 8 1; 6 2 9];
 x = find(mod(A,2) == 0)&#x27;;
-disp(x)</pre><input class="ans" id="in35" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
-<div class="row"><button class="main" id="btn35" onclick="check(35)">Check</button><button onclick="sol(35)">Show solution</button></div>
-<div id="res35"></div>
-<div class="sol" id="sol35"><div>Answer:</div><b>2   3   4</b><div><code>A(:) = [3 6 8 2 1 9]</code> → çift elemanların doğrusal indeksleri: <b>2 3 4</b>.</div></div></div>
+disp(x)</pre><input class="ans" id="in39" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn39" onclick="check(39)">Check</button><button onclick="sol(39)">Show solution</button></div>
+<div id="res39"></div>
+<div class="sol" id="sol39"><div>Answer:</div><b>2   3   4</b><div><code>A(:) = [3 6 8 2 1 9]</code> → çift elemanların doğrusal indeksleri: <b>2 3 4</b>.</div></div></div>
 
 <script>
 
-var QS = [{"kind": "ans", "ans": ["3"], "norm": "ws"}, {"kind": "ans", "ans": ["2.7500   3.2500"], "norm": "ws"}, {"kind": "ans", "ans": ["-3 -5"], "norm": "ws"}, {"kind": "ans", "ans": ["2 1"], "norm": "ws"}, {"kind": "ans", "ans": ["9   8   7"], "norm": "ws"}, {"kind": "ans", "ans": ["1    1    2   26"], "norm": "ws"}, {"kind": "ans", "ans": ["3 9 15"], "norm": "ws"}, {"kind": "ans", "ans": ["1 -3"], "norm": "ws"}, {"kind": "ans", "ans": ["0 1 10"], "norm": "ws"}, {"kind": "ans", "ans": ["1   3   5"], "norm": "ws"}, {"kind": "ans", "ans": ["selected=find(mod(mat,8)==7)", "selected=find(7==mod(mat,8))", "selected=mod(mat,8)==7", "selected=7==mod(mat,8)"], "norm": "code"}, {"kind": "ans", "ans": ["selected=find(mod(mat,2)==0&mat>6)", "selected=find(mat>6&mod(mat,2)==0)", "selected=find((mod(mat,2)==0)&(mat>6))", "selected=find((mat>6)&(mod(mat,2)==0))", "selected=mod(mat,2)==0&mat>6", "selected=mat>6&mod(mat,2)==0"], "norm": "code"}, {"kind": "ans", "ans": ["selected=find(mat>mean(mat(:)))", "selected=find(mean(mat(:))<mat)", "selected=mat>mean(mat(:))", "selected=mean(mat(:))<mat"], "norm": "code"}, {"kind": "ans", "ans": ["a(a<0)=0", "a(find(a<0))=0", "a=max(a,0)", "a=a.*(a>0)", "a=a.*(a>=0)"], "norm": "code"}, {"kind": "ans", "ans": ["a(:,[1,end])=a(:,[end,1])", "a(:,[1end])=a(:,[end1])", "a(:,[end,1])=a(:,[1,end])", "a(:,[end1])=a(:,[1end])"], "norm": "code"}, {"kind": "ans", "ans": ["selected=find(mat<3|mat>14)", "selected=find(mat>14|mat<3)", "selected=find((mat<3)|(mat>14))", "selected=find((mat>14)|(mat<3))", "selected=mat<3|mat>14", "selected=mat>14|mat<3"], "norm": "code"}, {"kind": "ans", "ans": ["forj=i-1:-1:1", "for(j=i-1:-1:1)"], "norm": "code"}, {"kind": "ans", "ans": ["i=size(a,1)+1", "i=5", "i=6", "i=size(a,1)+2", "break", "i=i+size(a,1)"], "norm": "code"}, {"kind": "ans", "ans": ["27   27   28"], "norm": "ws"}, {"kind": "ans", "ans": ["4726"], "norm": "ws"}, {"kind": "ans", "ans": ["3 occurs 1 times\n5 occurs -1 times\n3 occurs -1 times\n7 occurs -1 times\n5 occurs -1 times\n3 occurs -1 times"], "norm": "ws"}, {"kind": "ans", "ans": ["1   1   1   1"], "norm": "ws"}, {"kind": "ans", "ans": ["7   2   3\n   4   5   6\n   1   8   9"], "norm": "ws"}, {"kind": "code", "qid": "mw5", "starter": ""}, {"kind": "code", "qid": "mw10", "starter": ""}, {"kind": "code", "qid": "mw21", "starter": ""}, {"kind": "code", "qid": "mw6", "starter": ""}, {"kind": "code", "qid": "mw7", "starter": ""}, {"kind": "code", "qid": "mw8", "starter": ""}, {"kind": "code", "qid": "mw9", "starter": ""}, {"kind": "code", "qid": "mw19", "starter": ""}, {"kind": "code", "qid": "mw20", "starter": ""}, {"kind": "ans", "ans": ["2"], "norm": "ws"}, {"kind": "ans", "ans": ["1 24"], "norm": "ws"}, {"kind": "ans", "ans": ["-8 -7 -8 -7"], "norm": "ws"}, {"kind": "ans", "ans": ["2   3   4"], "norm": "ws"}];
+var QS = [{"kind": "ans", "ans": ["3"], "norm": "ws"}, {"kind": "ans", "ans": ["2.7500   3.2500"], "norm": "ws"}, {"kind": "ans", "ans": ["-3 -5"], "norm": "ws"}, {"kind": "ans", "ans": ["2 1"], "norm": "ws"}, {"kind": "ans", "ans": ["9   8   7"], "norm": "ws"}, {"kind": "ans", "ans": ["1    1    2   26"], "norm": "ws"}, {"kind": "ans", "ans": ["3 9 15"], "norm": "ws"}, {"kind": "ans", "ans": ["1 -3"], "norm": "ws"}, {"kind": "ans", "ans": ["0 1 10"], "norm": "ws"}, {"kind": "ans", "ans": ["1   3   5"], "norm": "ws"}, {"kind": "mc", "ans": "c"}, {"kind": "mc", "ans": "e"}, {"kind": "mc", "ans": "b"}, {"kind": "mc", "ans": "d"}, {"kind": "mc", "ans": "a"}, {"kind": "mc", "ans": "c"}, {"kind": "mc", "ans": "b"}, {"kind": "mc", "ans": "e"}, {"kind": "mc", "ans": "d"}, {"kind": "mc", "ans": "a"}, {"kind": "mc", "ans": "b"}, {"kind": "mc", "ans": "c"}, {"kind": "ans", "ans": ["27   27   28"], "norm": "ws"}, {"kind": "ans", "ans": ["4726"], "norm": "ws"}, {"kind": "ans", "ans": ["3 occurs 1 times\n5 occurs -1 times\n3 occurs -1 times\n7 occurs -1 times\n5 occurs -1 times\n3 occurs -1 times"], "norm": "ws"}, {"kind": "ans", "ans": ["1   1   1   1"], "norm": "ws"}, {"kind": "ans", "ans": ["7   2   3\n   4   5   6\n   1   8   9"], "norm": "ws"}, {"kind": "code", "qid": "mw5", "starter": ""}, {"kind": "code", "qid": "mw10", "starter": ""}, {"kind": "code", "qid": "mw21", "starter": ""}, {"kind": "code", "qid": "mw6", "starter": ""}, {"kind": "code", "qid": "mw7", "starter": ""}, {"kind": "code", "qid": "mw8", "starter": ""}, {"kind": "code", "qid": "mw9", "starter": ""}, {"kind": "code", "qid": "mw19", "starter": ""}, {"kind": "code", "qid": "mw20", "starter": ""}, {"kind": "ans", "ans": ["2"], "norm": "ws"}, {"kind": "ans", "ans": ["1 24"], "norm": "ws"}, {"kind": "ans", "ans": ["-8 -7 -8 -7"], "norm": "ws"}, {"kind": "ans", "ans": ["2   3   4"], "norm": "ws"}];
 function norm(s, mode) {
   s = String(s).replace(/\r/g, "").replace(/[−–]/g, "-").replace(/[“”„]/g, '"').replace(/[‘’]/g, "'");
   if (mode === "out") {
@@ -454,6 +656,7 @@ function same(a, b, mode) {
     return Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(y));
   return x === y;
 }
+var SERVER = location.protocol.indexOf("http") === 0 ? "" : "http://127.0.0.1:8765";
 var N = QS.length;
 function score() {
   var ok = document.querySelectorAll(".q.ok").length, bad = document.querySelectorAll(".q.bad").length;
@@ -462,9 +665,16 @@ function score() {
 function mark(i, good) { var b = document.getElementById("q" + i); b.classList.remove("ok", "bad"); b.classList.add(good ? "ok" : "bad"); score(); }
 function E(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function check(i) {
-  var q = QS[i], v = document.getElementById("in" + i).value;
+  var q = QS[i], res = document.getElementById("res" + i);
+  if (q.kind === "mc") {
+    var sel = document.querySelector('input[name="mc' + i + '"]:checked');
+    if (!sel) return;
+    var good = sel.value === q.ans;
+    res.innerHTML = '<span class="res">' + (good ? "Correct" : "Wrong") + "</span>";
+    return mark(i, good);
+  }
+  var v = document.getElementById("in" + i).value;
   if (!v.trim()) return;
-  var res = document.getElementById("res" + i);
   if (q.kind === "xw") {
     var r = gradeExcel(q, v, XT, XV);
     res.innerHTML = '<div class="out"><span class="msg">' + (r.ok ? "Correct: " : "Wrong: ") + E(r.msg) + "</span>" +
@@ -477,11 +687,31 @@ function check(i) {
   mark(i, good);
 }
 function runCode(i, code) {
-  var res = document.getElementById("res" + i);
-  document.getElementById("sol" + i).classList.add("open");
-  res.innerHTML = '<div class="out">' +
-    '<div class="row"><button class="main" onclick="mark(' + i + ', true); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Correct</span>\'">Doğru</button>' +
-    '<button onclick="mark(' + i + ', false); document.getElementById(\'res' + i + '\').innerHTML=\'<span class=res>Wrong</span>\'">Yanlış</button></div></div>';
+  var q = QS[i], res = document.getElementById("res" + i), btn = document.getElementById("btn" + i);
+  btn.disabled = true; res.innerHTML = '<div class="out small">Running tests...</div>';
+  fetch(SERVER + "/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ qid: q.qid, code: code }) })
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      btn.disabled = false;
+      if (r.error) { res.innerHTML = '<div class="out warn">' + E(r.error) + "</div>"; return; }
+      var h = '<div class="out">';
+      var passed = (r.results || []).filter(function (t) { return t.passed; }).length, total = (r.results || []).length;
+      if (r.compile_error) h += '<div class="msg">Compile error</div><pre>' + E(r.compile_error) + "</pre>";
+      else h += '<div class="msg">' + (r.ok ? "All " + total + " tests passed" : passed + " / " + total + " tests passed") + "</div>";
+      if (r.violations && r.violations.length) h += '<div class="warn">Rule check: ' + E(r.violations.join("; ")) + "</div>";
+      (r.results || []).forEach(function (t, k) {
+        h += '<div class="tr ' + (t.passed ? "p" : "f") + '"><b>Test ' + (k + 1) + (t.passed ? " (OK)" : " (Fail)") + "</b>" +
+          (t.input ? ' <span class="small">input: <code>' + E(t.input) + "</code></span>" : "") +
+          (t.passed ? "" : '<div class="cols"><div><div class="small">expected</div><pre>' + E(t.expected) +
+            '</pre></div><div><div class="small">your output</div><pre>' + E(t.got || "(nothing)") + "</pre></div></div>") + "</div>";
+      });
+      res.innerHTML = h + "</div>";
+      mark(i, !!r.ok);
+    })
+    .catch(function () {
+      btn.disabled = false;
+      res.innerHTML = '<div class="out warn">Local test server is not running.</div>';
+    });
 }
 function sol(i) { document.getElementById("sol" + i).classList.toggle("open"); }
 document.addEventListener("keydown", function (e) {
@@ -489,6 +719,7 @@ document.addEventListener("keydown", function (e) {
   if (t.tagName === "TEXTAREA" && t.classList.contains("code") && e.key === "Tab") {
     e.preventDefault(); var s = t.selectionStart; t.value = t.value.slice(0, s) + "    " + t.value.slice(t.selectionEnd); t.selectionStart = t.selectionEnd = s + 4;
   }
+  if (e.key === "Enter" && t.tagName === "INPUT" && t.type === "radio" && t.name.indexOf("mc") === 0) check(+t.name.slice(2));
   if (e.key === "Enter" && t.tagName === "INPUT" && t.id.indexOf("in") === 0) check(+t.id.slice(2));
   if (e.key === "Enter" && e.ctrlKey && t.tagName === "TEXTAREA") check(+t.id.slice(2));
 });
@@ -500,7 +731,7 @@ score();
   var KEY = "pcq:" + (location.pathname.split("/").pop() || "set");
   function qkey(box) {
     var qt = box.querySelector(".qt");
-    return qt ? qt.textContent.replace(/\s+/g, " ").trim().slice(0, 120) : box.id;
+    return box.id + ":" + (qt ? qt.textContent.replace(/\s+/g, " ").trim().slice(0, 100) : "");
   }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   var saving = false;
@@ -508,10 +739,17 @@ score();
     if (saving) return;
     var data = {}, n = 0, ok = 0, bad = 0;
     document.querySelectorAll(".q").forEach(function (box) {
-      var i = box.id.slice(1), inp = document.getElementById("in" + i);
+      var i = box.id.slice(1), q = (typeof QS !== "undefined") ? QS[i] : null;
       var st = box.classList.contains("ok") ? "ok" : box.classList.contains("bad") ? "bad" : "";
-      var v = inp ? inp.value : "";
-      var starter = (typeof QS !== "undefined" && QS[i] && QS[i].starter) || "";
+      var v = "";
+      if (q && q.kind === "mc") {
+        var sel = box.querySelector('input[type="radio"]:checked');
+        v = sel ? sel.value : "";
+      } else {
+        var inp = document.getElementById("in" + i);
+        v = inp ? inp.value : "";
+      }
+      var starter = (q && q.starter) || "";
       n++; if (st === "ok") ok++; if (st === "bad") bad++;
       if (st || (v && v !== starter)) data[qkey(box)] = { v: v, s: st };
     });
@@ -521,14 +759,23 @@ score();
     } catch (e) {}
   }
   var timer = null;
-  function later() { clearTimeout(timer); timer = setTimeout(saveAll, 300); }
+  function later() { clearTimeout(timer); timer = setTimeout(saveAll, 250); }
 
   var data = load();
   saving = true;
   document.querySelectorAll(".q").forEach(function (box) {
     var d = data[qkey(box)]; if (!d) return;
-    var i = box.id.slice(1), inp = document.getElementById("in" + i), res = document.getElementById("res" + i);
-    if (inp && typeof d.v === "string") inp.value = d.v;
+    var i = box.id.slice(1), q = (typeof QS !== "undefined") ? QS[i] : null;
+    var res = document.getElementById("res" + i);
+    if (q && q.kind === "mc") {
+      if (d.v) {
+        var rad = box.querySelector('input[type="radio"][value="' + d.v + '"]');
+        if (rad) rad.checked = true;
+      }
+    } else {
+      var inp = document.getElementById("in" + i);
+      if (inp && typeof d.v === "string") inp.value = d.v;
+    }
     if (d.s) {
       box.classList.add(d.s);
       if (res) {
@@ -543,6 +790,7 @@ score();
   saveAll();
 
   document.addEventListener("input", function (e) { if (e.target.id && e.target.id.indexOf("in") === 0) later(); });
+  document.addEventListener("change", function (e) { if (e.target.type === "radio") later(); });
   var mo = new MutationObserver(later);
   document.querySelectorAll(".q").forEach(function (box) { mo.observe(box, { attributes: true, attributeFilter: ["class"] }); });
   window.addEventListener("beforeunload", saveAll);
@@ -552,15 +800,20 @@ score();
     saving = true;
     for (var i = 0; i < N; i++) {
       var q = (typeof QS !== "undefined") ? QS[i] : {};
-      var inp = document.getElementById("in" + i); if (inp) inp.value = (q && q.kind === "code") ? (q.starter || "") : "";
-      var box = document.getElementById("q" + i); if (box) box.classList.remove("ok", "bad");
+      var box = document.getElementById("q" + i);
+      if (q && q.kind === "mc") {
+        if (box) box.querySelectorAll('input[type="radio"]').forEach(function (r) { r.checked = false; });
+      } else {
+        var inp = document.getElementById("in" + i);
+        if (inp) inp.value = (q && q.kind === "code") ? (q.starter || "") : "";
+      }
+      if (box) box.classList.remove("ok", "bad");
       var res = document.getElementById("res" + i); if (res) res.innerHTML = "";
       var sl = document.getElementById("sol" + i); if (sl) sl.classList.remove("open");
     }
     saving = false;
     try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + ":sum"); } catch (e) {}
     if (typeof score === "function") score();
-    saveAll();
     window.scrollTo(0, 0);
   };
 })();
