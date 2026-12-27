@@ -52,6 +52,15 @@ textarea.code.blank{min-height:48px}
 .tabs button.active{background:#1f4e79;color:#fff;border-color:#1f4e79}
 .exam-pane{display:none}
 .exam-pane.active{display:block}
+
+.opts{display:flex;flex-direction:column;gap:6px;margin:8px 0 10px}
+label.opt{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;border:1px solid #dcdcdc;border-radius:5px;cursor:pointer;background:#fafafa}
+label.opt:hover{background:#f0f5fa;border-color:#9bb7d4}
+label.opt:has(input:checked){background:#e8f1fb;border-color:#1f4e79}
+label.opt input[type=radio]{margin-top:4px;flex-shrink:0}
+label.opt .okey{font-weight:700;color:#1f4e79;min-width:18px;flex-shrink:0}
+label.opt code{background:transparent;padding:0;font-size:13.5px}
+label.opt pre{margin:0;padding:0;border:none;background:transparent;font-size:12.8px;line-height:1.38;white-space:pre-wrap}
 </style></head><body>
 <header><h1>PC Intro — Tam Sınav Provası (5 Set)</h1><a href="index.html" style="font-size:14px">Ana Sayfa</a><span id="score"></span><button onclick="resetAll()">Sıfırla</button></header>
 <div class="tabs"><button id="tab1" class="active" onclick="showExam(1)">Deneme 1</button><button id="tab2" class="" onclick="showExam(2)">Deneme 2</button><button id="tab3" class="" onclick="showExam(3)">Deneme 3</button><button id="tab4" class="" onclick="showExam(4)">Deneme 4</button><button id="tab5" class="" onclick="showExam(5)">Deneme 5</button><button id="tab0" onclick="showExam(0)">Tümü (50 Soru)</button></div><div class="exam-pane active" id="exam1"><h2 class="part">Deneme 1 (10 soru)</h2><div class="q" id="q0"><p class="qt"><span class="num">1.</span>Convert <b>(27.18)<sub>10</sub></b> to <b>base 16</b> (use parentheses for repeating part).</p><input class="ans" id="in0" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
@@ -86,14 +95,14 @@ disp(D)</pre><input class="ans" id="in6" autocomplete="off" spellcheck="false" p
 <div class="row"><button class="main" id="btn6" onclick="check(6)">Check</button><button onclick="sol(6)">Show solution</button></div>
 <div id="res6"></div>
 <div class="sol" id="sol6"><div>Answer:</div><b>3</b><div>B = [5 9; 4 2], C toplamı 24 → 24 / 8 = <b>3</b>.</div></div></div>
-<div class="q" id="q7"><p class="qt"><span class="num">8.</span>Fill in the single missing line so that the output is <b>29</b> (select elements with <code>mod(mat, 8) == 7</code>).</p><pre>mat = [ceil(-2.5:3:8);
+<div class="q" id="q7"><p class="qt"><span class="num">8.</span>Which of the following lines should replace <code>..........................</code> so that the program selects elements whose remainder when divided by 8 is 7 and displays <b>29</b>?</p><pre>mat = [ceil(-2.5:3:8);
        floor(3.7:2:10.2);
        ones(1,4).*(5:5:20)];
 ..........................
 sumselected = sum(mat(selected));
-fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in7" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+fprintf(&#x27;%d&#x27;, sumselected)</pre><div class="opts" id="opts7"><label class="opt"><input type="radio" name="mc7" value="a"><span class="okey">a)</span><code>selected = find(mod(8, mat) == 7);</code></label><label class="opt"><input type="radio" name="mc7" value="b"><span class="okey">b)</span><code>selected = mat(mod(mat, 8) == 7);</code></label><label class="opt"><input type="radio" name="mc7" value="c"><span class="okey">c)</span><code>selected = find(mod(mat, 8) == 7);</code></label><label class="opt"><input type="radio" name="mc7" value="d"><span class="okey">d)</span><code>selected = find(mod(mat, 7) == 8);</code></label><label class="opt"><input type="radio" name="mc7" value="e"><span class="okey">e)</span><code>selected = sum(find(mod(mat, 8) == 7));</code></label></div>
 <div class="row"><button class="main" id="btn7" onclick="check(7)">Check</button><button onclick="sol(7)">Show solution</button></div>
-<div id="res7"></div><div class="sol" id="sol7"><div>Model solution:</div><pre>selected = find(mod(mat, 8) == 7);</pre><div><code>selected = find(mod(mat, 8) == 7);</code>.</div></div></div>
+<div id="res7"></div><div class="sol" id="sol7"><div>Answer: c) <code>selected = find(mod(mat, 8) == 7);</code></div><div><code>mat = [-2 1 4 7; 3 5 7 9; 5 10 15 20]</code>. (a) argüman sırası ters; (b) indeks yerine değerleri döndürdüğü için <code>mat([7 7 15])</code> sınır dışı hatası verir; (d) bölen ve kalan yer değiştirmiş (0); (e) indeksleri toplayıp tek indeks yapar. Doğru: <b>c</b> (7 + 7 + 15 = <b>29</b>).</div></div></div>
 <div class="q" id="q8"><p class="qt"><span class="num">9.</span>What is the output?</p><pre>start
 for m = 1 to 5 step 1 do
     s = 0
@@ -162,7 +171,8 @@ disp([sum(A &gt; 4), sum(A(A &gt; 4))])</pre><input class="ans" id="in16" autoco
 <div class="row"><button class="main" id="btn16" onclick="check(16)">Check</button><button onclick="sol(16)">Show solution</button></div>
 <div id="res16"></div>
 <div class="sol" id="sol16"><div>Answer:</div><b>1    1    2   26</b><div><code>sum(A &gt; 4)</code> sütunlardaki adetleri (<code>1 1 2</code>), <code>sum(A(A &gt; 4))</code> ise değerlerin toplamını (<code>26</code>) verir.</div></div></div>
-<div class="q" id="q17"><p class="qt"><span class="num">8.</span>Fill in the single missing <code>for</code> loop header so that for <code>N = 4</code> the program prints <code>1 / 121 / 12321 / 1234321</code> (one per line).</p><pre>for i = 1:N
+<div class="q" id="q17"><p class="qt"><span class="num">8.</span>The MATLAB code below prints the number pattern <code>1 / 121 / 12321 / 1234321</code> (one per line for <code>N = 4</code>). Which option identifies the missing <code>for</code> loop header?</p><pre>N = 4;
+for i = 1:N
     for j = 1:i
         fprintf(&#x27;%.0f&#x27;, j);
     end
@@ -170,9 +180,9 @@ disp([sum(A &gt; 4), sum(A(A &gt; 4))])</pre><input class="ans" id="in16" autoco
         fprintf(&#x27;%.0f&#x27;, j);
     end
     fprintf(&#x27;\n&#x27;);
-end</pre><textarea class="code blank" id="in17" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+end</pre><div class="opts" id="opts17"><label class="opt"><input type="radio" name="mc17" value="a"><span class="okey">a)</span><code>for j = i-1:1:-1</code></label><label class="opt"><input type="radio" name="mc17" value="b"><span class="okey">b)</span><code>for j = i-1:-1:1</code></label><label class="opt"><input type="radio" name="mc17" value="c"><span class="okey">c)</span><code>for j = i:-1:1</code></label><label class="opt"><input type="radio" name="mc17" value="d"><span class="okey">d)</span><code>for j = 1:-1:i-1</code></label><label class="opt"><input type="radio" name="mc17" value="e"><span class="okey">e)</span><code>for j = i-1:1:1</code></label></div>
 <div class="row"><button class="main" id="btn17" onclick="check(17)">Check</button><button onclick="sol(17)">Show solution</button></div>
-<div id="res17"></div><div class="sol" id="sol17"><div>Model solution:</div><pre>for j = i-1:-1:1</pre><div><code>for j = i-1:-1:1</code>.</div></div></div>
+<div id="res17"></div><div class="sol" id="sol17"><div>Answer: b) <code>for j = i-1:-1:1</code></div><div>MATLAB aralık sözdizimi <code>başlangıç:adım:bitiş</code> şeklindedir. (a) adım ile bitiş yer değiştirmiş (boş döngü); (c) tepe rakamını iki kez basar (<code>1221</code>); (d) 1'den aşağı iner; (e) +1 adımla <code>i&gt;2</code> için boş kalır. Doğru: <b>b</b>.</div></div></div>
 <div class="q" id="q18"><p class="qt"><span class="num">9.</span>What is the output?</p><pre>START
 n ← 10, i ← 1, c ← 0
 WHILE i &lt; n DO
@@ -227,13 +237,13 @@ end</pre><input class="ans" id="in26" autocomplete="off" spellcheck="false" plac
 <div class="row"><button class="main" id="btn26" onclick="check(26)">Check</button><button onclick="sol(26)">Show solution</button></div>
 <div id="res26"></div>
 <div class="sol" id="sol26"><div>Answer:</div><b>3 9 15</b><div>MATLAB'da <code>for v = M</code> sütun sütun ilerler → <b>3 9 15</b>.</div></div></div>
-<div class="q" id="q27"><p class="qt"><span class="num">8.</span>Fill in the single missing line to select all elements strictly greater than the <b>overall average of all elements in <code>mat</code></b> (output: <b>24</b>).</p><pre>mat = [2 10 4;
-       6 14 2];
+<div class="q" id="q27"><p class="qt"><span class="num">8.</span>Which of the following lines should replace <code>..........................</code> to select all elements strictly greater than the <b>overall average of all elements in <code>mat</code></b> so that the output is <b>24</b>?</p><pre>mat = [2 10 7;
+       7 14 2];
 ..........................
 sumselected = sum(mat(selected));
-fprintf(&#x27;%d&#x27;, sumselected)</pre><textarea class="code blank" id="in27" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+fprintf(&#x27;%d&#x27;, sumselected)</pre><div class="opts" id="opts27"><label class="opt"><input type="radio" name="mc27" value="a"><span class="okey">a)</span><code>selected = find(mat &gt; mean(mat));</code></label><label class="opt"><input type="radio" name="mc27" value="b"><span class="okey">b)</span><code>selected = mat(mat &gt; mean(mat(:)));</code></label><label class="opt"><input type="radio" name="mc27" value="c"><span class="okey">c)</span><code>selected = find(mat &gt;= mean(mat(:)));</code></label><label class="opt"><input type="radio" name="mc27" value="d"><span class="okey">d)</span><code>selected = find(mat &gt; mean(mat, 2));</code></label><label class="opt"><input type="radio" name="mc27" value="e"><span class="okey">e)</span><code>selected = find(mat &gt; mean(mat(:)));</code></label></div>
 <div class="row"><button class="main" id="btn27" onclick="check(27)">Check</button><button onclick="sol(27)">Show solution</button></div>
-<div id="res27"></div><div class="sol" id="sol27"><div>Model solution:</div><pre>selected = find(mat &gt; mean(mat(:)));</pre><div>Tüm elemanların ortalaması için <code>mean(mat(:))</code> kullanılır.</div></div></div>
+<div id="res27"></div><div class="sol" id="sol27"><div>Answer: e) <code>selected = find(mat &gt; mean(mat(:)));</code></div><div>Genel ortalama <code>42/6 = 7</code>. (a) <code>mean(mat)</code> sütun ortalamalarını (<code>[4.5 12 4.5]</code>) alır → 28; (b) değerleri (10, 14) indeks olarak kullanıp sınır hatası verir; (c) <code>&gt;=</code> iki tane 7'yi de ekler → 38; (d) satır ortalamalarını alır → 31. Doğru: <b>e</b> (10 + 14 = <b>24</b>).</div></div></div>
 <div class="q" id="q28"><p class="qt"><span class="num">9.</span>What is the output?</p><pre>1. START
 2. row ← 3, col ← 5
 3. FOR i ← 1 TO row STEP 1 DO
@@ -296,13 +306,13 @@ disp(A(A(1, :)))</pre><input class="ans" id="in36" autocomplete="off" spellcheck
 <div class="row"><button class="main" id="btn36" onclick="check(36)">Check</button><button onclick="sol(36)">Show solution</button></div>
 <div id="res36"></div>
 <div class="sol" id="sol36"><div>Answer:</div><b>1   3   5</b><div><code>A(:) = [3;2;1;6;5;4]</code> sütun sırasından 3., 1. ve 5. elemanlar seçilir: <b>1 3 5</b>.</div></div></div>
-<div class="q" id="q37"><p class="qt"><span class="num">8.</span>Fill in the single missing line to replace <b>all negative elements</b> of <code>A</code> with <code>0</code> (no loops), so that <code>sum(A(:))</code> prints <b>26</b>.</p><pre>A = [4 -3 7;
+<div class="q" id="q37"><p class="qt"><span class="num">8.</span>Which of the following lines replaces <b>all negative elements</b> of <code>A</code> with <code>0</code> (preserving the 3×3 matrix shape) so that the output is <b>3 3 26</b>?</p><pre>A = [4 -3 7;
     -2  5 -6;
      1 -8 9];
 ..........................
-fprintf(&#x27;%d&#x27;, sum(A(:)))</pre><textarea class="code blank" id="in37" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+fprintf(&#x27;%d %d %d&#x27;, size(A,1), size(A,2), sum(A(:)))</pre><div class="opts" id="opts37"><label class="opt"><input type="radio" name="mc37" value="a"><span class="okey">a)</span><code>A(find(A) &lt; 0) = 0;</code></label><label class="opt"><input type="radio" name="mc37" value="b"><span class="okey">b)</span><code>A(A &lt; 0) == 0;</code></label><label class="opt"><input type="radio" name="mc37" value="c"><span class="okey">c)</span><code>A(A &lt; 0) = [];</code></label><label class="opt"><input type="radio" name="mc37" value="d"><span class="okey">d)</span><code>A(A &lt; 0) = 0;</code></label><label class="opt"><input type="radio" name="mc37" value="e"><span class="okey">e)</span><code>A = (A &lt; 0) * 0;</code></label></div>
 <div class="row"><button class="main" id="btn37" onclick="check(37)">Check</button><button onclick="sol(37)">Show solution</button></div>
-<div id="res37"></div><div class="sol" id="sol37"><div>Model solution:</div><pre>A(A &lt; 0) = 0;</pre><div><code>A(A &lt; 0) = 0;</code>.</div></div></div>
+<div id="res37"></div><div class="sol" id="sol37"><div>Answer: d) <code>A(A &lt; 0) = 0;</code></div><div>(a) <code>find(A)</code> 1..9 indekslerini döndürür, hiçbiri &lt; 0 değildir (3 3 7); (b) <code>==</code> karşılaştırmadır, <code>A</code> değişmez; (c) negatifleri silip matrisi 1×5 vektöre düzleştirir (boyut 1 5 26 olur!); (e) tüm matrisi sıfırlar. Doğru: <b>d</b>.</div></div></div>
 <div class="q" id="q38"><p class="qt"><span class="num">9.</span>What is the output?</p><pre>start
 s = 0
 for m = 1 to 4 step 1 do
@@ -368,12 +378,12 @@ disp(A(1, :))</pre><input class="ans" id="in46" autocomplete="off" spellcheck="f
 <div class="row"><button class="main" id="btn46" onclick="check(46)">Check</button><button onclick="sol(46)">Show solution</button></div>
 <div id="res46"></div>
 <div class="sol" id="sol46"><div>Answer:</div><b>9   8   7</b><div>1. satıra 3. satırın ters çevrilmiş hâli yerleşir: <b>9 8 7</b>.</div></div></div>
-<div class="q" id="q47"><p class="qt"><span class="num">8.</span>Fill in the single missing line to <b>swap the first and last columns</b> of matrix <code>A</code> (no loops, no temporary variables).</p><pre>A = [1 2 3 4;
+<div class="q" id="q47"><p class="qt"><span class="num">8.</span>Which of the following lines swaps the <b>first and last columns</b> of matrix <code>A</code> (for any size of <code>A</code>) so that <code>disp(A)</code> prints <code>[4 2 3 1; 8 6 7 5]</code>?</p><pre>A = [1 2 3 4;
      5 6 7 8];
 ..........................
-disp(A)</pre><textarea class="code blank" id="in47" spellcheck="false" placeholder="Write the missing line (Ctrl+Enter to check)"></textarea>
+disp(A)</pre><div class="opts" id="opts47"><label class="opt"><input type="radio" name="mc47" value="a"><span class="okey">a)</span><code>A(:, [1 end]) = A(:, [end 1]);</code></label><label class="opt"><input type="radio" name="mc47" value="b"><span class="okey">b)</span><code>A([1 end], :) = A([end 1], :);</code></label><label class="opt"><input type="radio" name="mc47" value="c"><span class="okey">c)</span><code>A(:, 1) = A(:, end); A(:, end) = A(:, 1);</code></label><label class="opt"><input type="radio" name="mc47" value="d"><span class="okey">d)</span><code>A(:, 1:end) = A(:, end:-1:1);</code></label><label class="opt"><input type="radio" name="mc47" value="e"><span class="okey">e)</span><code>A([1 end]) = A([end 1]);</code></label></div>
 <div class="row"><button class="main" id="btn47" onclick="check(47)">Check</button><button onclick="sol(47)">Show solution</button></div>
-<div id="res47"></div><div class="sol" id="sol47"><div>Model solution:</div><pre>A(:, [1 end]) = A(:, [end 1]);</pre><div><code>A(:, [1 end]) = A(:, [end 1]);</code>.</div></div></div>
+<div id="res47"></div><div class="sol" id="sol47"><div>Answer: a) <code>A(:, [1 end]) = A(:, [end 1]);</code></div><div>(b) ilk ve son <b>satırları</b> değiştirir; (c) geçici değişken olmadığı için 1. sütun kaybolur (<code>[4 2 3 4; 8 6 7 8]</code>); (d) tüm sütunları ters çevirir (<code>[4 3 2 1; 8 7 6 5]</code>); (e) doğrusal indeksle yalnız iki elemanı değiştirir. Doğru: <b>a</b>.</div></div></div>
 <div class="q" id="q48"><p class="qt"><span class="num">9.</span>What is the output?</p><pre>START
 c ← 0
 FOR x ← 1 TO 6 DO
@@ -856,7 +866,7 @@ function showExam(k) {
   var b0 = document.getElementById("tab0");
   if (b0) b0.classList.toggle("active", k === 0);
 }
-var QS = [{"kind": "ans", "ans": ["1B.2(E147A)"], "norm": "rep"}, {"kind": "ans", "ans": ["33.1341"], "norm": "bits_frac"}, {"kind": "ans", "ans": ["46.25"], "norm": "num"}, {"kind": "xw", "ref": "=IF(B2=\"green\",IF(C2=\"medium\",\"x\",\"\"),\"\")", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 2}}, {"kind": "xw", "ref": "=IF(C2=\"small\",\"x\",IF(B2=\"red\",IF(D2>100,\"x\",\"\"),\"\"))", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=AVERAGE(SUMIF(C2:C14,\"Phone\",D2:D14),COUNTIF(C2:C14,\"Phone\"))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "ans", "ans": ["3"], "norm": "ws"}, {"kind": "ans", "ans": ["selected=find(mod(mat,8)==7)", "selected=find(7==mod(mat,8))", "selected=mod(mat,8)==7", "selected=7==mod(mat,8)"], "norm": "code"}, {"kind": "ans", "ans": ["1=1\n2*=2\n3*1=4\n4*2*=6\n5*3*1=9"], "norm": "out"}, {"kind": "ans", "ans": ["02"], "norm": "out"}, {"kind": "ans", "ans": ["0.2"], "norm": "num"}, {"kind": "ans", "ans": ["39.3125"], "norm": "num"}, {"kind": "ans", "ans": ["-21"], "norm": "num"}, {"kind": "xw", "ref": "=IF(COUNTIF(B2:D2,\">=70\")>=2,\"Pass\",\"Fail\")", "table": 3, "each": true, "forbid": ["AND", "OR", "NOT"], "maxFuncs": 2}, {"kind": "xw", "ref": "=SUMIF(A2:A9,\"Lime\",E2:E9)/COUNTIF(A2:A9,\"Lime\")", "table": 4, "each": false, "forbid": ["AVERAGE", "AVERAGEIF", "AVERAGEIFS"], "maxFuncs": 2}, {"kind": "ans", "ans": ["70"], "norm": "num"}, {"kind": "ans", "ans": ["1    1    2   26"], "norm": "ws"}, {"kind": "ans", "ans": ["forj=i-1:-1:1", "for(j=i-1:-1:1)"], "norm": "code"}, {"kind": "ans", "ans": ["4 4 3"], "norm": "ws"}, {"kind": "ans", "ans": ["0 3 25"], "norm": "out"}, {"kind": "ans", "ans": ["2A.(9)"], "norm": "rep"}, {"kind": "ans", "ans": ["E94"], "norm": "bits"}, {"kind": "ans", "ans": ["-128"], "norm": "num"}, {"kind": "xw", "ref": "=IF(MIN(B2:D2)>50,\"OK\",\"No\")", "table": 3, "each": true, "forbid": ["AND", "OR", "NOT", "COUNTIF", "COUNTIFS"], "maxFuncs": 2, "forbidOps": ["+", "-", "*", "/", "^"]}, {"kind": "xw", "ref": "=SUMIF(C2:C14,\"<>Phone\",D2:D14)", "table": 1, "each": false, "maxFuncs": 1, "noops": true}, {"kind": "xw", "ref": "=IF(D2>=100,IF(B2=\"green\",\"x\",IF(B2=\"blue\",\"x\",\"\")),\"\")", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "ans", "ans": ["3 9 15"], "norm": "ws"}, {"kind": "ans", "ans": ["selected=find(mat>mean(mat(:)))", "selected=find(mean(mat(:))<mat)", "selected=mat>mean(mat(:))", "selected=mean(mat(:))<mat"], "norm": "code"}, {"kind": "ans", "ans": ["10001\n10010\n01100"], "norm": "out"}, {"kind": "ans", "ans": ["12"], "norm": "out"}, {"kind": "ans", "ans": ["8"], "norm": "num"}, {"kind": "ans", "ans": ["16.8"], "norm": "bits"}, {"kind": "ans", "ans": ["37"], "norm": "num"}, {"kind": "xw", "ref": "=AVERAGE(LARGE(B2:D2,1),LARGE(B2:D2,2))", "table": 3, "each": true, "forbid": ["MIN"], "maxFuncs": 3, "noops": true}, {"kind": "xw", "ref": "=COUNTIF(B2:B6,\">\"&B6)", "table": 3, "each": false, "noNumbers": true, "maxFuncs": 1}, {"kind": "ans", "ans": ["250"], "norm": "num"}, {"kind": "ans", "ans": ["1   3   5"], "norm": "ws"}, {"kind": "ans", "ans": ["a(a<0)=0", "a(find(a<0))=0", "a=max(a,0)", "a=a.*(a>0)", "a=a.*(a>=0)"], "norm": "code"}, {"kind": "ans", "ans": ["1=1\n2*=3\n3*1=7\n4*2*=13"], "norm": "out"}, {"kind": "ans", "ans": ["320-3"], "norm": "out"}, {"kind": "ans", "ans": ["1F.(147AE)"], "norm": "rep"}, {"kind": "ans", "ans": ["76.5"], "norm": "bits"}, {"kind": "ans", "ans": ["C0C80000"], "norm": "bits_width"}, {"kind": "xw", "ref": "=LARGE(B2:D2,2)", "table": 3, "each": true, "forbid": ["MEDIAN", "IF"], "maxFuncs": 1, "noops": true}, {"kind": "xw", "ref": "=IF(INT(D2/30)=D2/30,\"Yes\",\"No\")", "table": 0, "each": true, "forbid": ["MOD"], "maxFuncs": 2}, {"kind": "xw", "ref": "=SUM(LARGE(D2:D14,1),LARGE(D2:D14,2))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "ans", "ans": ["9   8   7"], "norm": "ws"}, {"kind": "ans", "ans": ["a(:,[1,end])=a(:,[end,1])", "a(:,[1end])=a(:,[end1])", "a(:,[end,1])=a(:,[1,end])", "a(:,[end1])=a(:,[1end])"], "norm": "code"}, {"kind": "ans", "ans": ["14"], "norm": "num"}, {"kind": "ans", "ans": ["1202"], "norm": "out"}];
+var QS = [{"kind": "ans", "ans": ["1B.2(E147A)"], "norm": "rep"}, {"kind": "ans", "ans": ["33.1341"], "norm": "bits_frac"}, {"kind": "ans", "ans": ["46.25"], "norm": "num"}, {"kind": "xw", "ref": "=IF(B2=\"green\",IF(C2=\"medium\",\"x\",\"\"),\"\")", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 2}}, {"kind": "xw", "ref": "=IF(C2=\"small\",\"x\",IF(B2=\"red\",IF(D2>100,\"x\",\"\"),\"\"))", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "xw", "ref": "=AVERAGE(SUMIF(C2:C14,\"Phone\",D2:D14),COUNTIF(C2:C14,\"Phone\"))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "ans", "ans": ["3"], "norm": "ws"}, {"kind": "mc", "ans": "c"}, {"kind": "ans", "ans": ["1=1\n2*=2\n3*1=4\n4*2*=6\n5*3*1=9"], "norm": "out"}, {"kind": "ans", "ans": ["02"], "norm": "out"}, {"kind": "ans", "ans": ["0.2"], "norm": "num"}, {"kind": "ans", "ans": ["39.3125"], "norm": "num"}, {"kind": "ans", "ans": ["-21"], "norm": "num"}, {"kind": "xw", "ref": "=IF(COUNTIF(B2:D2,\">=70\")>=2,\"Pass\",\"Fail\")", "table": 3, "each": true, "forbid": ["AND", "OR", "NOT"], "maxFuncs": 2}, {"kind": "xw", "ref": "=SUMIF(A2:A9,\"Lime\",E2:E9)/COUNTIF(A2:A9,\"Lime\")", "table": 4, "each": false, "forbid": ["AVERAGE", "AVERAGEIF", "AVERAGEIFS"], "maxFuncs": 2}, {"kind": "ans", "ans": ["70"], "norm": "num"}, {"kind": "ans", "ans": ["1    1    2   26"], "norm": "ws"}, {"kind": "mc", "ans": "b"}, {"kind": "ans", "ans": ["4 4 3"], "norm": "ws"}, {"kind": "ans", "ans": ["0 3 25"], "norm": "out"}, {"kind": "ans", "ans": ["2A.(9)"], "norm": "rep"}, {"kind": "ans", "ans": ["E94"], "norm": "bits"}, {"kind": "ans", "ans": ["-128"], "norm": "num"}, {"kind": "xw", "ref": "=IF(MIN(B2:D2)>50,\"OK\",\"No\")", "table": 3, "each": true, "forbid": ["AND", "OR", "NOT", "COUNTIF", "COUNTIFS"], "maxFuncs": 2, "forbidOps": ["+", "-", "*", "/", "^"]}, {"kind": "xw", "ref": "=SUMIF(C2:C14,\"<>Phone\",D2:D14)", "table": 1, "each": false, "maxFuncs": 1, "noops": true}, {"kind": "xw", "ref": "=IF(D2>=100,IF(B2=\"green\",\"x\",IF(B2=\"blue\",\"x\",\"\")),\"\")", "table": 0, "each": true, "forbid": ["AND", "OR", "NOT"], "maxPerFunc": {"IF": 3}}, {"kind": "ans", "ans": ["3 9 15"], "norm": "ws"}, {"kind": "mc", "ans": "e"}, {"kind": "ans", "ans": ["10001\n10010\n01100"], "norm": "out"}, {"kind": "ans", "ans": ["12"], "norm": "out"}, {"kind": "ans", "ans": ["8"], "norm": "num"}, {"kind": "ans", "ans": ["16.8"], "norm": "bits"}, {"kind": "ans", "ans": ["37"], "norm": "num"}, {"kind": "xw", "ref": "=AVERAGE(LARGE(B2:D2,1),LARGE(B2:D2,2))", "table": 3, "each": true, "forbid": ["MIN"], "maxFuncs": 3, "noops": true}, {"kind": "xw", "ref": "=COUNTIF(B2:B6,\">\"&B6)", "table": 3, "each": false, "noNumbers": true, "maxFuncs": 1}, {"kind": "ans", "ans": ["250"], "norm": "num"}, {"kind": "ans", "ans": ["1   3   5"], "norm": "ws"}, {"kind": "mc", "ans": "d"}, {"kind": "ans", "ans": ["1=1\n2*=3\n3*1=7\n4*2*=13"], "norm": "out"}, {"kind": "ans", "ans": ["320-3"], "norm": "out"}, {"kind": "ans", "ans": ["1F.(147AE)"], "norm": "rep"}, {"kind": "ans", "ans": ["76.5"], "norm": "bits"}, {"kind": "ans", "ans": ["C0C80000"], "norm": "bits_width"}, {"kind": "xw", "ref": "=LARGE(B2:D2,2)", "table": 3, "each": true, "forbid": ["MEDIAN", "IF"], "maxFuncs": 1, "noops": true}, {"kind": "xw", "ref": "=IF(INT(D2/30)=D2/30,\"Yes\",\"No\")", "table": 0, "each": true, "forbid": ["MOD"], "maxFuncs": 2}, {"kind": "xw", "ref": "=SUM(LARGE(D2:D14,1),LARGE(D2:D14,2))", "table": 1, "each": false, "maxFuncs": 3, "noops": true}, {"kind": "ans", "ans": ["9   8   7"], "norm": "ws"}, {"kind": "mc", "ans": "a"}, {"kind": "ans", "ans": ["14"], "norm": "num"}, {"kind": "ans", "ans": ["1202"], "norm": "out"}];
 function norm(s, mode) {
   s = String(s).replace(/\r/g, "").replace(/[−–]/g, "-").replace(/[“”„]/g, '"').replace(/[‘’]/g, "'");
   if (mode === "out") {
@@ -936,9 +946,16 @@ function score() {
 function mark(i, good) { var b = document.getElementById("q" + i); b.classList.remove("ok", "bad"); b.classList.add(good ? "ok" : "bad"); score(); }
 function E(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function check(i) {
-  var q = QS[i], v = document.getElementById("in" + i).value;
+  var q = QS[i], res = document.getElementById("res" + i);
+  if (q.kind === "mc") {
+    var sel = document.querySelector('input[name="mc' + i + '"]:checked');
+    if (!sel) return;
+    var good = sel.value === q.ans;
+    res.innerHTML = '<span class="res">' + (good ? "Correct" : "Wrong") + "</span>";
+    return mark(i, good);
+  }
+  var v = document.getElementById("in" + i).value;
   if (!v.trim()) return;
-  var res = document.getElementById("res" + i);
   if (q.kind === "xw") {
     var r = gradeExcel(q, v, XT, XV);
     res.innerHTML = '<div class="out"><span class="msg">' + (r.ok ? "Correct: " : "Wrong: ") + E(r.msg) + "</span>" +
@@ -963,6 +980,7 @@ document.addEventListener("keydown", function (e) {
   if (t.tagName === "TEXTAREA" && t.classList.contains("code") && e.key === "Tab") {
     e.preventDefault(); var s = t.selectionStart; t.value = t.value.slice(0, s) + "    " + t.value.slice(t.selectionEnd); t.selectionStart = t.selectionEnd = s + 4;
   }
+  if (e.key === "Enter" && t.tagName === "INPUT" && t.type === "radio" && t.name.indexOf("mc") === 0) check(+t.name.slice(2));
   if (e.key === "Enter" && t.tagName === "INPUT" && t.id.indexOf("in") === 0) check(+t.id.slice(2));
   if (e.key === "Enter" && e.ctrlKey && t.tagName === "TEXTAREA") check(+t.id.slice(2));
 });
@@ -982,10 +1000,17 @@ score();
     if (saving) return;
     var data = {}, n = 0, ok = 0, bad = 0;
     document.querySelectorAll(".q").forEach(function (box) {
-      var i = box.id.slice(1), inp = document.getElementById("in" + i);
+      var i = box.id.slice(1), q = (typeof QS !== "undefined") ? QS[i] : null;
       var st = box.classList.contains("ok") ? "ok" : box.classList.contains("bad") ? "bad" : "";
-      var v = inp ? inp.value : "";
-      var starter = (typeof QS !== "undefined" && QS[i] && QS[i].starter) || "";
+      var v = "";
+      if (q && q.kind === "mc") {
+        var sel = box.querySelector('input[type="radio"]:checked');
+        v = sel ? sel.value : "";
+      } else {
+        var inp = document.getElementById("in" + i);
+        v = inp ? inp.value : "";
+      }
+      var starter = (q && q.starter) || "";
       n++; if (st === "ok") ok++; if (st === "bad") bad++;
       if (st || (v && v !== starter)) data[qkey(box)] = { v: v, s: st };
     });
@@ -995,14 +1020,23 @@ score();
     } catch (e) {}
   }
   var timer = null;
-  function later() { clearTimeout(timer); timer = setTimeout(saveAll, 300); }
+  function later() { clearTimeout(timer); timer = setTimeout(saveAll, 250); }
 
   var data = load();
   saving = true;
   document.querySelectorAll(".q").forEach(function (box) {
     var d = data[qkey(box)]; if (!d) return;
-    var i = box.id.slice(1), inp = document.getElementById("in" + i), res = document.getElementById("res" + i);
-    if (inp && typeof d.v === "string") inp.value = d.v;
+    var i = box.id.slice(1), q = (typeof QS !== "undefined") ? QS[i] : null;
+    var res = document.getElementById("res" + i);
+    if (q && q.kind === "mc") {
+      if (d.v) {
+        var rad = box.querySelector('input[type="radio"][value="' + d.v + '"]');
+        if (rad) rad.checked = true;
+      }
+    } else {
+      var inp = document.getElementById("in" + i);
+      if (inp && typeof d.v === "string") inp.value = d.v;
+    }
     if (d.s) {
       box.classList.add(d.s);
       if (res) {
@@ -1017,6 +1051,7 @@ score();
   saveAll();
 
   document.addEventListener("input", function (e) { if (e.target.id && e.target.id.indexOf("in") === 0) later(); });
+  document.addEventListener("change", function (e) { if (e.target.type === "radio") later(); });
   var mo = new MutationObserver(later);
   document.querySelectorAll(".q").forEach(function (box) { mo.observe(box, { attributes: true, attributeFilter: ["class"] }); });
   window.addEventListener("beforeunload", saveAll);
@@ -1026,8 +1061,14 @@ score();
     saving = true;
     for (var i = 0; i < N; i++) {
       var q = (typeof QS !== "undefined") ? QS[i] : {};
-      var inp = document.getElementById("in" + i); if (inp) inp.value = (q && q.kind === "code") ? (q.starter || "") : "";
-      var box = document.getElementById("q" + i); if (box) box.classList.remove("ok", "bad");
+      var box = document.getElementById("q" + i);
+      if (q && q.kind === "mc") {
+        if (box) box.querySelectorAll('input[type="radio"]').forEach(function (r) { r.checked = false; });
+      } else {
+        var inp = document.getElementById("in" + i);
+        if (inp) inp.value = (q && q.kind === "code") ? (q.starter || "") : "";
+      }
+      if (box) box.classList.remove("ok", "bad");
       var res = document.getElementById("res" + i); if (res) res.innerHTML = "";
       var sl = document.getElementById("sol" + i); if (sl) sl.classList.remove("open");
     }

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PC Intro — C Programlama (14 write + 22 output)</title><style>
+<title>PC Intro — C Programlama (Konu + 74 Soru)</title><style>
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;max-width:860px;margin:0 auto;padding:0 18px 80px;color:#1d1d1f;background:#fff;line-height:1.5}
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:12px 0 10px;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -27,16 +27,13 @@ textarea.ans{min-height:84px;resize:vertical}
 .sol pre{background:#fff}
 .hint{color:#777;font-size:12.5px;margin-left:auto}
 table.t{border-collapse:collapse;font-size:13.5px;margin:6px 0 14px}
-table.t th,table.t td{border:1px solid #ccc;padding:3px 9px;text-align:left}
+table.t th,table.t td{border:1px solid #ccc;padding:4px 9px;text-align:left}
 table.t th{background:#eef3f8}
 table.t td.rn{background:#eef3f8;color:#555;text-align:center}
 .tcap{font-weight:600;font-size:14px;margin-top:8px}
-#tpanel{display:none;position:fixed;right:14px;bottom:60px;max-height:75vh;overflow:auto;background:#fff;border:1px solid #bbb;border-radius:6px;padding:8px 14px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:9}
-#tpanel.open{display:block}
-#tbtn{position:fixed;right:14px;bottom:14px;z-index:10}
 textarea.code{width:100%;min-height:170px;font:13.5px/1.45 ui-monospace,"DejaVu Sans Mono",Consolas,monospace;padding:8px 10px;border:1px solid #bbb;border-radius:4px;tab-size:4;resize:vertical;background:#fcfcfc}
 textarea.code.blank{min-height:48px}
-.part{background:#1f4e79;color:#fff;padding:6px 12px;border-radius:5px;font-size:16px;margin:30px 0 4px;border:none}
+.part{background:#1f4e79;color:#fff;padding:6px 12px;border-radius:5px;font-size:16px;margin:26px 0 6px;border:none}
 .ex{font-size:13.5px;color:#333;margin:4px 0 8px}
 .ex pre{margin:3px 0 6px}
 .out{margin-top:10px;font-size:14px}
@@ -48,12 +45,36 @@ textarea.code.blank{min-height:48px}
 .small{font-size:12.5px;color:#666}
 .warn{color:#b15c00;font-weight:600}
 .badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 6px;border-radius:4px;background:#e8f0fe;color:#1f4e79;margin-right:6px;vertical-align:middle}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
+.tabs button{font-weight:600;padding:7px 13px}
 .tabs button.active{background:#1f4e79;color:#fff;border-color:#1f4e79}
 .exam-pane{display:none}
 .exam-pane.active{display:block}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px;padding:6px;background:#eef3f8;border:1px solid #d4dfec;border-radius:7px}
+.subtabs button{flex:1;min-width:200px;font-weight:600;padding:7px 12px;background:transparent;border:1px solid transparent;color:#2c3e50}
+.subtabs button:hover{background:#e3ecf6}
+.subtabs button.active{background:#fff;color:#1f4e79;border-color:#1f4e79;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sub-pane{display:none}
+.sub-pane.active{display:block}
+.guide p{margin:8px 0}
+.algo-card{border:1px solid #dce4ee;border-left:4px solid #1f4e79;border-radius:6px;padding:12px 14px;margin:14px 0;background:#fbfdff}
+.algo-card h3{margin:0 0 6px;font-size:15.5px;color:#1f4e79}
+.rule-box{background:#f2f7fd;border:1px solid #c9ddf2;border-left:4px solid #1f4e79;border-radius:5px;padding:10px 13px;margin:10px 0;font-size:14px}
+.trap-box{background:#fff8e8;border:1px solid #efd595;border-left:4px solid #d4801c;border-radius:5px;padding:10px 13px;margin:12px 0;font-size:14px}
+.algo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+@media(max-width:700px){.algo-grid{grid-template-columns:1fr}}
+pre.pat-preview{background:#18222d;color:#f8fafc;border-color:#18222d;line-height:1.35;letter-spacing:.5px}
 </style></head><body>
-<header><h1>PC Intro — C Programlama (14 write + 22 output)</h1><a href="index.html" style="font-size:14px">Ana Sayfa</a><span id="score"></span><button onclick="resetAll()">Sıfırla</button></header>
+<header><h1>PC Intro — C Programlama (38 output + 36 write)</h1><a href="index.html" style="font-size:14px">Ana Sayfa</a><span id="score"></span><button onclick="resetAll()">Sıfırla</button></header>
+
+<div class="tabs">
+  <button id="mtab-main" class="active" onclick="showMainTab('main')">1. Genel C Soruları (36)</button>
+  <button id="mtab-digits" onclick="showMainTab('digits')">2. Basamak &amp; Taban Algoritmaları (20)</button>
+  <button id="mtab-stars" onclick="showMainTab('stars')">3. Yıldız (*) Şekilleri (18)</button>
+  <button id="mtab-all" onclick="showMainTab('all')">Tüm Sorular (74)</button>
+</div>
+
+<div class="exam-pane active" id="pane-main">
 <h2 class="part">Part A — Şaşırtmalı Kontrol Akışı ve Döngü İzleme (10)</h2>
 <div class="q" id="q0"><p class="qt"><span class="num">1.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
 int main() {
@@ -453,10 +474,1319 @@ int main(int argc, char *argv[]) {
 <div class="row"><button class="main" id="btn35" onclick="check(35)">Çözümü Göster</button><button onclick="sol(35)">Show solution</button></div>
 <div id="res35"></div><div class="sol" id="sol35"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
 int main(){int N,r=1,c=1;scanf(&quot;%d&quot;,&amp;N);while(r&lt;=N){while(c&lt;=r){printf(&quot;%d&quot;,c);c++;}printf(&quot;\n&quot;);c=1;r++;}return 0;}</pre><div>Her satır sonunda <code>c = 1</code> sıfırlanmalıdır.</div></div></div>
+</div><!-- /pane-main -->
+
+<div class="exam-pane" id="pane-digits">
+  <div class="subtabs">
+    <button id="stab-digits-1" class="active" onclick="showSub('digits', 1)">Konu &amp; Algoritma Mantığı (15 Algoritma)</button>
+    <button id="stab-digits-2" onclick="showSub('digits', 2)">Alıştırma Soruları (8 Çıktı + 12 Kod)</button>
+  </div>
+  <div class="sub-pane active" id="sub-digits-1">
+    <div class="guide">
+  <h2 class="part">1. Çekirdek Mekanizma: C'de Sayıyı Basamaklarına Ayırma ve Yeniden İnşa Etme</h2>
+  <p>C dilinde bir tam sayıyı dizi (<code>array</code>) veya metin (<code>string</code>) kullanmadan basamak basamak işlemenin tamamı <b>iki tam sayı operatörüne</b> dayanır: <code>%</code> (mod / kalan) ve <code>/</code> (tam sayı bölmesi).</p>
+
+  <div class="algo-grid">
+    <div class="rule-box">
+      <b>1) Sağdan Basamak Sökme (Parçalama)</b>
+      <pre>while (n != 0) {
+    rem = n % 10;  /* en sağdaki (birler) basamağı al */
+    /* rem ile işlem yap */
+    n = n / 10;    /* en sağdaki basamağı sil (sağa kaydır) */
+}</pre>
+      <div class="small">Örn. <code>5827 % 10 = 7</code> (son basamak), <code>5827 / 10 = 582</code> (kalan sayı).</div>
+    </div>
+    <div class="rule-box">
+      <b>2) İki Farklı Sayı İnşa Yönü (Çok Kritik!)</b>
+      <pre>/* A) Ters Sırayla İnşa (Palindrom / Ters Çevirme): */
+rev = rev * 10 + rem;
+
+/* B) Sırayı Koruyarak İnşa (dec2bin / Rakam Silme): */
+res = res + rem * pw;
+pw = pw * 10;</pre>
+      <div class="small"><code>* 10 + rem</code> yeni rakamı <b>sağa</b> ekler (sayıyı ters çevirir); <code>+ rem * pw</code> ise yeni rakamı <b>sola</b> ekler (orijinal sırayı korur!).</div>
+    </div>
+  </div>
+
+  <div class="trap-box">
+    <b>Sınavda En Çok Puan Kaybettiren 5 Basamak Tuzağı:</b>
+    <ol style="margin:6px 0 0 18px;padding:0">
+      <li><b>Asıl Sayıyı Kaybetme Tuzağı:</b> Döngü bittiğinde <code>n</code> sıfırlanır (<code>n == 0</code>)! Palindrom, Armstrong, Güçlü (Strong) veya Harshad kontrolünde döngüden önce mutlaka <code>orig = n;</code> yedeği alınmalıdır.</li>
+      <li><b><code>n == 0</code> Köşe Durumu:</b> Kullanıcı <code>0</code> girdiğinde <code>while (n != 0)</code> gövdesi <b>hiç çalışmaz</b>! Basamak sayarken mutlaka <code>do { ... } while (n != 0);</code> kullanılmalıdır.</li>
+      <li><b>Çarpımda Başlangıç Değeri:</b> Toplam <code>sum = 0</code> ile, çarpım <b><code>prd = 1</code></b> ile başlatılır. Ayrıca sayıda tek bir <code>0</code> basamağı varsa çarpım <code>0</code> olur (<code>2405 → 0</code>).</li>
+      <li><b>Negatif Sayılarda Mod (<code>%</code>):</b> C'de <code>-123 % 10 = -3</code> çıkar! Negatif girdi ihtimalinde önce <code>if (n &lt; 0) n = -n;</code> yapılmalıdır.</li>
+      <li><b><code>dec2bin</code> Tam Sayı Taşması ve <code>pow()</code> Tuzağı:</b> 32-bit <code>int</code> en fazla <code>2,147,483,647</code> tutar; yani tam sayı içinde ikilik gösterim <code>int</code>'te en çok 10 bit (<code>1023 → 1111111111</code>), <code>long long</code>'da 19 bit tutabilir. Kuvvet alırken <code>pow(5, 3)</code> yerine tam sayı çarpımı (<code>rem*rem*rem</code> veya iç <code>for</code>) kullanın (<code>(int)124.999999 = 124</code> hatasını önler!).</li>
+    </ol>
+  </div>
+
+  <h2 class="part">2. Evrensel Taban Dönüşüm Simetrisi (Binary / Octal / Base-B ↔ Decimal)</h2>
+  <p>Dizisiz taban dönüşümlerinde <b>Taban B → 10</b> ile <b>10 → Taban B</b> birbirinin ayna görüntüsüdür:</p>
+  <table class="t" style="width:100%">
+    <thead><tr><th>Özellik</th><th>Taban <i>B</i> → Onluk (Örn. <code>bin2dec</code>, <code>oct2dec</code>)</th><th>Onluk → Taban <i>B</i> (Örn. <code>dec2bin</code>, <code>dec2oct</code>)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Basamak alma</b></td><td><code>rem = n % 10;</code> (girdi onluk gibi yazılmış <i>B</i> tabanı)</td><td><code>rem = n % B;</code> (hedef tabana göre kalan)</td></tr>
+      <tr><td><b>Sayıyı küçültme</b></td><td><code>n = n / 10;</code></td><td><code>n = n / B;</code></td></tr>
+      <tr><td><b>Sonuca ekleme</b></td><td><code>dec += rem * pw;</code></td><td><code>out += rem * pw;</code></td></tr>
+      <tr><td><b>Ağırlık güncelleme</b></td><td><code>pw *= B;</code> (<code>1, 2, 4, 8...</code> veya <code>1, 8, 64...</code>)</td><td><code>pw *= 10;</code> (<code>1, 10, 100, 1000...</code>)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="part">3. Tüm Basamak ve Taban Algoritmaları Ansiklopedisi (15 Algoritma)</h2>
+
+  <div class="algo-card">
+    <h3>1) Basamak Sayısı Bulma &amp; Belirli Rakamın Frekansı</h3>
+    <p><b>Mantık:</b> Sayıyı her adımda 10'a bölerek sıfır olana kadar sayacı artırırız. <code>0</code> sayısının da <b>1 basamaklı</b> sayılması için <code>do-while</code> kullanılır. Aynı döngüde <code>if (n % 10 == hedef)</code> ile istenen rakamın kaç kez geçtiği de sayılır.</p>
+    <pre>int n = 102030, cnt = 0, zeros = 0;
+do {
+    if (n % 10 == 0) zeros++;
+    cnt++;
+    n /= 10;
+} while (n != 0);
+/* cnt = 6, zeros = 3 */</pre>
+  </div>
+
+  <div class="algo-card">
+    <h3>2) Basamakların Toplamı &amp; Tek/Çift Basamakların Ayrı Toplamı</h3>
+    <p><b>Mantık:</b> <code>rem = n % 10</code> ile sökülen her rakam <code>sum</code> değişkenine eklenir. Koşul eklenerek tek (<code>rem % 2 != 0</code>) ve çift (<code>rem % 2 == 0</code>) basamaklar ayrı ayrı toplanabilir.</p>
+    <pre>int n = 5827, sum = 0, evenSum = 0, oddSum = 0, rem;
+while (n != 0) {
+    rem = n % 10;
+    sum += rem;
+    if (rem % 2 == 0) evenSum += rem;
+    else oddSum += rem;
+    n /= 10;
+}
+/* sum = 22, evenSum = 10 (8+2), oddSum = 12 (5+7) */</pre>
+  </div>
+
+  <div class="algo-card">
+    <h3>3) Basamakların Çarpımı (Slayt Final Kısıtı: En Fazla 2 Değişken + <code>while</code>)</h3>
+    <p><b>Mantık:</b> Geçici <code>rem</code> değişkeni bile tanımlamadan doğrudan <code>prd *= (n % 10);</code> yazarak <b>yalnızca 2 değişkenle</b> (<code>n</code> ve <code>prd = 1</code>) çözülür. (Not: <code>n == 0</code> girilirse çarpımın <code>0</code> çıkması için öncesinde <code>if (n == 0) prd = 0;</code> eklenebilir.)</p>
+    <pre>int n, prd = 1;
+scanf("%d", &amp;n);
+if (n == 0) prd = 0;
+while (n != 0) {
+    prd *= (n % 10);
+    n /= 10;
+}
+printf("The Product is %d", prd);</pre>
+  </div>
+
+  <div class="algo-card">
+    <h3>4) Sayıyı Tersten Yazma: Matematiksel Ters Sayı vs Karakter Karakter Basma</h3>
+    <p><b>Mantık Farkı:</b> Soruda yeni bir <code>int</code> üretmeniz isteniyorsa <code>rev = rev * 10 + rem</code> kullanılır (<code>1200 → 21</code>, baştaki sıfırlar düşer). Eğer <i>"sadece ekrana basamakları sondan başa yazdır"</i> deniyorsa döngü içinde <code>printf("%d", n % 10)</code> basılır (<code>1200 → 0021</code>).</p>
+    <div class="algo-grid">
+      <pre>/* A) Matematiksel Ters Sayı (1200 -> 21) */
+int n = 1200, rev = 0;
+while (n != 0) {
+    rev = rev * 10 + (n % 10);
+    n /= 10;
+}</pre>
+      <pre>/* B) Doğrudan Tersten Yazdırma (1200 -> 0021) */
+int n = 1200;
+do {
+    printf("%d", n % 10);
+    n /= 10;
+} while (n != 0);</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>5) Palindrom Sayı Kontrolü (Slayt Final Kısıtı: En Fazla 4 Değişken + <code>while</code>)</h3>
+    <p><b>Mantık:</b> Baştan ve sondan okunuşu aynı olan sayılardır (<code>7, 121, 1221, 404</code>). Sonu <code>0</code> ile biten pozitif hiçbir sayı (<code>120 → 21</code>) palindrom olamaz! 4 değişken: <code>num, relnum, palnum = 0, rem</code>.</p>
+    <pre>int num, relnum, palnum = 0, rem;
+scanf("%d", &amp;relnum);
+num = relnum;                 /* 1) Asıl sayıyı sakla! */
+while (num != 0) {
+    rem = num % 10;
+    palnum = palnum * 10 + rem;
+    num = num / 10;
+}
+if (palnum == relnum) printf("Number %d is a Palindrome Number", relnum);
+else printf("Number %d is NOT a Palindrome Number", relnum);</pre>
+  </div>
+
+  <div class="algo-card">
+    <h3>6) Armstrong (Narsisistik) Sayısı Kontrolü (3 Basamaklı &amp; Genel <i>k</i>-Basamaklı)</h3>
+    <p><b>Mantık:</b> <i>k</i> basamaklı bir sayının basamaklarının <i>k</i>. kuvvetleri toplamı kendisine eşitse Armstrong sayısıdır. Slaytlarda 3 basamaklı özel hali (küpler toplamı: <code>0, 1, 153, 370, 371, 407</code>) sorulur; genel halinde ise önce basamak sayısı <code>k</code> bulunur (örn. 4 basamaklı: <code>1634 = 1⁴+6⁴+3⁴+4⁴</code>, <code>9474</code>).</p>
+    <div class="algo-grid">
+      <pre>/* Slayt Versiyonu (Küpler Toplamı) */
+int num, rnum, rem, arms = 0;
+scanf("%d", &amp;num);
+rnum = num;
+while (num != 0) {
+    rem = num % 10;
+    arms += rem * rem * rem;
+    num /= 10;
+}
+/* rnum == arms ise Armstrong */</pre>
+      <pre>/* Genel k-Basamaklı Versiyon */
+int n, tmp, k = 0, rem, i, p, sum = 0;
+scanf("%d", &amp;n);
+tmp = n;
+do { k++; tmp /= 10; } while (tmp != 0);
+tmp = n;
+do {
+    rem = tmp % 10;
+    p = 1;
+    for (i = 0; i &lt; k; i++) p *= rem;
+    sum += p;
+    tmp /= 10;
+} while (tmp != 0);</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>7) Binary → Decimal (<code>bin2dec</code>) ve 8) Decimal → Binary (<code>dec2bin</code>)</h3>
+    <p><b>Mantık:</b> <code>bin2dec</code> sağdan sola <code>2⁰, 2¹, 2²...</code> ağırlıklarıyla çarparak toplar. <code>dec2bin</code> ise sayıyı sürekli 2'ye böler ve kalan bitleri <code>1, 10, 100...</code> ağırlıklarıyla yan yana dizer.</p>
+    <div class="algo-grid">
+      <pre>/* Binary -> Decimal (1101 -> 13) */
+int bin = 1101, dec = 0, pw = 1;
+while (bin != 0) {
+    dec += (bin % 10) * pw;
+    pw *= 2;
+    bin /= 10;
+}</pre>
+      <pre>/* Decimal -> Binary (13 -> 1101) */
+int dec = 13;
+long long bin = 0, pw = 1;
+while (dec != 0) {
+    bin += (dec % 2) * pw;
+    pw *= 10;
+    dec /= 2;
+}</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>9) En Büyük ve En Küçük Basamağı Bulma (<code>Min</code> &amp; <code>Max</code> Digit)</h3>
+    <p><b>Mantık:</b> <code>mn</code> ve <code>mx</code> değerlerini ilk sökülen basamakla (<code>n % 10</code>) başlatmak, <code>n = 0</code> dahil tüm sayılarda ekstra <code>if</code> gerektirmeden doğru sonucu verir.</p>
+    <pre>int n = 5924, mn, mx, d;
+mn = mx = n % 10;
+n /= 10;
+while (n != 0) {
+    d = n % 10;
+    if (d &lt; mn) mn = d;
+    if (d &gt; mx) mx = d;
+    n /= 10;
+}
+/* mn = 2, mx = 9 */</pre>
+  </div>
+
+  <div class="algo-card">
+    <h3>10) İlk ve Son Basamağı Bulma &amp; Yer Değiştirme (Swap First and Last Digit)</h3>
+    <p><b>Mantık:</b> Son basamak doğrudan <code>last = n % 10</code> ile alınır. İlk basamak için sayı tek basamağa düşene kadar (<code>while (first &gt;= 10)</code>) 10'a bölünür; aynı döngüde <code>pw *= 10</code> tutularak en sol basamağın basamak değeri (örn. <code>5827</code> için <code>pw = 1000</code>) bulunur. Ortadaki basamaklar <code>mid = (n % pw) / 10</code> (<code>82</code>) olur ve yeni sayı <code>last * pw + mid * 10 + first</code> (<code>7825</code>) ile tek satırda kurulur!</p>
+    <pre>int n = 5827, first, last, pw = 1, mid, swapped;
+if (n &lt; 10) swapped = n;
+else {
+    last = n % 10;
+    first = n;
+    while (first &gt;= 10) { first /= 10; pw *= 10; }
+    mid = (n % pw) / 10;
+    swapped = last * pw + mid * 10 + first;
+}</pre>
+  </div>
+
+  <div class="algo-card">
+    <h3>11) Dijital Kök (Digital Root — Tek Basamağa İndirgeme)</h3>
+    <p><b>Mantık:</b> Sayı iki veya daha fazla basamaklı olduğu sürece (<code>while (n &gt;= 10)</code>) basamakları toplanıp tekrar <code>n</code>'e atanır: <code>9875 → 29 → 11 → 2</code>.</p>
+    <pre>while (n &gt;= 10) {
+    int s = 0;
+    while (n != 0) { s += n % 10; n /= 10; }
+    n = s;
+}</pre>
+  </div>
+
+  <div class="algo-card">
+    <h3>12) Güçlü Sayı (Strong / Krishnamurthy Number — Basamak Faktöriyelleri)</h3>
+    <p><b>Mantık:</b> Basamaklarının faktöriyelleri toplamı kendisine eşit olan sayılardır: <code>1, 2, 145 (1!+4!+5! = 1+24+120), 40585</code>. Unutmayın: <code>0! = 1</code> olduğu için iç faktöriyel döngüsü <code>f = 1</code> ile başlar (<code>rem = 0</code> için döngüye girmez ve <code>1</code> ekler).</p>
+    <pre>int orig = n, sum = 0, rem, i, f;
+do {
+    rem = n % 10;
+    f = 1;
+    for (i = 1; i &lt;= rem; i++) f *= i;
+    sum += f;
+    n /= 10;
+} while (n != 0);
+/* sum == orig ise Strong Number */</pre>
+  </div>
+
+  <div class="algo-card">
+    <h3>13) Harshad (Niven), Casus (Spy) ve Neon Sayıları</h3>
+    <ul style="margin:6px 0 8px 18px;padding:0">
+      <li><b>Harshad (Niven) Sayısı:</b> Basamakları toplamına tam bölünen sayı (<code>orig % sum == 0</code>). Örn: <code>18 / (1+8) = 2</code>, <code>153 / 9 = 17</code>.</li>
+      <li><b>Casus (Spy) Sayı:</b> Basamakları toplamı ile çarpımı eşit olan sayı (<code>sum == prd</code>). Örn: <code>1124 → 1+1+2+4 = 8 = 1×1×2×4</code>, <code>123 → 6 = 6</code>.</li>
+      <li><b>Neon Sayısı:</b> Karesinin basamakları toplamı kendisine eşit olan sayı (<code>sq = n * n</code> basamak toplamı <code>== n</code>). Örn: <code>9 → 9² = 81 → 8+1 = 9</code>.</li>
+    </ul>
+  </div>
+
+  <div class="algo-card">
+    <h3>14) Otomorfik (Automorphic) Sayı Kontrolü</h3>
+    <p><b>Mantık:</b> Karesinin son basamakları sayının kendisiyle biten sayılardır (<code>5 → 25</code>, <code>6 → 36</code>, <code>25 → 625</code>, <code>76 → 5776</code>). <code>n</code> sıfırlanana kadar her adımda <code>n % 10 == sq % 10</code> eşitliği kontrol edilir.</p>
+    <pre>long long tmp = n, sq = (long long)n * n;
+int autoOk = 1;
+while (tmp &gt; 0) {
+    if (tmp % 10 != sq % 10) { autoOk = 0; break; }
+    tmp /= 10; sq /= 10;
+}</pre>
+  </div>
+
+  <div class="algo-card">
+    <h3>15) Basamak Filtreleme / Rakam Silme &amp; Sıralı Basamak Kontrolü</h3>
+    <p><b>Mantık:</b> Sayıdan belirli rakamları (örneğin sıfırları veya çift rakamları) silip kalanlardan sırayı bozmadan yeni sayı üretirken <b>yalnızca tutulan rakamlarda</b> <code>pw *= 10</code> yapılır! Basamakların soldan sağa kesin artan (örn. <code>1359</code>) olduğunu kontrol ederken ise sağdan sola doğru her yeni basamağın bir öncekinden <b>küçük</b> (<code>d &lt; prev</code>, başlangıçta <code>prev = 10</code>) olması beklenir.</p>
+    <pre>/* Çift basamakları sil, yalnız tek basamakları koru (418352 -> 135) */
+int n = 418352, res = 0, pw = 1, rem;
+while (n != 0) {
+    rem = n % 10;
+    if (rem % 2 != 0) { res += rem * pw; pw *= 10; }
+    n /= 10;
+}</pre>
+  </div>
+
+  <div style="text-align:right;margin-top:18px">
+    <button class="main" onclick="showSub('digits', 2)">Basamak Algoritmaları Alıştırmalarına Geç (20 Soru) &rarr;</button>
+  </div>
+</div>
+  </div>
+  <div class="sub-pane" id="sub-digits-2">
+    <h2 class="part">Bölüm A — Basamak &amp; Taban Algoritmaları Çıktı İzleme (8)</h2>
+<div class="q" id="q36"><p class="qt"><span class="num">B1.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n = 40729, res = 0, pw = 1;
+    while (n &gt; 0) {
+        int d = n % 10;
+        if (d % 2 == 0 &amp;&amp; d != 0) {
+            res += d * pw;
+            pw *= 10;
+        }
+        n /= 10;
+    }
+    printf(&quot;%d&quot;, res);
+    return 0;
+}</pre><input class="ans" id="in36" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn36" onclick="check(36)">Check</button><button onclick="sol(36)">Show solution</button></div>
+<div id="res36"></div>
+<div class="sol" id="sol36"><div>Answer:</div><b>42</b><div>Sıfır hariç çift basamaklar (<code>2</code> ve <code>4</code>) <code>pw = 1, 10</code> ağırlığıyla kendi sırasını koruyarak birleştirilir: <code>2*1 + 4*10 = 42</code>.</div></div></div>
+<div class="q" id="q37"><p class="qt"><span class="num">B2.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n = 13, out = 0;
+    while (n &gt; 0) {
+        out = out * 10 + (n % 2);
+        n /= 2;
+    }
+    printf(&quot;%d&quot;, out);
+    return 0;
+}</pre><input class="ans" id="in37" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn37" onclick="check(37)">Check</button><button onclick="sol(37)">Show solution</button></div>
+<div id="res37"></div>
+<div class="sol" id="sol37"><div>Answer:</div><b>1011</b><div>Klasik <code>dec2bin</code> tuzağı! 13'ün ikilik karşılığı <code>1101</code>'dir ama <code>pw *= 10</code> yerine <code>out * 10 + rem</code> yazıldığı için bitler <b>tersten</b> dizilir: kalanlar 1, 0, 1, 1 → <b>1011</b>.</div></div></div>
+<div class="q" id="q38"><p class="qt"><span class="num">B3.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n = 9875, steps = 0;
+    while (n &gt;= 10) {
+        int s = 0;
+        while (n &gt; 0) {
+            s += n % 10;
+            n /= 10;
+        }
+        n = s;
+        steps++;
+    }
+    printf(&quot;%d-%d&quot;, n, steps);
+    return 0;
+}</pre><input class="ans" id="in38" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn38" onclick="check(38)">Check</button><button onclick="sol(38)">Show solution</button></div>
+<div id="res38"></div>
+<div class="sol" id="sol38"><div>Answer:</div><b>2-3</b><div>Dijital kök adımları: 1. tur <code>9+8+7+5 = 29</code>, 2. tur <code>2+9 = 11</code>, 3. tur <code>1+1 = 2</code>. Tek basamağa 3 turda iner → <b>2-3</b>.</div></div></div>
+<div class="q" id="q39"><p class="qt"><span class="num">B4.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int a = 0, c1 = 0, c2 = 0, t = a;
+    while (t != 0) { c1++; t /= 10; }
+    t = a;
+    do { c2++; t /= 10; } while (t != 0);
+    printf(&quot;%d %d&quot;, c1, c2);
+    return 0;
+}</pre><input class="ans" id="in39" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn39" onclick="check(39)">Check</button><button onclick="sol(39)">Show solution</button></div>
+<div id="res39"></div>
+<div class="sol" id="sol39"><div>Answer:</div><b>0 1</b><div><code>a = 0</code> için <code>while (t != 0)</code> hiç çalışmaz (<code>c1 = 0</code>); <code>do-while</code> ise gövdeyi en az bir kez çalıştırdığı için 0'ın 1 basamaklı olduğunu doğru bulur (<code>c2 = 1</code>) → <b>0 1</b>.</div></div></div>
+<div class="q" id="q40"><p class="qt"><span class="num">B5.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n = 145, t = n, s = 0;
+    while (t &gt; 0) {
+        int d = t % 10, f = 1, i;
+        for (i = 1; i &lt;= d; i++) f *= i;
+        s += f;
+        t /= 10;
+    }
+    printf(&quot;%d %d&quot;, s, t);
+    return 0;
+}</pre><input class="ans" id="in40" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn40" onclick="check(40)">Check</button><button onclick="sol(40)">Show solution</button></div>
+<div id="res40"></div>
+<div class="sol" id="sol40"><div>Answer:</div><b>145 0</b><div>145 bir Güçlü Sayıdır (Strong Number): <code>5! + 4! + 1! = 120 + 24 + 1 = 145</code>. Döngü sonunda <code>t</code> sıfırlanır: <b>145 0</b>.</div></div></div>
+<div class="q" id="q41"><p class="qt"><span class="num">B6.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int oct = 127, dec = 0, pw = 1;
+    while (oct != 0) {
+        dec += (oct % 10) * pw;
+        pw *= 8;
+        oct /= 10;
+    }
+    printf(&quot;%d&quot;, dec);
+    return 0;
+}</pre><input class="ans" id="in41" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn41" onclick="check(41)">Check</button><button onclick="sol(41)">Show solution</button></div>
+<div id="res41"></div>
+<div class="sol" id="sol41"><div>Answer:</div><b>87</b><div>Sekizlik (Octal) <code>(127)<sub>8</sub></code> sayısını onluk tabana çevirir: <code>7×1 + 2×8 + 1×64 = 7 + 16 + 64 = 87</code>.</div></div></div>
+<div class="q" id="q42"><p class="qt"><span class="num">B7.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n = 25, sq = n * n, ok = 1;
+    while (n &gt; 0) {
+        if (n % 10 != sq % 10) ok = 0;
+        n /= 10;
+        sq /= 10;
+    }
+    printf(&quot;%d %d&quot;, ok, sq);
+    return 0;
+}</pre><input class="ans" id="in42" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn42" onclick="check(42)">Check</button><button onclick="sol(42)">Show solution</button></div>
+<div id="res42"></div>
+<div class="sol" id="sol42"><div>Answer:</div><b>1 6</b><div>Otomorfik sayı kontrolü! <code>25² = 625</code>; 5==5 ve 2==2 eşleşir (<code>ok = 1</code>). İki kez <code>sq /= 10</code> yapıldığı için geriye yüzler basamağı <code>sq = 6</code> kalır → <b>1 6</b>.</div></div></div>
+<div class="q" id="q43"><p class="qt"><span class="num">B8.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n = 1354, prev = 10, inc = 1;
+    while (n &gt; 0) {
+        int d = n % 10;
+        if (d &gt;= prev) inc = 0;
+        prev = d;
+        n /= 10;
+    }
+    printf(&quot;%d %d&quot;, inc, prev);
+    return 0;
+}</pre><input class="ans" id="in43" autocomplete="off" spellcheck="false" placeholder="Your answer (Enter to check)">
+<div class="row"><button class="main" id="btn43" onclick="check(43)">Check</button><button onclick="sol(43)">Show solution</button></div>
+<div id="res43"></div>
+<div class="sol" id="sol43"><div>Answer:</div><b>0 1</b><div>Sağdan sola kesin artan basamak kontrolü: ilk adımda <code>d=4 &lt; 10</code> (<code>prev=4</code>), ikinci adımda <code>d=5 &gt;= 4</code> olduğu için sıra bozulur (<code>inc = 0</code>)! Döngü bitene kadar devam ettiği için son incelenen en soldaki basamak <code>prev = 1</code> olur → <b>0 1</b>.</div></div></div>
+<h2 class="part">Bölüm B — Basamak &amp; Taban Kod Yazma Alıştırmaları (12)</h2>
+<div class="q" id="q44"><p class="qt"><span class="num">B9.</span>Read a non-negative integer <code>n</code> and print its reversed integer (leading zeros drop naturally, e.g. <code>1200 → 21</code>, <code>0 → 0</code>). Output: <code>Reversed: 4321</code></p><textarea class="code" id="in44" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn44" onclick="check(44)">Çözümü Göster</button><button onclick="sol(44)">Show solution</button></div>
+<div id="res44"></div><div class="sol" id="sol44"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n, rev = 0;
+    scanf(&quot;%d&quot;, &amp;n);
+    while (n != 0) {
+        rev = rev * 10 + (n % 10);
+        n /= 10;
+    }
+    printf(&quot;Reversed: %d&quot;, rev);
+    return 0;
+}</pre><div><code>rev = rev * 10 + (n % 10);</code> kalıbı her adımda mevcut sayıyı bir basamak sola kaydırıp son rakamı ekler; <code>n == 0</code> için <code>rev = 0</code> kalır.</div></div></div>
+<div class="q" id="q45"><p class="qt"><span class="num">B10.</span>Read a non-negative integer <code>n</code> (including <code>0</code>!) and print how many digits it has. Output: <code>Digits: 4</code></p><textarea class="code" id="in45" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn45" onclick="check(45)">Çözümü Göster</button><button onclick="sol(45)">Show solution</button></div>
+<div id="res45"></div><div class="sol" id="sol45"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n, cnt = 0;
+    scanf(&quot;%d&quot;, &amp;n);
+    do {
+        cnt++;
+        n /= 10;
+    } while (n != 0);
+    printf(&quot;Digits: %d&quot;, cnt);
+    return 0;
+}</pre><div><code>0</code> sayısı da 1 basamaklı olduğu için <code>do { cnt++; n /= 10; } while (n != 0);</code> en temiz çözümdür.</div></div></div>
+<div class="q" id="q46"><p class="qt"><span class="num">B11.</span>Read a non-negative integer <code>n</code> and print the sum of its digits using a <code>while</code> loop (no arrays). Output: <code>Sum: 15</code></p><textarea class="code" id="in46" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn46" onclick="check(46)">Çözümü Göster</button><button onclick="sol(46)">Show solution</button></div>
+<div id="res46"></div><div class="sol" id="sol46"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n, sum = 0;
+    scanf(&quot;%d&quot;, &amp;n);
+    while (n != 0) {
+        sum += n % 10;
+        n /= 10;
+    }
+    printf(&quot;Sum: %d&quot;, sum);
+    return 0;
+}</pre><div>Her turda <code>sum += n % 10;</code> ile birler basamağı eklenir ve <code>n /= 10;</code> ile basamak atılır.</div></div></div>
+<div class="q" id="q47"><p class="qt"><span class="num">B12.</span><b>Decimal → Binary (<code>dec2bin</code>):</b> Read a non-negative integer <code>n</code> (<code>0 &le; n &le; 1023</code>) and convert it to binary <b>without arrays and using only a <code>while</code> loop</b> (hint: use <code>long long</code> for <code>bin</code> and <code>pw = 1, 10, 100...</code>). Output: <code>Binary: 1101</code></p><textarea class="code" id="in47" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn47" onclick="check(47)">Çözümü Göster</button><button onclick="sol(47)">Show solution</button></div>
+<div id="res47"></div><div class="sol" id="sol47"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n;
+    long long bin = 0, pw = 1;
+    scanf(&quot;%d&quot;, &amp;n);
+    while (n != 0) {
+        bin += (n % 2) * pw;
+        pw *= 10;
+        n /= 2;
+    }
+    printf(&quot;Binary: %lld&quot;, bin);
+    return 0;
+}</pre><div>2'ye bölümden kalanlar sondan başa çıktığı için <code>bin += (n % 2) * pw; pw *= 10;</code> ile her yeni bit sola yerleştirilir. 10 bitlik <code>1111111111</code> için <code>long long</code> taşmayı önler.</div></div></div>
+<div class="q" id="q48"><p class="qt"><span class="num">B13.</span><b>Decimal → Octal (<code>dec2oct</code>):</b> Read a non-negative integer <code>n</code> and convert it to base 8 using a <code>while</code> loop (no arrays, no <code>%o</code> format specifier). Output: <code>Octal: 175</code></p><textarea class="code" id="in48" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn48" onclick="check(48)">Çözümü Göster</button><button onclick="sol(48)">Show solution</button></div>
+<div id="res48"></div><div class="sol" id="sol48"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n, oct = 0, pw = 1;
+    scanf(&quot;%d&quot;, &amp;n);
+    while (n != 0) {
+        oct += (n % 8) * pw;
+        pw *= 10;
+        n /= 8;
+    }
+    printf(&quot;Octal: %d&quot;, oct);
+    return 0;
+}</pre><div><code>dec2bin</code> ile birebir aynı iskelet; tek fark <code>% 2</code> ve <code>/ 2</code> yerine <code>% 8</code> ve <code>/ 8</code> kullanılmasıdır!</div></div></div>
+<div class="q" id="q49"><p class="qt"><span class="num">B14.</span><b>Digital Root:</b> Read a non-negative integer <code>n</code> and repeatedly sum its digits using <code>while</code> loops until a single digit (<code>0–9</code>) remains (e.g. <code>9875 → 29 → 11 → 2</code>). Output: <code>Result: 2</code></p><textarea class="code" id="in49" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn49" onclick="check(49)">Çözümü Göster</button><button onclick="sol(49)">Show solution</button></div>
+<div id="res49"></div><div class="sol" id="sol49"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n, s;
+    scanf(&quot;%d&quot;, &amp;n);
+    while (n &gt;= 10) {
+        s = 0;
+        while (n != 0) {
+            s += n % 10;
+            n /= 10;
+        }
+        n = s;
+    }
+    printf(&quot;Result: %d&quot;, n);
+    return 0;
+}</pre><div>Dışta <code>while (n &gt;= 10)</code>, içte basamak toplamı döngüsü kurulur ve tur sonunda <code>n = s;</code> atanır.</div></div></div>
+<div class="q" id="q50"><p class="qt"><span class="num">B15.</span>Read a non-negative integer <code>n</code> (including <code>0</code>) and find both the smallest and largest digit in it (no arrays). Output: <code>Min=2 Max=9</code></p><textarea class="code" id="in50" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn50" onclick="check(50)">Çözümü Göster</button><button onclick="sol(50)">Show solution</button></div>
+<div id="res50"></div><div class="sol" id="sol50"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n, d, mn, mx;
+    scanf(&quot;%d&quot;, &amp;n);
+    mn = mx = n % 10;
+    n /= 10;
+    while (n != 0) {
+        d = n % 10;
+        if (d &lt; mn) mn = d;
+        if (d &gt; mx) mx = d;
+        n /= 10;
+    }
+    printf(&quot;Min=%d Max=%d&quot;, mn, mx);
+    return 0;
+}</pre><div>İlk basamakla (<code>mn = mx = n % 10;</code>) başlatmak hem tek basamaklı sayılarda hem <code>n = 0</code> durumunda hatasız çalışır.</div></div></div>
+<div class="q" id="q51"><p class="qt"><span class="num">B16.</span><b>Swap First &amp; Last Digit:</b> Read a positive integer <code>n</code> and swap its first and last digits using a <code>while</code> loop (no arrays; e.g. <code>5827 → 7825</code>, <code>9 → 9</code>, <code>620 → 26</code>). Output: <code>Swapped: 7825</code></p><textarea class="code" id="in51" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn51" onclick="check(51)">Çözümü Göster</button><button onclick="sol(51)">Show solution</button></div>
+<div id="res51"></div><div class="sol" id="sol51"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n, first, last, pw = 1, mid, res;
+    scanf(&quot;%d&quot;, &amp;n);
+    if (n &lt; 10) {
+        res = n;
+    } else {
+        last = n % 10;
+        first = n;
+        while (first &gt;= 10) {
+            first /= 10;
+            pw *= 10;
+        }
+        mid = (n % pw) / 10;
+        res = last * pw + mid * 10 + first;
+    }
+    printf(&quot;Swapped: %d&quot;, res);
+    return 0;
+}</pre><div><code>first &gt;= 10</code> döngüsü hem ilk basamağı hem de en büyük basamak ağırlığını (<code>pw = 10^(k-1)</code>) aynı anda bulur; orta kısım <code>(n % pw) / 10</code> ile ayrılır.</div></div></div>
+<div class="q" id="q52"><p class="qt"><span class="num">B17.</span><b>Strong Number:</b> Check if a non-negative integer <code>n</code> equals the sum of factorials of its digits (e.g. <code>145 = 1! + 4! + 5! = 145</code>; remember <code>0! = 1</code>). Output: <code>145 is a Strong Number</code> / <code>123 is NOT a Strong Number</code></p><textarea class="code" id="in52" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn52" onclick="check(52)">Çözümü Göster</button><button onclick="sol(52)">Show solution</button></div>
+<div id="res52"></div><div class="sol" id="sol52"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n, orig, rem, i, f, sum = 0;
+    scanf(&quot;%d&quot;, &amp;n);
+    orig = n;
+    do {
+        rem = n % 10;
+        f = 1;
+        for (i = 1; i &lt;= rem; i++) f *= i;
+        sum += f;
+        n /= 10;
+    } while (n != 0);
+    if (sum == orig) printf(&quot;%d is a Strong Number&quot;, orig);
+    else printf(&quot;%d is NOT a Strong Number&quot;, orig);
+    return 0;
+}</pre><div>Asıl sayı <code>orig = n</code> ile saklanır; her basamak için <code>f = 1</code>'den başlayıp <code>rem!</code> hesaplanarak <code>sum</code>'a eklenir.</div></div></div>
+<div class="q" id="q53"><p class="qt"><span class="num">B18.</span><b>Spy Number:</b> Check if a non-negative integer <code>n</code> has its sum of digits equal to its product of digits using a <code>while</code> loop (e.g. <code>1124</code>: <code>1+1+2+4 = 8 = 1×1×2×4</code>). Output: <code>1124 is a Spy Number</code> / <code>124 is NOT a Spy Number</code></p><textarea class="code" id="in53" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn53" onclick="check(53)">Çözümü Göster</button><button onclick="sol(53)">Show solution</button></div>
+<div id="res53"></div><div class="sol" id="sol53"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n, orig, rem, sum = 0, prd = 1;
+    scanf(&quot;%d&quot;, &amp;n);
+    orig = n;
+    if (n == 0) { sum = 0; prd = 0; }
+    while (n != 0) {
+        rem = n % 10;
+        sum += rem;
+        prd *= rem;
+        n /= 10;
+    }
+    if (sum == prd) printf(&quot;%d is a Spy Number&quot;, orig);
+    else printf(&quot;%d is NOT a Spy Number&quot;, orig);
+    return 0;
+}</pre><div>Tek bir <code>while</code> döngüsü içinde hem <code>sum += rem</code> hem <code>prd *= rem</code> yürütülür (<code>n == 0</code> için ikisi de 0'dır).</div></div></div>
+<div class="q" id="q54"><p class="qt"><span class="num">B19.</span><b>General <i>k</i>-Digit Armstrong Number:</b> Check if a non-negative integer <code>n</code> (any number of digits: 1, 3, 4, ...) equals the sum of its digits each raised to the power <i>k</i> (where <i>k</i> is the digit count, e.g. <code>1634 = 1⁴+6⁴+3⁴+4⁴</code>). Output: <code>1634 is Armstrong</code> / <code>1234 is NOT Armstrong</code></p><textarea class="code" id="in54" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn54" onclick="check(54)">Çözümü Göster</button><button onclick="sol(54)">Show solution</button></div>
+<div id="res54"></div><div class="sol" id="sol54"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n, tmp, k = 0, rem, i, p, sum = 0;
+    scanf(&quot;%d&quot;, &amp;n);
+    tmp = n;
+    do { k++; tmp /= 10; } while (tmp != 0);
+    tmp = n;
+    do {
+        rem = tmp % 10;
+        p = 1;
+        for (i = 0; i &lt; k; i++) p *= rem;
+        sum += p;
+        tmp /= 10;
+    } while (tmp != 0);
+    if (sum == n) printf(&quot;%d is Armstrong&quot;, n);
+    else printf(&quot;%d is NOT Armstrong&quot;, n);
+    return 0;
+}</pre><div>1. döngü basamak sayısı <code>k</code>'yi bulur; 2. döngü <code>pow()</code> yuvarlama hatasına düşmemek için tam sayı çarpımıyla <code>rem^k</code> hesaplayıp toplar.</div></div></div>
+<div class="q" id="q55"><p class="qt"><span class="num">B20.</span><b>Digit Filtering:</b> Read a non-negative integer <code>n</code> and build a new integer containing <b>only its odd digits in their original order</b> using <code>while</code> (no arrays; e.g. <code>418352 → 135</code>, <code>2468 → 0</code>). Output: <code>Filtered: 135</code></p><textarea class="code" id="in55" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn55" onclick="check(55)">Çözümü Göster</button><button onclick="sol(55)">Show solution</button></div>
+<div id="res55"></div><div class="sol" id="sol55"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int n, rem, res = 0, pw = 1;
+    scanf(&quot;%d&quot;, &amp;n);
+    while (n != 0) {
+        rem = n % 10;
+        if (rem % 2 != 0) {
+            res += rem * pw;
+            pw *= 10;
+        }
+        n /= 10;
+    }
+    printf(&quot;Filtered: %d&quot;, res);
+    return 0;
+}</pre><div>Tek basamak yakalandığında (<code>rem % 2 != 0</code>) <code>res += rem * pw; pw *= 10;</code> yapılır; çift basamaklarda <code>pw</code> artırılmaz!</div></div></div>
+  </div>
+</div><!-- /pane-digits -->
+
+<div class="exam-pane" id="pane-stars">
+  <div class="subtabs">
+    <button id="stab-stars-1" class="active" onclick="showSub('stars', 1)">Konu &amp; Desen Mantığı (12 Yıldız Şekli)</button>
+    <button id="stab-stars-2" onclick="showSub('stars', 2)">Alıştırma Soruları (8 Çıktı + 10 Kod)</button>
+  </div>
+  <div class="sub-pane active" id="sub-stars-1">
+    <div class="guide">
+  <h2 class="part">1. Yıldız (<code>*</code>) Şekillerini Ezbersiz Çözmenin 3 Altın Kuralı</h2>
+  <p>C'de yıldız (<code>*</code>) çizdirme soruları görsel olarak karmaşık görünse de tamamı <b>iki yöntemden biriyle</b> mekanik olarak çözülür: <b>(A) Boşluk + Yıldız Sayma Döngüleri</b> veya <b>(B) <code>N × N</code> Izgara Koordinat Denklemleri</b>.</p>
+
+  <div class="algo-grid">
+    <div class="rule-box">
+      <b>Yöntem A — Boşluk + Yıldız Tablosu (Üçgen / Piramit / Elmas)</b>
+      <p style="margin:4px 0">Terminalde imleç yalnız soldan sağa ilerler. Bu yüzden ortalı veya sağa yaslı şekillerde her satırda:</p>
+      <ol style="margin:4px 0 6px 18px;padding:0">
+        <li>Önce <b>sol boşluk</b> döngüsü (<code>printf(" ")</code>)</li>
+        <li>Sonra <b>yıldız</b> döngüsü (<code>printf("*")</code>)</li>
+        <li>En sonda <b>alt satıra geçiş</b> (<code>printf("\n")</code>)</li>
+      </ol>
+      <div class="small">Not: Sağ taraftaki boşlukları basmaya gerek yoktur; doğrudan <code>\n</code> atılır!</div>
+    </div>
+    <div class="rule-box">
+      <b>Yöntem B — <code>N × N</code> Koordinat Denklemleri (Çerçeve / X / + / Z)</b>
+      <p style="margin:4px 0"><code>i = 1..N</code> (satır) ve <code>j = 1..N</code> (sütun) ızgarasında her hücre için <code>if (...) printf("*"); else printf(" ");</code> yazılır:</p>
+      <ul style="margin:4px 0 0 18px;padding:0;font-size:13px">
+        <li>Üst / Alt / Sol / Sağ kenar: <code>i==1 || i==N || j==1 || j==N</code></li>
+        <li>Ana köşegen (<code>\</code>): <code>i == j</code></li>
+        <li>Ters köşegen (<code>/</code>): <code>i + j == N + 1</code></li>
+        <li>Orta eksenler (<i>N</i> tek): <code>i == (N+1)/2 || j == (N+1)/2</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="part">2. Hızlı Formül Özeti Tablosu (Satır <code>i = 1 .. N</code> İçin)</h2>
+  <table class="t" style="width:100%">
+    <thead><tr><th>Şekil Adı</th><th>Sol Boşluk Sayısı</th><th>Yıldız (<code>*</code>) Sayısı / Koşulu</th><th>Toplam Satır</th></tr></thead>
+    <tbody>
+      <tr><td><b>Sola Yaslı Dik Üçgen</b></td><td><code>0</code></td><td><code>i</code></td><td><code>N</code></td></tr>
+      <tr><td><b>Ters Sola Yaslı Üçgen</b></td><td><code>0</code></td><td><code>N - i + 1</code></td><td><code>N</code></td></tr>
+      <tr><td><b>Sağa Yaslı Dik Üçgen</b></td><td><code>N - i</code></td><td><code>i</code></td><td><code>N</code></td></tr>
+      <tr><td><b>Ters Sağa Yaslı Üçgen</b></td><td><code>i - 1</code></td><td><code>N - i + 1</code></td><td><code>N</code></td></tr>
+      <tr><td><b>Tam Piramit</b></td><td><code>N - i</code></td><td><code>2 * i - 1</code></td><td><code>N</code></td></tr>
+      <tr><td><b>Ters Piramit</b></td><td><code>i - 1</code></td><td><code>2 * (N - i) + 1</code></td><td><code>N</code></td></tr>
+      <tr><td><b>İçi Boş Piramit</b></td><td><code>N - i</code></td><td><code>j = 1..2*i-1</code> içinde <code>j==1 || j==2*i-1 || i==N</code></td><td><code>N</code></td></tr>
+      <tr><td><b>Elmas (Baklava)</b></td><td><code>N - i</code></td><td>Üst: <code>i = 1..N</code>, Alt: <code>i = N-1..1</code> → <code>2*i - 1</code> yıldız</td><td><code>2*N - 1</code></td></tr>
+      <tr><td><b>Kum Saati</b></td><td><code>N - i</code></td><td>Üst: <code>i = N..1</code>, Alt: <code>i = 2..N</code> → <code>2*i - 1</code> yıldız</td><td><code>2*N - 1</code></td></tr>
+      <tr><td><b>Kelebek (Butterfly)</b></td><td>Ortada <code>2 * (N - i)</code></td><td>Sol <code>i</code> yıldız + orta boşluk + Sağ <code>i</code> yıldız</td><td><code>2*N - 1</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="trap-box">
+    <b>İki Klasik Sınav Tuzağı:</b>
+    <ul style="margin:5px 0 0 18px;padding:0">
+      <li><b>Elmas ve Kum Saatinde Orta Satırı Çift Basma:</b> Elmasın üst yarısı <code>1..N</code> bittikten sonra alt yarı <code>N..1</code> değil <b><code>N - 1 .. 1</code></b> olmalıdır; aksi halde en geniş orta satır iki kez basılır! Aynı şekilde kum saatinin alt yarısı <code>1..N</code> değil <b><code>2..N</code></b> olmalıdır.</li>
+      <li><b>İç İçe <code>while</code> Döngüsünde Sayaç Sıfırlama:</b> Hoca <code>for</code> yerine yalnızca <code>while</code> şartı koyduğunda, iç döngü sayacını (<code>c = 1;</code>) her satırın başında veya sonunda sıfırlamayı unutursanız 2. satırdan itibaren döngü bozulur!</li>
+    </ul>
+  </div>
+
+  <h2 class="part">3. Tüm Yıldız (<code>*</code>) Şekilleri ve Algoritmaları (12 Temel &amp; İleri Desen)</h2>
+
+  <div class="algo-card">
+    <h3>1) Dolu Kare &amp; İçi Boş Kare Çerçeve (Hollow Square — <code>N = 5</code>)</h3>
+    <div class="algo-grid">
+      <pre class="pat-preview">*****      *****
+*****      *   *
+*****      *   *
+*****      *   *
+*****      *****</pre>
+      <pre>for (i = 1; i &lt;= N; i++) {
+    for (j = 1; j &lt;= N; j++) {
+        if (i == 1 || i == N || j == 1 || j == N)
+            printf("*");
+        else
+            printf(" ");
+    }
+    printf("\n");
+}</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>2) Sola Yaslı Dik Üçgen &amp; Ters Sola Yaslı Dik Üçgen (<code>N = 4</code>)</h3>
+    <div class="algo-grid">
+      <pre class="pat-preview">*          ****
+**         ***
+***        **
+****       *</pre>
+      <pre>/* Düz: j &lt;= i   |   Ters: j &lt;= N - i + 1 */
+for (i = 1; i &lt;= N; i++) {
+    for (j = 1; j &lt;= N - i + 1; j++)
+        printf("*");
+    printf("\n");
+}</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>3) Sağa Yaslı Dik Üçgen &amp; Ters Sağa Yaslı Üçgen (<code>N = 4</code>)</h3>
+    <div class="algo-grid">
+      <pre class="pat-preview">   *       ****
+  **        ***
+ ***         **
+****          *</pre>
+      <pre>/* Sağa Yaslı Düz: (N - i) boşluk + i yıldız */
+for (i = 1; i &lt;= N; i++) {
+    for (j = 1; j &lt;= N - i; j++) printf(" ");
+    for (j = 1; j &lt;= i; j++)     printf("*");
+    printf("\n");
+}</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>4) İçi Boş Dik Üçgen (Hollow Right Triangle — <code>N = 5</code>)</h3>
+    <div class="algo-grid">
+      <pre class="pat-preview">*
+**
+* *
+*  *
+*****</pre>
+      <pre>for (i = 1; i &lt;= N; i++) {
+    for (j = 1; j &lt;= i; j++) {
+        if (j == 1 || j == i || i == N) printf("*");
+        else printf(" ");
+    }
+    printf("\n");
+}</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>5) Tam Piramit &amp; Ters Piramit (<code>N = 4</code>)</h3>
+    <p><b>Mantık:</b> Yıldız sayıları tek sayılar dizisidir (<code>1, 3, 5, 7... = 2*i - 1</code>). Her satırda yıldız sayısı 2 artarken sol boşluk sayısı 1 azalır (<code>N - i</code>).</p>
+    <div class="algo-grid">
+      <pre class="pat-preview">   *        *******
+  ***        *****
+ *****        ***
+*******        *</pre>
+      <pre>/* Tam Piramit */
+for (i = 1; i &lt;= N; i++) {
+    for (j = 1; j &lt;= N - i; j++)     printf(" ");
+    for (j = 1; j &lt;= 2 * i - 1; j++) printf("*");
+    printf("\n");
+}</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>6) İçi Boş Piramit (Hollow Pyramid — <code>N = 4</code>)</h3>
+    <div class="algo-grid">
+      <pre class="pat-preview">   *
+  * *
+ *   *
+*******</pre>
+      <pre>for (i = 1; i &lt;= N; i++) {
+    for (j = 1; j &lt;= N - i; j++) printf(" ");
+    for (j = 1; j &lt;= 2 * i - 1; j++) {
+        if (j == 1 || j == 2 * i - 1 || i == N) printf("*");
+        else printf(" ");
+    }
+    printf("\n");
+}</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>7) Elmas / Baklava Dilimi (Full Diamond &amp; Hollow Diamond — <code>N = 3</code>)</h3>
+    <p><b>Mantık:</b> Üst piramit (<code>i = 1..N</code>) ve alt ters piramidin (<code>i = N-1..1</code>) aynı gövdeyle birleşimidir. İçi boş elmas için tek değişiklik taban koşulu <code>i == N</code>'yi kaldırıp yalnız <code>j == 1 || j == 2*i - 1</code> bırakmaktır!</p>
+    <div class="algo-grid">
+      <pre class="pat-preview">  *          *
+ ***        * *
+*****      *   *
+ ***        * *
+  *          *</pre>
+      <pre>for (i = 1; i &lt;= N; i++) {
+    for (j = 1; j &lt;= N - i; j++)     printf(" ");
+    for (j = 1; j &lt;= 2 * i - 1; j++) printf("*");
+    printf("\n");
+}
+for (i = N - 1; i &gt;= 1; i--) {
+    for (j = 1; j &lt;= N - i; j++)     printf(" ");
+    for (j = 1; j &lt;= 2 * i - 1; j++) printf("*");
+    printf("\n");
+}</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>8) Kum Saati (Hourglass — <code>N = 3</code>)</h3>
+    <div class="algo-grid">
+      <pre class="pat-preview">*****
+ ***
+  *
+ ***
+*****</pre>
+      <pre>/* Üst: i = N..1  |  Alt: i = 2..N */
+for (i = N; i &gt;= 1; i--) {
+    for (j = 1; j &lt;= N - i; j++)     printf(" ");
+    for (j = 1; j &lt;= 2 * i - 1; j++) printf("*");
+    printf("\n");
+}
+for (i = 2; i &lt;= N; i++) {
+    for (j = 1; j &lt;= N - i; j++)     printf(" ");
+    for (j = 1; j &lt;= 2 * i - 1; j++) printf("*");
+    printf("\n");
+}</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>9) Yarım Elmas / Sağa Bakan Ok (Half Diamond — <code>N = 3</code>)</h3>
+    <div class="algo-grid">
+      <pre class="pat-preview">*
+**
+***
+**
+*</pre>
+      <pre>for (i = 1; i &lt;= 2 * N - 1; i++) {
+    int stars = (i &lt;= N) ? i : (2 * N - i);
+    for (j = 1; j &lt;= stars; j++) printf("*");
+    printf("\n");
+}</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>10) Kelebek / Papyon Deseni (Butterfly Pattern — <code>N = 3</code>)</h3>
+    <p><b>Mantık:</b> Sol kanat (<code>i</code> yıldız) + orta boşluk (<code>2 * (N - i)</code> boşluk) + sağ kanat (<code>i</code> yıldız). Orta satırda (<code>i = N</code>) boşluk sayısı sıfır olur ve iki kanat birleşir.</p>
+    <div class="algo-grid">
+      <pre class="pat-preview">*    *
+**  **
+******
+**  **
+*    *</pre>
+      <pre>/* Üst: i = 1..N, Alt: i = N-1..1 aynı satır gövdesi */
+for (j = 1; j &lt;= i; j++)           printf("*");
+for (j = 1; j &lt;= 2 * (N - i); j++) printf(" ");
+for (j = 1; j &lt;= i; j++)           printf("*");
+printf("\n");</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>11) Çarpı (<code>X</code>), Artı (<code>+</code>) ve Köşegenli Kutu (<i>N</i> Tek Sayı, <code>N = 5</code>)</h3>
+    <div class="algo-grid">
+      <pre class="pat-preview">*   *      *     *****
+ * *       *     ** **
+  *      *****   * * *
+ * *       *     ** **
+*   *      *     *****</pre>
+      <pre>/* X şekli:   i == j || i + j == N + 1
+   + şekli:   i == (N+1)/2 || j == (N+1)/2
+   Z harfi:   i == 1 || i == N || i + j == N + 1
+   Köşegenli kutu: çerçeve || X koşulu */</pre>
+    </div>
+  </div>
+
+  <div class="algo-card">
+    <h3>12) Dama Tahtası (Checkerboard) &amp; Yalnızca <code>while</code> ile Üçgen Kuralı</h3>
+    <div class="algo-grid">
+      <pre>/* Dama Tahtası: (i + j) % 2 == 0 */
+for (i = 1; i &lt;= N; i++) {
+    for (j = 1; j &lt;= N; j++)
+        printf((i + j) % 2 == 0 ? "*" : " ");
+    printf("\n");
+}</pre>
+      <pre>/* Yalnızca while Kısıtında c = 1 Sıfırlaması */
+int r = 1, c;
+while (r &lt;= N) {
+    c = 1;            /* HER SATIRDA SIFIRLA! */
+    while (c &lt;= r) { printf("*"); c++; }
+    printf("\n");
+    r++;
+}</pre>
+    </div>
+  </div>
+
+  <div style="text-align:right;margin-top:18px">
+    <button class="main" onclick="showSub('stars', 2)">Yıldız (<code>*</code>) Şekilleri Alıştırmalarına Geç (18 Soru) &rarr;</button>
+  </div>
+</div>
+  </div>
+  <div class="sub-pane" id="sub-stars-2">
+    <h2 class="part">Bölüm A — Yıldız (<code>*</code>) Desenleri Çıktı İzleme (8)</h2>
+<div class="q" id="q56"><p class="qt"><span class="num">Y1.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N = 4, i, j;
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= i - 1; j++) printf(&quot; &quot;);
+        for (j = 1; j &lt;= N - i + 1; j++) printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><textarea class="ans" id="in56" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" id="btn56" onclick="check(56)">Check</button><button onclick="sol(56)">Show solution</button></div>
+<div id="res56"></div>
+<div class="sol" id="sol56"><div>Answer:</div><pre>****
+ ***
+  **
+   *</pre><div>Sağa yaslı ters dik üçgen: satır <code>i</code>'de <code>i - 1</code> boşluk (0, 1, 2, 3) ve <code>N - i + 1</code> yıldız (4, 3, 2, 1) basılır.</div></div></div>
+<div class="q" id="q57"><p class="qt"><span class="num">Y2.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N = 5, i, j;
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= N; j++) {
+            if (i == j || i + j == N + 1) printf(&quot;*&quot;);
+            else printf(&quot;.&quot;);
+        }
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><textarea class="ans" id="in57" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" id="btn57" onclick="check(57)">Check</button><button onclick="sol(57)">Show solution</button></div>
+<div id="res57"></div>
+<div class="sol" id="sol57"><div>Answer:</div><pre>*...*
+.*.*.
+..*..
+.*.*.
+*...*</pre><div><code>i == j</code> ana köşegene, <code>i + j == N + 1</code> ters köşegene <code>*</code> koyar; orta noktada (3,3) iki köşegen çakışır ve 5×5 boyutunda <code>X</code> deseni oluşur.</div></div></div>
+<div class="q" id="q58"><p class="qt"><span class="num">Y3.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int r = 1, c = 1;
+    while (r &lt;= 3) {
+        while (c &lt;= r) {
+            printf(&quot;*&quot;);
+            c++;
+        }
+        printf(&quot;\n&quot;);
+        r++;
+    }
+    return 0;
+}</pre><textarea class="ans" id="in58" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" id="btn58" onclick="check(58)">Check</button><button onclick="sol(58)">Show solution</button></div>
+<div id="res58"></div>
+<div class="sol" id="sol58"><div>Answer:</div><pre>*
+*
+*</pre><div>İç sayaç sıfırlama tuzağı! Satır sonunda <code>c = 1;</code> yazılmadığı için 1. satır sonunda <code>c=2</code>, 2. satırda yalnız <code>c=2</code> için 1 yıldız, 3. satırda yalnız <code>c=3</code> için 1 yıldız basılır → 3 satırda da tek <code>*</code>!</div></div></div>
+<div class="q" id="q59"><p class="qt"><span class="num">Y4.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N = 3, i, j, s;
+    for (i = 1; i &lt;= 2 * N - 1; i++) {
+        s = (i &lt;= N) ? i : (2 * N - i);
+        for (j = 1; j &lt;= s; j++) printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><textarea class="ans" id="in59" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" id="btn59" onclick="check(59)">Check</button><button onclick="sol(59)">Show solution</button></div>
+<div id="res59"></div>
+<div class="sol" id="sol59"><div>Answer:</div><pre>*
+**
+***
+**
+*</pre><div>Tek dış döngüyle yarım elmas (sağa ok): <code>i = 1..5</code> için <code>s</code> sırasıyla <code>1, 2, 3, 2, 1</code> değerlerini alır.</div></div></div>
+<div class="q" id="q60"><p class="qt"><span class="num">Y5.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N = 5, mid = (N + 1) / 2, i, j;
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= N; j++) {
+            if (i == mid || j == mid) printf(&quot;*&quot;);
+            else printf(&quot; &quot;);
+        }
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><textarea class="ans" id="in60" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" id="btn60" onclick="check(60)">Check</button><button onclick="sol(60)">Show solution</button></div>
+<div id="res60"></div>
+<div class="sol" id="sol60"><div>Answer:</div><pre>  *
+  *
+*****
+  *
+  *</pre><div><code>mid = 3</code> olduğu için 3. satırın tamamı ve her satırın 3. sütunu (önde 2 boşlukla) <code>*</code> basılarak artı (<code>+</code>) şekli elde edilir.</div></div></div>
+<div class="q" id="q61"><p class="qt"><span class="num">Y6.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N = 4, i, j;
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= N; j++) {
+            if ((i + j) % 2 == 0) printf(&quot;*&quot;);
+            else printf(&quot;-&quot;);
+        }
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><textarea class="ans" id="in61" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" id="btn61" onclick="check(61)">Check</button><button onclick="sol(61)">Show solution</button></div>
+<div id="res61"></div>
+<div class="sol" id="sol61"><div>Answer:</div><pre>*-*-
+-*-*
+*-*-
+-*-*</pre><div>Dama tahtası koşulu <code>(i + j) % 2 == 0</code>: (1,1) çift → <code>*</code>, (1,2) tek → <code>-</code> şeklinde her satırda kayarak devam eder.</div></div></div>
+<div class="q" id="q62"><p class="qt"><span class="num">Y7.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N = 4, i, j;
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= i; j++) {
+            if (j == 1 || j == i || i == N) printf(&quot;*&quot;);
+            else printf(&quot; &quot;);
+        }
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><textarea class="ans" id="in62" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" id="btn62" onclick="check(62)">Check</button><button onclick="sol(62)">Show solution</button></div>
+<div id="res62"></div>
+<div class="sol" id="sol62"><div>Answer:</div><pre>*
+**
+* *
+****</pre><div>İçi boş dik üçgen: sol kenar (<code>j == 1</code>), hipotenüs (<code>j == i</code>) ve taban (<code>i == 4</code>) yıldız; yalnızca 3. satırın ortası (<code>i=3, j=2</code>) boşluktur.</div></div></div>
+<div class="q" id="q63"><p class="qt"><span class="num">Y8.</span>What is the exact output?</p><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N = 5, i, j;
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= N; j++) {
+            if (i == 1 || i == N || i + j == N + 1) printf(&quot;*&quot;);
+            else printf(&quot; &quot;);
+        }
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><textarea class="ans" id="in63" spellcheck="false" placeholder="Type the output (Ctrl+Enter to check)"></textarea>
+<div class="row"><button class="main" id="btn63" onclick="check(63)">Check</button><button onclick="sol(63)">Show solution</button></div>
+<div id="res63"></div>
+<div class="sol" id="sol63"><div>Answer:</div><pre>*****
+   *
+  *
+ *
+*****</pre><div>Üst kenar (<code>i == 1</code>), alt kenar (<code>i == 5</code>) ve sağ-üstten sol-alta inen ters köşegen (<code>i + j == 6</code>) birleşerek büyük <b><code>Z</code></b> harfini çizer!</div></div></div>
+<h2 class="part">Bölüm B — Yıldız (<code>*</code>) Şekilleri Kod Yazma Alıştırmaları (10)</h2>
+<div class="q" id="q64"><p class="qt"><span class="num">Y9.</span><b>Ters Sola Yaslı Üçgen:</b> Read <code>N</code> and print an inverted left-aligned triangle of <code>*</code> (for <code>N=4</code>: <code>****</code>, <code>***</code>, <code>**</code>, <code>*</code>).</p><textarea class="code" id="in64" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn64" onclick="check(64)">Çözümü Göster</button><button onclick="sol(64)">Show solution</button></div>
+<div id="res64"></div><div class="sol" id="sol64"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N, i, j;
+    scanf(&quot;%d&quot;, &amp;N);
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= N - i + 1; j++) printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><div>Satır <code>i</code>'de (<code>1..N</code>) yıldız sayısı <code>N - i + 1</code> formülüyle azalır.</div></div></div>
+<div class="q" id="q65"><p class="qt"><span class="num">Y10.</span><b>Sağa Yaslı Dik Üçgen:</b> Read <code>N</code> and print a right-aligned triangle of <code>*</code> (for <code>N=4</code>: 3 spaces + 1 star on row 1, ..., 0 spaces + 4 stars on row 4).</p><textarea class="code" id="in65" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn65" onclick="check(65)">Çözümü Göster</button><button onclick="sol(65)">Show solution</button></div>
+<div id="res65"></div><div class="sol" id="sol65"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N, i, j;
+    scanf(&quot;%d&quot;, &amp;N);
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= N - i; j++) printf(&quot; &quot;);
+        for (j = 1; j &lt;= i; j++) printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><div>Her satırda önce <code>N - i</code> adet boşluk, hemen ardından <code>i</code> adet <code>*</code> basılır.</div></div></div>
+<div class="q" id="q66"><p class="qt"><span class="num">Y11.</span><b>İçi Boş Kare Çerçeve (Hollow Square):</b> Read <code>N</code> and print an <code>N × N</code> hollow square frame of <code>*</code> (stars on outer border, spaces inside).</p><textarea class="code" id="in66" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn66" onclick="check(66)">Çözümü Göster</button><button onclick="sol(66)">Show solution</button></div>
+<div id="res66"></div><div class="sol" id="sol66"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N, i, j;
+    scanf(&quot;%d&quot;, &amp;N);
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= N; j++) {
+            if (i == 1 || i == N || j == 1 || j == N) printf(&quot;*&quot;);
+            else printf(&quot; &quot;);
+        }
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><div>Sınır denklemi: <code>i == 1 || i == N || j == 1 || j == N</code> doğruysa <code>*</code>, değilse boşluk basılır.</div></div></div>
+<div class="q" id="q67"><p class="qt"><span class="num">Y12.</span><b>Tam Yıldız Piramidi (Full Pyramid):</b> Read <code>N</code> and print a centered pyramid of height <code>N</code> (row <code>i</code> has <code>N - i</code> leading spaces and <code>2*i - 1</code> stars).</p><textarea class="code" id="in67" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn67" onclick="check(67)">Çözümü Göster</button><button onclick="sol(67)">Show solution</button></div>
+<div id="res67"></div><div class="sol" id="sol67"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N, i, j;
+    scanf(&quot;%d&quot;, &amp;N);
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= N - i; j++) printf(&quot; &quot;);
+        for (j = 1; j &lt;= 2 * i - 1; j++) printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><div>Piramidin altın formülü: <code>N - i</code> boşluk + <code>2 * i - 1</code> yıldız.</div></div></div>
+<div class="q" id="q68"><p class="qt"><span class="num">Y13.</span><b>Ters Yıldız Piramidi (Inverted Pyramid):</b> Read <code>N</code> and print an inverted centered pyramid of height <code>N</code> (row 1 has <code>2*N - 1</code> stars; row <code>N</code> has <code>N - 1</code> spaces and <code>1</code> star).</p><textarea class="code" id="in68" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn68" onclick="check(68)">Çözümü Göster</button><button onclick="sol(68)">Show solution</button></div>
+<div id="res68"></div><div class="sol" id="sol68"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N, i, j;
+    scanf(&quot;%d&quot;, &amp;N);
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= i - 1; j++) printf(&quot; &quot;);
+        for (j = 1; j &lt;= 2 * (N - i) + 1; j++) printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><div>Satır <code>i</code>'de <code>i - 1</code> boşluk ve <code>2 * (N - i) + 1</code> yıldız basılır.</div></div></div>
+<div class="q" id="q69"><p class="qt"><span class="num">Y14.</span><b>İçi Boş Yıldız Piramidi (Hollow Pyramid):</b> Read <code>N</code> and print a hollow centered pyramid of height <code>N</code> (only the left edge, right edge, and entire bottom row have <code>*</code>).</p><textarea class="code" id="in69" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn69" onclick="check(69)">Çözümü Göster</button><button onclick="sol(69)">Show solution</button></div>
+<div id="res69"></div><div class="sol" id="sol69"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N, i, j;
+    scanf(&quot;%d&quot;, &amp;N);
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= N - i; j++) printf(&quot; &quot;);
+        for (j = 1; j &lt;= 2 * i - 1; j++) {
+            if (j == 1 || j == 2 * i - 1 || i == N) printf(&quot;*&quot;);
+            else printf(&quot; &quot;);
+        }
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><div><code>N - i</code> dış boşluktan sonra <code>j = 1 .. 2*i - 1</code> döngüsünde yalnız <code>j == 1 || j == 2*i - 1 || i == N</code> konumlarına <code>*</code> konur.</div></div></div>
+<div class="q" id="q70"><p class="qt"><span class="num">Y15.</span><b>Elmas / Baklava Dilimi (Full Diamond):</b> Read <code>N</code> and print a full symmetric diamond with <code>2*N - 1</code> rows (widest middle row has <code>2*N - 1</code> stars, printed once!).</p><textarea class="code" id="in70" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn70" onclick="check(70)">Çözümü Göster</button><button onclick="sol(70)">Show solution</button></div>
+<div id="res70"></div><div class="sol" id="sol70"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N, i, j;
+    scanf(&quot;%d&quot;, &amp;N);
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= N - i; j++) printf(&quot; &quot;);
+        for (j = 1; j &lt;= 2 * i - 1; j++) printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+    for (i = N - 1; i &gt;= 1; i--) {
+        for (j = 1; j &lt;= N - i; j++) printf(&quot; &quot;);
+        for (j = 1; j &lt;= 2 * i - 1; j++) printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><div>Üst yarı <code>i = 1..N</code>, alt yarı ise orta satırı tekrarlamamak için <code>i = N-1..1</code> olarak çalışır.</div></div></div>
+<div class="q" id="q71"><p class="qt"><span class="num">Y16.</span><b>Çarpı (<code>X</code>) Deseni:</b> Read an odd integer <code>N</code> and print an <code>N × N</code> cross (<code>X</code>) pattern using <code>*</code> on both diagonals and spaces elsewhere.</p><textarea class="code" id="in71" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn71" onclick="check(71)">Çözümü Göster</button><button onclick="sol(71)">Show solution</button></div>
+<div id="res71"></div><div class="sol" id="sol71"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N, i, j;
+    scanf(&quot;%d&quot;, &amp;N);
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= N; j++) {
+            if (i == j || i + j == N + 1) printf(&quot;*&quot;);
+            else printf(&quot; &quot;);
+        }
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><div>Ana köşegen (<code>i == j</code>) veya ters köşegen (<code>i + j == N + 1</code>) sağlandığında <code>*</code>, aksi halde boşluk basılır.</div></div></div>
+<div class="q" id="q72"><p class="qt"><span class="num">Y17.</span><b>Kum Saati (Hourglass):</b> Read <code>N</code> and print a <code>2*N - 1</code> row hourglass of <code>*</code> (top half shrinks from <code>2*N - 1</code> down to <code>1</code> star; bottom half expands from <code>3</code> back to <code>2*N - 1</code> stars).</p><textarea class="code" id="in72" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn72" onclick="check(72)">Çözümü Göster</button><button onclick="sol(72)">Show solution</button></div>
+<div id="res72"></div><div class="sol" id="sol72"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N, i, j;
+    scanf(&quot;%d&quot;, &amp;N);
+    for (i = N; i &gt;= 1; i--) {
+        for (j = 1; j &lt;= N - i; j++) printf(&quot; &quot;);
+        for (j = 1; j &lt;= 2 * i - 1; j++) printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+    for (i = 2; i &lt;= N; i++) {
+        for (j = 1; j &lt;= N - i; j++) printf(&quot; &quot;);
+        for (j = 1; j &lt;= 2 * i - 1; j++) printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><div>Üst döngü <code>i = N..1</code>, alt döngü ise tek yıldızlı beli tekrarlamamak için <code>i = 2..N</code> aralığında aynı piramit satırını basar.</div></div></div>
+<div class="q" id="q73"><p class="qt"><span class="num">Y18.</span><b>Kelebek Deseni (Butterfly):</b> Read <code>N</code> and print a <code>2*N - 1</code> row butterfly: top rows <code>i = 1..N</code> and bottom rows <code>i = N-1..1</code>, where row <code>i</code> prints <code>i</code> stars, <code>2*(N - i)</code> spaces, and <code>i</code> stars.</p><textarea class="code" id="in73" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    
+    return 0;
+}
+</textarea>
+<div class="row"><button class="main" id="btn73" onclick="check(73)">Çözümü Göster</button><button onclick="sol(73)">Show solution</button></div>
+<div id="res73"></div><div class="sol" id="sol73"><div>Model solution:</div><pre>#include &lt;stdio.h&gt;
+int main() {
+    int N, i, j;
+    scanf(&quot;%d&quot;, &amp;N);
+    for (i = 1; i &lt;= N; i++) {
+        for (j = 1; j &lt;= i; j++) printf(&quot;*&quot;);
+        for (j = 1; j &lt;= 2 * (N - i); j++) printf(&quot; &quot;);
+        for (j = 1; j &lt;= i; j++) printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+    for (i = N - 1; i &gt;= 1; i--) {
+        for (j = 1; j &lt;= i; j++) printf(&quot;*&quot;);
+        for (j = 1; j &lt;= 2 * (N - i); j++) printf(&quot; &quot;);
+        for (j = 1; j &lt;= i; j++) printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre><div>Her satır <code>[i yıldız] + [2*(N-i) boşluk] + [i yıldız]</code> simetrisindedir; merkez satırda (<code>i = N</code>) boşluk sayısı 0 olur ve <code>2*N</code> yıldız birleşir.</div></div></div>
+  </div>
+</div><!-- /pane-stars -->
 
 <script>
-
-var QS = [{"kind": "ans", "ans": ["02"], "norm": "out"}, {"kind": "ans", "ans": ["02\n10\n0\n0"], "norm": "out"}, {"kind": "ans", "ans": ["0 3 25"], "norm": "out"}, {"kind": "ans", "ans": ["12"], "norm": "out"}, {"kind": "ans", "ans": ["320-3"], "norm": "out"}, {"kind": "ans", "ans": ["0 8"], "norm": "out"}, {"kind": "ans", "ans": ["9 5"], "norm": "out"}, {"kind": "ans", "ans": ["1202"], "norm": "out"}, {"kind": "ans", "ans": ["3 5 2"], "norm": "out"}, {"kind": "ans", "ans": ["26"], "norm": "out"}, {"kind": "ans", "ans": ["The result=3"], "norm": "out"}, {"kind": "ans", "ans": ["4 is perfect"], "norm": "out"}, {"kind": "ans", "ans": ["37.00 0.00"], "norm": "out"}, {"kind": "ans", "ans": ["6"], "norm": "out"}, {"kind": "ans", "ans": ["5834"], "norm": "out"}, {"kind": "ans", "ans": ["-1 1 -3"], "norm": "out"}, {"kind": "ans", "ans": ["nonzero 0"], "norm": "out"}, {"kind": "ans", "ans": ["5 5"], "norm": "out"}, {"kind": "ans", "ans": ["22 13"], "norm": "out"}, {"kind": "ans", "ans": ["1\n2\n3"], "norm": "out"}, {"kind": "ans", "ans": ["[   42|7   |2.500]"], "norm": "out"}, {"kind": "ans", "ans": ["3.00 3.40"], "norm": "out"}, {"kind": "code", "qid": "cw1", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw2", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw3", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw4", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw5", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw6", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw7", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw8", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw9", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw10", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw11", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw12", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw13", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw15", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}];
+var QS = [{"kind": "ans", "ans": ["02"], "norm": "out"}, {"kind": "ans", "ans": ["02\n10\n0\n0"], "norm": "out"}, {"kind": "ans", "ans": ["0 3 25"], "norm": "out"}, {"kind": "ans", "ans": ["12"], "norm": "out"}, {"kind": "ans", "ans": ["320-3"], "norm": "out"}, {"kind": "ans", "ans": ["0 8"], "norm": "out"}, {"kind": "ans", "ans": ["9 5"], "norm": "out"}, {"kind": "ans", "ans": ["1202"], "norm": "out"}, {"kind": "ans", "ans": ["3 5 2"], "norm": "out"}, {"kind": "ans", "ans": ["26"], "norm": "out"}, {"kind": "ans", "ans": ["The result=3"], "norm": "out"}, {"kind": "ans", "ans": ["4 is perfect"], "norm": "out"}, {"kind": "ans", "ans": ["37.00 0.00"], "norm": "out"}, {"kind": "ans", "ans": ["6"], "norm": "out"}, {"kind": "ans", "ans": ["5834"], "norm": "out"}, {"kind": "ans", "ans": ["-1 1 -3"], "norm": "out"}, {"kind": "ans", "ans": ["nonzero 0"], "norm": "out"}, {"kind": "ans", "ans": ["5 5"], "norm": "out"}, {"kind": "ans", "ans": ["22 13"], "norm": "out"}, {"kind": "ans", "ans": ["1\n2\n3"], "norm": "out"}, {"kind": "ans", "ans": ["[   42|7   |2.500]"], "norm": "out"}, {"kind": "ans", "ans": ["3.00 3.40"], "norm": "out"}, {"kind": "code", "qid": "cw1", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw2", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw3", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw4", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw5", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw6", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw7", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw8", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw9", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw10", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw11", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw12", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw13", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw15", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "ans", "ans": ["42"], "norm": "out"}, {"kind": "ans", "ans": ["1011"], "norm": "out"}, {"kind": "ans", "ans": ["2-3"], "norm": "out"}, {"kind": "ans", "ans": ["0 1"], "norm": "out"}, {"kind": "ans", "ans": ["145 0"], "norm": "out"}, {"kind": "ans", "ans": ["87"], "norm": "out"}, {"kind": "ans", "ans": ["1 6"], "norm": "out"}, {"kind": "ans", "ans": ["0 1"], "norm": "out"}, {"kind": "code", "qid": "cw17", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw18", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cd1", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cd2", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cd3", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cw20", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cd4", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cd5", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cd6", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cd7", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cd8", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cd9", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "ans", "ans": ["****\n ***\n  **\n   *"], "norm": "out"}, {"kind": "ans", "ans": ["*...*\n.*.*.\n..*..\n.*.*.\n*...*"], "norm": "out"}, {"kind": "ans", "ans": ["*\n*\n*"], "norm": "out"}, {"kind": "ans", "ans": ["*\n**\n***\n**\n*"], "norm": "out"}, {"kind": "ans", "ans": ["  *\n  *\n*****\n  *\n  *"], "norm": "out"}, {"kind": "ans", "ans": ["*-*-\n-*-*\n*-*-\n-*-*"], "norm": "out"}, {"kind": "ans", "ans": ["*\n**\n* *\n****"], "norm": "out"}, {"kind": "ans", "ans": ["*****\n   *\n  *\n *\n*****"], "norm": "out"}, {"kind": "code", "qid": "cs1", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cs2", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cs3", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cs4", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cs5", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cs6", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cs7", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cs8", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cs9", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}, {"kind": "code", "qid": "cs10", "starter": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    \n    return 0;\n}\n"}];
 function norm(s, mode) {
   s = String(s).replace(/\r/g, "").replace(/[−–]/g, "-").replace(/[“”„]/g, '"').replace(/[‘’]/g, "'");
   if (mode === "out") {
@@ -480,46 +1810,6 @@ function norm(s, mode) {
   if (mode === "case_exact") {
     return s.trim().replace(/^["']+|["']+$/g, "");
   }
-  if (mode === "rep") {
-    var t = s.trim().replace(/_(?:16|10|8|2)\s*$/i, "").replace(/[\s_₀-₉]/g, "").replace(/,/g, ".").toUpperCase();
-    if (t.length >= 2 && t[0] === "(" && t[t.length - 1] === ")" && t.indexOf("(", 1) >= 0) {
-      var d = 0, wraps = true;
-      for (var k = 0; k < t.length - 1; k++) {
-        if (t[k] === "(") d++; else if (t[k] === ")") d--;
-        if (d === 0) { wraps = false; break; }
-      }
-      if (wraps) t = t.slice(1, -1);
-    }
-    t = t.replace(/^0X/, "");
-    var idx = t.indexOf(".");
-    if (idx < 0) return t.replace(/^0+/, "") || "0";
-    var ip = t.slice(0, idx).replace(/^0+/, "") || "0";
-    var fp = t.slice(idx + 1);
-    return ip + "." + fp;
-  }
-  if (mode === "bits" || mode === "bits_width" || mode === "bits_frac") {
-    var raw = s.trim().replace(/[\s_()₀-₉]/g, "").replace(/,/g, ".");
-    var had0x = /^0[xX]/.test(raw);
-    var t = raw.toUpperCase();
-    if (had0x) t = t.slice(2);
-    else if (/^0B[01.]+$/.test(t)) t = t.slice(2);
-    if (mode === "bits_width") return t;
-    var p = t.split(".");
-    var ip = p[0].replace(/^0+/, "") || "0";
-    if (mode === "bits_frac") {
-      return p.length > 1 ? ip + "." + p.slice(1).join("") : ip;
-    }
-    if (p.length > 1) { var fp = p.slice(1).join("").replace(/0+$/, ""); return fp ? ip + "." + fp : ip; }
-    return ip;
-  }
-  if (mode === "code") {
-    return s.toLowerCase().replace(/←|<-/g, "=").replace(/≤/g, "<=").replace(/≥/g, ">=")
-            .replace(/"/g, "'").replace(/\s+/g, "").replace(/;+$/, "");
-  }
-  if (mode === "formula") {
-    var t = s.toUpperCase().replace(/\s+/g, "").replace(/;/g, ",");
-    return t.charAt(0) === "=" ? t : "=" + t;
-  }
   return s.trim();
 }
 function same(a, b, mode) {
@@ -539,12 +1829,6 @@ function check(i) {
   var q = QS[i], v = document.getElementById("in" + i).value;
   if (!v.trim()) return;
   var res = document.getElementById("res" + i);
-  if (q.kind === "xw") {
-    var r = gradeExcel(q, v, XT, XV);
-    res.innerHTML = '<div class="out"><span class="msg">' + (r.ok ? "Correct: " : "Wrong: ") + E(r.msg) + "</span>" +
-      (r.val !== undefined && r.val !== null ? '<div class="small">Result: <code>' + E(r.val) + "</code></div>" : "") + "</div>";
-    return mark(i, r.ok);
-  }
   if (q.kind === "code") return runCode(i, v);
   var good = q.ans.some(function (a) { return same(v, a, q.norm); });
   res.innerHTML = '<span class="res">' + (good ? "Correct" : "Wrong") + "</span>";
@@ -564,9 +1848,44 @@ document.addEventListener("keydown", function (e) {
     e.preventDefault(); var s = t.selectionStart; t.value = t.value.slice(0, s) + "    " + t.value.slice(t.selectionEnd); t.selectionStart = t.selectionEnd = s + 4;
   }
   if (e.key === "Enter" && t.tagName === "INPUT" && t.id.indexOf("in") === 0) check(+t.id.slice(2));
-  if (e.key === "Enter" && e.ctrlKey && t.tagName === "TEXTAREA") check(+t.id.slice(2));
+  if (e.key === "Enter" && e.ctrlKey && t.tagName === "TEXTAREA" && t.id.indexOf("in") === 0) check(+t.id.slice(2));
 });
-function toggleTables() { var p = document.getElementById("tpanel"); if (p) p.classList.toggle("open"); }
+function showMainTab(name) {
+  var names = ["main", "digits", "stars"];
+  names.forEach(function (n) {
+    var p = document.getElementById("pane-" + n);
+    var b = document.getElementById("mtab-" + n);
+    if (p) p.classList.toggle("active", name === "all" || name === n);
+    if (b) b.classList.toggle("active", name === n);
+  });
+  var ball = document.getElementById("mtab-all");
+  if (ball) ball.classList.toggle("active", name === "all");
+  if (name === "all") {
+    showSub("digits", 2, true);
+    showSub("stars", 2, true);
+  }
+  try { sessionStorage.setItem("pcq:5_C:tab", name); } catch (e) {}
+}
+function showSub(group, k, keepScroll) {
+  for (var i = 1; i <= 2; i++) {
+    var p = document.getElementById("sub-" + group + "-" + i);
+    var b = document.getElementById("stab-" + group + "-" + i);
+    if (p) p.classList.toggle("active", i === k);
+    if (b) b.classList.toggle("active", i === k);
+  }
+  try { sessionStorage.setItem("pcq:5_C:sub:" + group, String(k)); } catch (e) {}
+  if (!keepScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+(function () {
+  try {
+    var t = sessionStorage.getItem("pcq:5_C:tab");
+    var sd = sessionStorage.getItem("pcq:5_C:sub:digits");
+    var ss = sessionStorage.getItem("pcq:5_C:sub:stars");
+    if (sd === "1" || sd === "2") showSub("digits", +sd, true);
+    if (ss === "1" || ss === "2") showSub("stars", +ss, true);
+    if (t && ["main", "digits", "stars", "all"].indexOf(t) >= 0) showMainTab(t);
+  } catch (e) {}
+})();
 score();
 </script>
 <script id="pcq-persist">
